@@ -2360,7 +2360,7 @@ const server = http.createServer(async (req, res) => {
 
     if(url.pathname==='/api/winter/tasks'&&req.method==='GET'){
       const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
-      const [activity,claims]=await Promise.all([pool.query('SELECT event_type,COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND created_at >= TIMESTAMPTZ '2026-12-01 00:00:00+00' AND created_at < TIMESTAMPTZ '2027-02-01 00:00:00+00' GROUP BY event_type',[String(user.id)]),pool.query('SELECT task_code FROM winter_task_claims WHERE telegram_id=$1',[String(user.id)])]);
+      const [activity,claims]=await Promise.all([pool.query("SELECT event_type,COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND created_at >= TIMESTAMPTZ '2026-12-01 00:00:00+00' AND created_at < TIMESTAMPTZ '2027-02-01 00:00:00+00' GROUP BY event_type",[String(user.id)]),pool.query('SELECT task_code FROM winter_task_claims WHERE telegram_id=$1',[String(user.id)])]);
       const totals=Object.fromEntries(activity.rows.map(r=>[r.event_type,Number(r.total)])),claimed=new Set(claims.rows.map(r=>r.task_code));
       const tasks=getWinterTaskDefinitions().map(task=>{const progress=Math.min(task.target,totals[task.eventType]||0);return {...task,progress,completed:progress>=task.target,claimed:claimed.has(task.code)};});
       return send(res,200,{tasks,total:tasks.length,completed:tasks.filter(t=>t.completed).length,claimed:tasks.filter(t=>t.claimed).length});
