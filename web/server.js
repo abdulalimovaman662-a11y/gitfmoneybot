@@ -394,6 +394,28 @@ async function initDatabase() {
       ON nft_battles(creator_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS nft_battles_opponent_idx
       ON nft_battles(opponent_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS winter_tree_claims (
+      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id),
+      spins_awarded INTEGER NOT NULL DEFAULT 2 CHECK (spins_awarded = 2),
+      claimed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS winter_snowballs (
+      id BIGSERIAL PRIMARY KEY,
+      telegram_id BIGINT NOT NULL REFERENCES users(telegram_id),
+      stake INTEGER NOT NULL CHECK (stake > 0),
+      crash_at NUMERIC(8,3) NOT NULL CHECK (crash_at >= 1.05),
+      started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','cashed_out','crashed')),
+      multiplier NUMERIC(8,3),
+      payout INTEGER NOT NULL DEFAULT 0,
+      settled_at TIMESTAMPTZ
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS winter_snowballs_one_active
+      ON winter_snowballs(telegram_id) WHERE status = 'active';
+    CREATE INDEX IF NOT EXISTS winter_snowballs_user_recent
+      ON winter_snowballs(telegram_id, started_at DESC);
   `);
 }
 
@@ -2286,6 +2308,124 @@ const server = http.createServer(async (req, res) => {
       } finally {
         client.release();
       }
+    }
+
+    // GiftsDrop New Year 2027: сезонный подарок у ёлки — максимум две прокрутки.
+    if (url.pathname === '/api/winter/tree/claim' && req.method === 'POST') {
+      const user = getTelegramUser(req);
+      if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
+      await ensureUser(user, req);
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        const inserted = await client.query(
+          'INSERT INTO winter_tree_claims (telegram_id) VALUES ($1) ON CONFLICT (telegram_id) DO NOTHING RETURNING telegram_id',
+          [String(user.id)]
+        );
+        if (!inserted.rowCount) {
+          await client.query('ROLLBACK');
+          return send(res, 409, { error: 'Ты уже забрал зимний подарок от ёлки' });
+        }
+        await client.query('UPDATE users SET free_spins = free_spins + 2 WHERE telegram_id = $1', [String(user.id)]);
+        const balance = await client.query('SELECT free_spins FROM users WHERE telegram_id = $1', [String(user.id)]);
+        await client.query('COMMIT');
+        return send(res, 200, { success: true, spins_awarded: 2, free_spins: Number(balance.rows[0].free_spins) });
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+      } finally { client.release(); }
+    }
+
+    // Состояние игры «Снежный ком».
+    if (url.pathname === '/api/winter/snowball' && req.method === 'GET') {
+      const user = getTelegramUser(req);
+      if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
+      await ensureUser(user, req);
+      const active = await pool.query(
+        "SELECT id, stake, crash_at, started_at, status FROM winter_snowballs WHERE telegram_id = $1 AND status = 'active' ORDER BY id DESC LIMIT 1",
+        [String(user.id)]
+      );
+      const balance = await pool.query('SELECT silver FROM users WHERE telegram_id = $1', [String(user.id)]);
+      if (!active.rowCount) return send(res, 200, { active: null, silver: Number(balance.rows[0]?.silver || 0) });
+      const round = active.rows[0];
+      const elapsed = Math.max(0, (Date.now() - new Date(round.started_at).getTime()) / 1000);
+      const multiplier = Number(Math.pow(1.16, elapsed).toFixed(2));
+      if (multiplier >= Number(round.crash_at)) {
+        await pool.query("UPDATE winter_snowballs SET status='crashed', settled_at=NOW(), multiplier=$1 WHERE id=$2 AND status='active'", [round.crash_at, round.id]);
+        return send(res, 200, { active: null, crashed: true, lost: Number(round.stake), silver: Number(balance.rows[0]?.silver || 0) });
+      }
+      return send(res, 200, { active: { id: Number(round.id), stake: Number(round.stake), multiplier }, silver: Number(balance.rows[0]?.silver || 0) });
+    }
+
+    // Старт раунда: ставка списывается атомарно, точка разрушения хранится только на сервере.
+    if (url.pathname === '/api/winter/snowball/start' && req.method === 'POST') {
+      const user = getTelegramUser(req);
+      if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
+      await ensureUser(user, req);
+      const body = await readBody(req);
+      const stake = Number(body.stake);
+      if (!Number.isSafeInteger(stake) || stake < 1 || stake > 100000) return send(res, 400, { error: 'Ставка должна быть от 1 до 100 000 серебра' });
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        const account = await client.query('SELECT silver FROM users WHERE telegram_id=$1 FOR UPDATE', [String(user.id)]);
+        if (!account.rowCount || Number(account.rows[0].silver) < stake) {
+          await client.query('ROLLBACK');
+          return send(res, 409, { error: 'Недостаточно серебра для ставки' });
+        }
+        const existing = await client.query("SELECT id FROM winter_snowballs WHERE telegram_id=$1 AND status='active' FOR UPDATE", [String(user.id)]);
+        if (existing.rowCount) {
+          await client.query('ROLLBACK');
+          return send(res, 409, { error: 'У тебя уже растёт снежный ком' });
+        }
+        const crashAt = Number((1.15 + Math.random() * 3.85).toFixed(3));
+        await client.query('UPDATE users SET silver=silver-$1 WHERE telegram_id=$2', [stake, String(user.id)]);
+        const created = await client.query(
+          "INSERT INTO winter_snowballs (telegram_id, stake, crash_at) VALUES ($1,$2,$3) RETURNING id, started_at",
+          [String(user.id), stake, crashAt]
+        );
+        const newBalance = Number(account.rows[0].silver) - stake;
+        await client.query('COMMIT');
+        return send(res, 201, { success: true, id: Number(created.rows[0].id), stake, multiplier: 1, silver: newBalance, started_at: created.rows[0].started_at });
+      } catch (error) {
+        await client.query('ROLLBACK');
+        if (error.code === '23505') return send(res, 409, { error: 'У тебя уже растёт снежный ком' });
+        throw error;
+      } finally { client.release(); }
+    }
+
+    // Фиксация выигрыша проверяет краш на сервере — клиент не может подменить множитель.
+    if (url.pathname === '/api/winter/snowball/cashout' && req.method === 'POST') {
+      const user = getTelegramUser(req);
+      if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        const roundResult = await client.query(
+          "SELECT * FROM winter_snowballs WHERE telegram_id=$1 AND status='active' ORDER BY id DESC LIMIT 1 FOR UPDATE",
+          [String(user.id)]
+        );
+        if (!roundResult.rowCount) {
+          await client.query('ROLLBACK');
+          return send(res, 409, { error: 'Активный снежный ком не найден' });
+        }
+        const round = roundResult.rows[0];
+        const elapsed = Math.max(0, (Date.now() - new Date(round.started_at).getTime()) / 1000);
+        const multiplier = Number(Math.pow(1.16, elapsed).toFixed(2));
+        if (multiplier >= Number(round.crash_at)) {
+          await client.query("UPDATE winter_snowballs SET status='crashed', multiplier=crash_at, settled_at=NOW() WHERE id=$1", [round.id]);
+          await client.query('COMMIT');
+          return send(res, 200, { success: false, crashed: true, lost: Number(round.stake) });
+        }
+        const payout = Math.floor(Number(round.stake) * multiplier);
+        await client.query("UPDATE winter_snowballs SET status='cashed_out', multiplier=$1, payout=$2, settled_at=NOW() WHERE id=$3", [multiplier, payout, round.id]);
+        const balance = await client.query('UPDATE users SET silver=silver+$1 WHERE telegram_id=$2 RETURNING silver', [payout, String(user.id)]);
+        await client.query('COMMIT');
+        return send(res, 200, { success: true, multiplier, payout, silver: Number(balance.rows[0].silver) });
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+      } finally { client.release(); }
     }
 
     // Главная страница
