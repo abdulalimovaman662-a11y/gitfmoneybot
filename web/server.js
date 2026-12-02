@@ -2360,7 +2360,7 @@ const server = http.createServer(async (req, res) => {
 
     if(url.pathname==='/api/winter/tasks'&&req.method==='GET'){
       const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
-      const [activity,claims]=await Promise.all([pool.query('SELECT event_type,COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 GROUP BY event_type',[String(user.id)]),pool.query('SELECT task_code FROM winter_task_claims WHERE telegram_id=$1',[String(user.id)])]);
+      const [activity,claims]=await Promise.all([pool.query('SELECT event_type,COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND created_at >= TIMESTAMPTZ '2026-12-01 00:00:00+00' AND created_at < TIMESTAMPTZ '2027-02-01 00:00:00+00' GROUP BY event_type',[String(user.id)]),pool.query('SELECT task_code FROM winter_task_claims WHERE telegram_id=$1',[String(user.id)])]);
       const totals=Object.fromEntries(activity.rows.map(r=>[r.event_type,Number(r.total)])),claimed=new Set(claims.rows.map(r=>r.task_code));
       const tasks=getWinterTaskDefinitions().map(task=>{const progress=Math.min(task.target,totals[task.eventType]||0);return {...task,progress,completed:progress>=task.target,claimed:claimed.has(task.code)};});
       return send(res,200,{tasks,total:tasks.length,completed:tasks.filter(t=>t.completed).length,claimed:tasks.filter(t=>t.claimed).length});
@@ -2369,7 +2369,7 @@ const server = http.createServer(async (req, res) => {
       const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
       const body=await readBody(req),task=getWinterTaskDefinitions().find(t=>t.code===String(body.code||''));if(!task)return send(res,404,{error:'Задание не найдено'});
       const client=await pool.connect();try{await client.query('BEGIN');
-        const p=await client.query('SELECT COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND event_type=$2',[String(user.id),task.eventType]);
+        const p=await client.query('SELECT COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND event_type=$2 AND created_at >= TIMESTAMPTZ '2026-12-01 00:00:00+00' AND created_at < TIMESTAMPTZ '2027-02-01 00:00:00+00'',[String(user.id),task.eventType]);
         if(Number(p.rows[0].total)<task.target){await client.query('ROLLBACK');return send(res,409,{error:'Задание ещё не выполнено'});}
         const ins=await client.query('INSERT INTO winter_task_claims (telegram_id,task_code,xp_awarded,silver_awarded) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING RETURNING task_code',[String(user.id),task.code,task.xp,task.silver]);
         if(!ins.rowCount){await client.query('ROLLBACK');return send(res,409,{error:'Награда уже получена'});}
