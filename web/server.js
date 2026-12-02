@@ -409,6 +409,16 @@ async function initDatabase() {
       claimed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
+    CREATE TABLE IF NOT EXISTS winter_task_claims (
+      telegram_id BIGINT NOT NULL REFERENCES users(telegram_id), task_code TEXT NOT NULL,
+      xp_awarded INTEGER NOT NULL, silver_awarded INTEGER NOT NULL,
+      claimed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (telegram_id,task_code)
+    );
+    CREATE TABLE IF NOT EXISTS winter_pass_purchases (
+      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id),
+      stars INTEGER NOT NULL CHECK (stars=150), charge_id TEXT NOT NULL UNIQUE,
+      purchased_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
     CREATE TABLE IF NOT EXISTS winter_snowballs (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id),
@@ -426,6 +436,16 @@ async function initDatabase() {
       ON winter_snowballs(telegram_id, started_at DESC);
   `);
   await initProgressionDatabase(pool);
+}
+
+
+const WINTER_TASK_TARGETS={daily_visit:[1,2,3,5,7,10,14,21,30,40,50,60,75,90,105,120,150],spin_completed:[1,3,5,10,20,30,50,75,100,150,200,300,400,500,650,800,1000],battle_completed:[1,2,3,5,8,10,15,20,25,30,40,50,60,75,90,110,130],nft_collected:[1,2,3,5,8,10,15,20,25,30,40,50,60,75,90,110,130],referral_completed:[1,2,3,5,8,10,15,20,25,30,40,50,60,75,90,110,130]};
+const WINTER_TASK_LABELS={daily_visit:['Посещение','Заходи в GiftsDrop в разные дни'],spin_completed:['Рулетка','Завершай прокрутки рулетки'],battle_completed:['Арена','Завершай NFT-батлы'],nft_collected:['Коллекция','Получай NFT-подарки'],referral_completed:['Друзья','Приглашай новых игроков']};
+function getWinterTaskDefinitions(){return Object.entries(WINTER_TASK_TARGETS).flatMap(([eventType,targets])=>targets.map((target,index)=>{const [group,description]=WINTER_TASK_LABELS[eventType];return {code:eventType+'_'+target,eventType,group,title:group+' · этап '+(index+1),description:description+' — '+target,target,xp:20+index*10,silver:10+index*5};}));}
+async function createWinterPassInvoice(telegramId){
+ const payload='winterpass:'+String(telegramId)+':150';
+ const response=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/createInvoiceLink`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'GiftsDrop · New Year Premium Pass',description:'Премиальная ветка сезонного пропуска на весь зимний сезон',payload,currency:'XTR',prices:[{label:'New Year Premium Pass',amount:150}]})});
+ const data=await response.json();if(!response.ok||!data.ok||!data.result)throw new Error(data.description||'Telegram не создал счёт');return data.result;
 }
 
 function send(res, status, data) {
@@ -2219,6 +2239,55 @@ const server = http.createServer(async (req, res) => {
       } finally {
         client.release();
       }
+    }
+
+
+    if(url.pathname==='/api/internal/winter/premium/validate'&&req.method==='POST'){
+      if(req.headers['x-bot-token']!==BOT_TOKEN)return send(res,403,{valid:false,error:'Доступ запрещён'});
+      const body=await readBody(req),telegramId=String(body.telegram_id||'');
+      if(!/^\d+$/.test(telegramId)||Number(body.stars)!==150||body.currency!=='XTR')return send(res,400,{valid:false});
+      const owned=await pool.query('SELECT 1 FROM winter_pass_purchases WHERE telegram_id=$1',[telegramId]);
+      return send(res,200,{valid:owned.rowCount===0});
+    }
+    if(url.pathname==='/api/internal/winter/premium/paid'&&req.method==='POST'){
+      if(req.headers['x-bot-token']!==BOT_TOKEN)return send(res,403,{error:'Доступ запрещён'});
+      const body=await readBody(req),telegramId=String(body.telegram_id||''),chargeId=String(body.charge_id||'');
+      if(!/^\d+$/.test(telegramId)||Number(body.stars)!==150||body.currency!=='XTR'||!chargeId)return send(res,400,{error:'Некорректные данные платежа'});
+      const client=await pool.connect();
+      try{await client.query('BEGIN');const old=await client.query('SELECT charge_id FROM winter_pass_purchases WHERE telegram_id=$1 FOR UPDATE',[telegramId]);
+        if(old.rowCount){if(old.rows[0].charge_id===chargeId){await client.query('COMMIT');return send(res,200,{success:true,already_paid:true});}await client.query('ROLLBACK');return send(res,409,{error:'Premium Pass уже активирован'});}
+        await client.query('INSERT INTO winter_pass_purchases (telegram_id,stars,charge_id) VALUES ($1,150,$2)',[telegramId,chargeId]);await client.query('COMMIT');return send(res,200,{success:true});
+      }catch(error){await client.query('ROLLBACK');if(error.code==='23505')return send(res,409,{error:'Платёж уже использован'});throw error;}finally{client.release();}
+    }
+    if(url.pathname==='/api/winter/tasks'&&req.method==='GET'){
+      const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
+      const [activity,claims]=await Promise.all([pool.query('SELECT event_type,COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 GROUP BY event_type',[String(user.id)]),pool.query('SELECT task_code FROM winter_task_claims WHERE telegram_id=$1',[String(user.id)])]);
+      const totals=Object.fromEntries(activity.rows.map(r=>[r.event_type,Number(r.total)])),claimed=new Set(claims.rows.map(r=>r.task_code));
+      const tasks=getWinterTaskDefinitions().map(task=>{const progress=Math.min(task.target,totals[task.eventType]||0);return {...task,progress,completed:progress>=task.target,claimed:claimed.has(task.code)};});
+      return send(res,200,{tasks,total:tasks.length,completed:tasks.filter(t=>t.completed).length,claimed:tasks.filter(t=>t.claimed).length});
+    }
+    if(url.pathname==='/api/winter/tasks/claim'&&req.method==='POST'){
+      const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
+      const body=await readBody(req),task=getWinterTaskDefinitions().find(t=>t.code===String(body.code||''));if(!task)return send(res,404,{error:'Задание не найдено'});
+      const client=await pool.connect();try{await client.query('BEGIN');
+        const p=await client.query('SELECT COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND event_type=$2',[String(user.id),task.eventType]);
+        if(Number(p.rows[0].total)<task.target){await client.query('ROLLBACK');return send(res,409,{error:'Задание ещё не выполнено'});}
+        const ins=await client.query('INSERT INTO winter_task_claims (telegram_id,task_code,xp_awarded,silver_awarded) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING RETURNING task_code',[String(user.id),task.code,task.xp,task.silver]);
+        if(!ins.rowCount){await client.query('ROLLBACK');return send(res,409,{error:'Награда уже получена'});}
+        await awardXp(client,String(user.id),task.xp,'winter_task','winter-task:'+task.code+':'+String(user.id));await client.query('UPDATE users SET silver=silver+$1 WHERE telegram_id=$2',[task.silver,String(user.id)]);
+        const a=await client.query('SELECT silver,xp FROM users WHERE telegram_id=$1',[String(user.id)]);await client.query('COMMIT');
+        return send(res,200,{success:true,xp:task.xp,silver_awarded:task.silver,silver:Number(a.rows[0].silver),total_xp:Number(a.rows[0].xp)});
+      }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+    }
+    if(url.pathname==='/api/winter/premium'&&req.method==='GET'){
+      const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
+      const r=await pool.query('SELECT stars,purchased_at FROM winter_pass_purchases WHERE telegram_id=$1',[String(user.id)]);
+      return send(res,200,{premium:r.rowCount>0,stars:r.rowCount?Number(r.rows[0].stars):0,purchased_at:r.rows[0]?.purchased_at||null});
+    }
+    if(url.pathname==='/api/winter/premium/invoice'&&req.method==='POST'){
+      const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
+      const owned=await pool.query('SELECT 1 FROM winter_pass_purchases WHERE telegram_id=$1',[String(user.id)]);if(owned.rowCount)return send(res,409,{error:'Premium Pass уже активирован'});
+      return send(res,200,{invoice_link:await createWinterPassInvoice(user.id),stars:150});
     }
 
     // GiftsDrop New Year 2027: сезонный подарок у ёлки — максимум две прокрутки.
