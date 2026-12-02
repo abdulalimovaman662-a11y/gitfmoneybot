@@ -2324,7 +2324,7 @@ const server = http.createServer(async (req, res) => {
     if(url.pathname==='/api/admin/winter/nft-claims/fulfill'&&req.method==='POST'){
       const admin=await requireAdmin(req);if(!admin)return send(res,403,{error:'Доступ запрещён'});
       const body=await readBody(req),telegramId=String(body.telegram_id||''),level=Number(body.level),track=String(body.track||''),note=String(body.note||'').slice(0,300);
-      if(!/^\\d+$/.test(telegramId)||!Number.isInteger(level)||level<1||level>50||!['free','premium'].includes(track))return send(res,400,{error:'Некорректная заявка'});
+      if(!/^\d+$/.test(telegramId)||!Number.isInteger(level)||level<1||level>50||!['free','premium'].includes(track))return send(res,400,{error:'Некорректная заявка'});
       const result=await pool.query(
         "UPDATE winter_pass_reward_claims SET status='fulfilled',fulfilled_at=NOW(),fulfilled_by=$4,delivery_note=$5 WHERE telegram_id=$1 AND level=$2 AND track=$3 AND status='pending_admin' RETURNING telegram_id,level,track",
         [telegramId,level,track,String(admin.id),note]
