@@ -1860,6 +1860,11 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(255,40,72,.28),transpar
 .gd-winter-task em{display:block;margin-top:5px;color:#f5d58e;font-size:11px;font-style:normal}.gd-winter-task button{min-width:76px;padding:8px;border:0;border-radius:9px;background:#e8c778;color:#25150e;font-weight:800;font-size:11px}
 .gd-winter-task button:disabled{opacity:.45}.gd-winter-task-progress{height:4px;margin-top:8px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
 .gd-winter-task-progress i{display:block;height:100%;background:linear-gradient(90deg,#8edaff,#ffe19a)}
+
+.gd-pass-reward-list{display:grid;gap:6px;max-height:460px;overflow:auto;margin-top:12px}
+.gd-pass-reward-row{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:center;padding:7px;border-radius:9px;background:rgba(255,255,255,.045);font-size:10px}
+.gd-pass-reward-row b{color:#f6d994}.gd-pass-reward-row button{padding:7px 4px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:rgba(255,255,255,.08);color:#fff;font-size:10px;font-weight:800}
+.gd-pass-reward-row button:disabled{opacity:.42}.gd-pass-reward-row button.ready{background:linear-gradient(110deg,#ffe5a0,#d5a94e);color:#28170d}
 </style>
 </head>
 <body>
@@ -1943,7 +1948,7 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(255,40,72,.28),transpar
   <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ПРОПУСК</small><h3>❄ NEW YEAR PASS</h3></div><b>50 LVL</b></div>
   <div class="gd-pass-track"><div class="gd-pass-track-fill" id="gdPassProgress"></div></div>
   <div class="gd-pass-meta"><span>Твой уровень: <b id="gdPassLevel">1</b> / 50</span><span id="gdPassXp">0 XP</span></div>
-  <div class="gd-pass-rewards"><div><strong>БЕСПЛАТНО</strong><span>Серебро · прокрутки · NFT</span></div><div class="premium"><strong>PREMIUM · 150 ⭐</strong><span id="gdWinterPremiumState">Дополнительная линия наград</span><button class="gd-winter-premium-button" id="gdWinterPremiumButton" onclick="buyWinterPremium()">ОТКРЫТЬ PREMIUM · 150 ⭐</button></div></div>
+  <div class="gd-pass-rewards"><div><strong>БЕСПЛАТНО</strong><span>Серебро · прокрутки · NFT</span></div><div class="premium"><strong>PREMIUM · 150 ⭐</strong><span id="gdWinterPremiumState">Дополнительная линия наград</span><button class="gd-winter-premium-button" id="gdWinterPremiumButton" onclick="buyWinterPremium()">ОТКРЫТЬ PREMIUM · 150 ⭐</button></div><div class="gd-pass-reward-list" id="gdPassRewardList"><div class="gd-winter-note">Загружаем награды 50 уровней…</div></div></div>
   <div class="gd-winter-note">Оплата проходит через Telegram Stars. Premium откроется только после подтверждения успешного платежа ботом.</div>
  </section>
  <section class="gd-winter-panel">
@@ -2835,7 +2840,7 @@ async function loadAccount() {
   document.getElementById('silverBalance').textContent=data.silver;
   document.getElementById('spinsBalance').textContent=data.free_spins;
   referralLink=data.referral_link || '';
-  loadWinterTasks();refreshWinterPremium();
+  loadWinterTasks();refreshWinterPremium();loadWinterPassRewards();
   const winterXp=Number(data.xp||0);
   const winterLevel=Math.min(50,Math.floor(winterXp/100)+1);
   const winterLevelEl=document.getElementById('gdPassLevel');
@@ -3684,6 +3689,10 @@ function renderNftBattleResult(battle){
 </script>
 
 <script>
+
+
+async function loadWinterPassRewards(){const root=document.getElementById('gdPassRewardList');if(!root)return;try{const data=await api('/api/winter/pass/rewards');root.replaceChildren();for(let level=1;level<=50;level++){const row=document.createElement('div');row.className='gd-pass-reward-row';const num=document.createElement('b');num.textContent='LVL '+level;row.appendChild(num);for(const track of ['free','premium']){const reward=data.rewards.find(r=>r.level===level&&r.track===track),btn=document.createElement('button');btn.textContent=(track==='free'?'FREE: ':'PREM: ')+reward.label;if(reward.claimed)btn.textContent=reward.status==='pending_admin'?'NFT · ОЖИДАЕТ':'✓ '+(track==='free'?'FREE':'PREM');btn.disabled=!reward.unlocked||reward.claimed;if(reward.unlocked&&!reward.claimed)btn.classList.add('ready');btn.addEventListener('click',()=>claimWinterPassReward(level,track,btn));row.appendChild(btn);}root.appendChild(row);}}catch(e){root.textContent='Не удалось загрузить награды: '+e.message;}}
+async function claimWinterPassReward(level,track,button){button.disabled=true;try{const r=await api('/api/winter/pass/rewards/claim',{method:'POST',body:JSON.stringify({level,track})});const silver=document.getElementById('silverBalance'),spins=document.getElementById('spinsBalance');if(silver)silver.textContent=r.silver;if(spins)spins.textContent=r.free_spins;await loadWinterPassRewards();alert(r.status==='pending_admin'?'Заявка на NFT отправлена администратору.':'Награда получена: '+r.reward);}catch(e){button.disabled=false;alert(e.message);}}
 
 async function loadWinterTasks(){
  const root=document.getElementById('gdWinterTasks');if(!root)return;
