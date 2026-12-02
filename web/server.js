@@ -450,7 +450,7 @@ const WINTER_TASK_LABELS={daily_visit:['Посещение','Заходи в Gif
 function getWinterTaskDefinitions(){return Object.entries(WINTER_TASK_TARGETS).flatMap(([eventType,targets])=>targets.map((target,index)=>{const [group,description]=WINTER_TASK_LABELS[eventType];return {code:eventType+'_'+target,eventType,group,title:group+' · этап '+(index+1),description:description+' — '+target,target,xp:20+index*10,silver:10+index*5};}));}
 async function createWinterPassInvoice(telegramId){
  const payload='winterpass:'+String(telegramId)+':150';
- const response=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/createInvoiceLink`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'GiftsDrop · New Year Premium Pass',description:'Премиальная ветка сезонного пропуска на весь зимний сезон',payload,currency:'XTR',prices:[{label:'New Year Premium Pass',amount:150}]})});
+ const response=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/createInvoiceLink`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'GiftsDrop New Year Pass',description:'Премиальная ветка сезонного пропуска на весь зимний сезон',payload,currency:'XTR',prices:[{label:'New Year Premium Pass',amount:150}]})});
  const data=await response.json();if(!response.ok||!data.ok||!data.result)throw new Error(data.description||'Telegram не создал счёт');return data.result;
 }
 
