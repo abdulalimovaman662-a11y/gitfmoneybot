@@ -445,8 +445,8 @@ async function initDatabase() {
 }
 
 
-const WINTER_TASK_TARGETS={daily_visit:[1,2,3,5,7,10,14,21,30,40,50,60,75,90,105,120,150],spin_completed:[1,3,5,10,20,30,50,75,100,150,200,300,400,500,650,800,1000],battle_completed:[1,2,3,5,8,10,15,20,25,30,40,50,60,75,90,110,130],nft_collected:[1,2,3,5,8,10,15,20,25,30,40,50,60,75,90,110,130],referral_completed:[1,2,3,5,8,10,15,20,25,30,40,50,60,75,90,110,130]};
-const WINTER_TASK_LABELS={daily_visit:['Посещение','Заходи в GiftsDrop в разные дни'],spin_completed:['Рулетка','Завершай прокрутки рулетки'],battle_completed:['Арена','Завершай NFT-батлы'],nft_collected:['Коллекция','Получай NFT-подарки'],referral_completed:['Друзья','Приглашай новых игроков']};
+const WINTER_TASK_TARGETS={daily_visit:[1,2,3,5,7,10,14,21,30,45,60,90,120,150],spin_completed:[1,3,5,10,20,35,50,75,100,150,250,400,650,1000],battle_completed:[1,2,3,5,8,10,15,20,30,40,60,80,100,130],nft_collected:[1,2,3,5,8,10,15,20,30,40,60,80,100,130],referral_completed:[1,2,3,5,8,10,15,20,30,40,60,80,100,130],snowball_saved:[1,2,3,5,8,10,15,20,30,40,50,75,100,150,200]};
+const WINTER_TASK_LABELS={daily_visit:['Посещение','Заходи в GiftsDrop в разные дни'],spin_completed:['Рулетка','Завершай прокрутки рулетки'],battle_completed:['Арена','Завершай NFT-батлы'],nft_collected:['Коллекция','Получай NFT-подарки'],referral_completed:['Друзья','Приглашай новых игроков'],snowball_saved:['Снежный ком','Сохраняй снежный ком и забирай множитель']};
 function getWinterTaskDefinitions(){return Object.entries(WINTER_TASK_TARGETS).flatMap(([eventType,targets])=>targets.map((target,index)=>{const [group,description]=WINTER_TASK_LABELS[eventType];return {code:eventType+'_'+target,eventType,group,title:group+' · этап '+(index+1),description:description+' — '+target,target,xp:20+index*10,silver:10+index*5};}));}
 async function createWinterPassInvoice(telegramId){
  const payload='winterpass:'+String(telegramId)+':150';
@@ -2436,6 +2436,7 @@ const server = http.createServer(async (req, res) => {
         }
         const payout = Math.floor(Number(round.stake) * multiplier);
         await client.query("UPDATE winter_snowballs SET status='cashed_out', multiplier=$1, payout=$2, settled_at=NOW() WHERE id=$3", [multiplier, payout, round.id]);
+        await recordActivity(client, String(user.id), 'snowball_saved', 'snowball:' + String(round.id));
         const balance = await client.query('UPDATE users SET silver=silver+$1 WHERE telegram_id=$2 RETURNING silver', [payout, String(user.id)]);
         await client.query('COMMIT');
         return send(res, 200, { success: true, multiplier, payout, silver: Number(balance.rows[0].silver) });
