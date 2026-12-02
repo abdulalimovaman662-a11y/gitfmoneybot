@@ -480,6 +480,17 @@ async def pre_checkout(query: PreCheckoutQuery):
         except (ValueError, IndexError):
             valid = False
 
+    elif payload.startswith("winterpass:"):
+        try:
+            parts = payload.split(":")
+            user_id, stars = int(parts[1]), int(parts[2])
+            valid = user_id == query.from_user.id and stars == 150 and query.currency == "XTR" and query.total_amount == 150
+            if valid:
+                check = await internal_api("/api/internal/winter/premium/validate", "POST", {"telegram_id": str(user_id), "stars": 150, "currency": "XTR"})
+                valid = check.get("valid") is True
+        except Exception:
+            valid = False
+
     elif payload.startswith("gift:"):
         order = parse_gift_payload(payload)
 
@@ -567,6 +578,25 @@ async def successful_payment(message: Message):
                 f"gift-payment-review-{order['order_id']}"
             )
 
+        return
+
+    if payload.startswith("winterpass:"):
+        try:
+            parts = payload.split(":")
+            user_id, stars = int(parts[1]), int(parts[2])
+        except (ValueError, IndexError):
+            await message.answer("Платёж получен, но данные Premium Pass некорректны. Напиши в поддержку.")
+            return
+        if user_id != message.from_user.id or stars != 150 or payment.currency != "XTR" or payment.total_amount != 150:
+            await message.answer("Данные оплаты Premium Pass не совпали. Напиши в поддержку.")
+            return
+        try:
+            await internal_api("/api/internal/winter/premium/paid", "POST", {"telegram_id": str(user_id), "stars": 150, "currency": "XTR", "charge_id": payment.telegram_payment_charge_id})
+            await message.answer("❄️ Premium New Year Pass активирован! Дополнительная ветка наград открыта.")
+        except Exception as error:
+            await message.answer("Telegram подтвердил оплату, но активация задерживается. Не оплачивай повторно — поддержка проверит платёж.")
+            if ADMIN_ID:
+                await bot.send_message(ADMIN_ID, f"⚠️ Ошибка активации Winter Premium для {user_id}: {error}")
         return
 
     # New silver top-ups: one Telegram Star credits one silver.
