@@ -2369,7 +2369,7 @@ const server = http.createServer(async (req, res) => {
       const user=getTelegramUser(req);if(!user)return send(res,401,{error:'Ошибка авторизации Telegram'});await ensureUser(user,req);
       const body=await readBody(req),task=getWinterTaskDefinitions().find(t=>t.code===String(body.code||''));if(!task)return send(res,404,{error:'Задание не найдено'});
       const client=await pool.connect();try{await client.query('BEGIN');
-        const p=await client.query('SELECT COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND event_type=$2 AND created_at >= TIMESTAMPTZ '2026-12-01 00:00:00+00' AND created_at < TIMESTAMPTZ '2027-02-01 00:00:00+00'',[String(user.id),task.eventType]);
+        const p=await client.query("SELECT COALESCE(SUM(amount),0)::int AS total FROM activity_events WHERE telegram_id=$1 AND event_type=$2 AND created_at >= TIMESTAMPTZ '2026-12-01 00:00:00+00' AND created_at < TIMESTAMPTZ '2027-02-01 00:00:00+00'",[String(user.id),task.eventType]);
         if(Number(p.rows[0].total)<task.target){await client.query('ROLLBACK');return send(res,409,{error:'Задание ещё не выполнено'});}
         const ins=await client.query('INSERT INTO winter_task_claims (telegram_id,task_code,xp_awarded,silver_awarded) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING RETURNING task_code',[String(user.id),task.code,task.xp,task.silver]);
         if(!ins.rowCount){await client.query('ROLLBACK');return send(res,409,{error:'Награда уже получена'});}
