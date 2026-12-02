@@ -1970,6 +1970,15 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(255,40,72,.28),transpar
   <div class="gd-winter-note">Если ком разрушится — ставка сгорает. Если успеешь сохранить шар — получишь ставку × текущий множитель.</div>
   <div id="gdSnowballMessage" role="status"></div>
  </section>
+ <section class="gd-winter-panel">
+  <div class="gd-winter-panel-head"><div><small>ТВОИ РЕЗУЛЬТАТЫ</small><h3>🏅 ДОСТИЖЕНИЯ СЕЗОНА</h3></div><b id="gdWinterAchievementCount">0 / 6</b></div>
+  <div class="gd-winter-task-list" id="gdWinterAchievements"><div class="gd-winter-note">Загружаем достижения…</div></div>
+ </section>
+ <section class="gd-winter-panel">
+  <div class="gd-winter-panel-head"><div><small>СОРЕВНОВАНИЕ</small><h3>🏆 ЗИМНИЙ РЕЙТИНГ</h3></div><b>TOP 20</b></div>
+  <div class="gd-winter-note" id="gdWinterMyRank">Загружаем твоё место…</div>
+  <div class="gd-winter-task-list" id="gdWinterLeaderboard"><div class="gd-winter-note">Загружаем рейтинг…</div></div>
+ </section>
  <div class="home-intro">
   <div class="home-kicker">GIFTSDROP • PREMIUM EXPERIENCE</div>
   <h1 class="home-title">Выбери свой раздел</h1>
@@ -2198,6 +2207,11 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(255,40,72,.28),transpar
   <h2>Заявки на пополнение</h2>
   <button class="secondary" onclick="loadRequests()">ОБНОВИТЬ ЗАЯВКИ</button>
   <div id="adminMessage"></div><div id="requests"></div>
+  <hr style="border-color:rgba(255,255,255,.08);margin:18px 0">
+  <h2>Зимние NFT-награды</h2>
+  <p class="muted">Заявки игроков за 25-й и 50-й уровни Premium-пропуска. Отмечай выдачу только после отправки подарка.</p>
+  <button class="secondary" onclick="loadWinterNftClaims()">ОБНОВИТЬ ЗИМНИЕ NFT</button>
+  <div id="winterNftAdminMessage"></div><div id="winterNftAdminClaims"></div>
  </div>
 </section>
 
@@ -3121,7 +3135,8 @@ async function checkAdmin() {
    loadRequests(),
    loadPrizeClaims(),
    loadWithdrawalRequests(),
-   loadGiftAdminOrders()
+   loadGiftAdminOrders(),
+   loadWinterNftClaims()
   ]);
  } catch(error) {
   document.getElementById('adminPanel').style.display='none';
@@ -3706,6 +3721,68 @@ async function claimWinterTask(code,button){button.disabled=true;try{const r=awa
 async function refreshWinterPremium(){const button=document.getElementById('gdWinterPremiumButton'),state=document.getElementById('gdWinterPremiumState');try{const d=await api('/api/winter/premium');if(d.premium){if(state)state.textContent='Premium активирован';if(button){button.textContent='PREMIUM АКТИВЕН';button.disabled=true;}await loadWinterPassRewards();return true;}return false;}catch(e){console.warn('Winter Premium:',e.message);return false;}}
 async function buyWinterPremium(){const button=document.getElementById('gdWinterPremiumButton');if(!button)return;button.disabled=true;button.textContent='СОЗДАЁМ СЧЁТ…';try{const d=await api('/api/winter/premium/invoice',{method:'POST',body:'{}'});if(!d.invoice_link)throw new Error('Telegram не вернул ссылку на оплату');tg.openInvoice(d.invoice_link,async status=>{if(status==='paid'){button.textContent='ПРОВЕРЯЕМ ОПЛАТУ…';for(let attempt=0;attempt<8;attempt++){if(await refreshWinterPremium())return;await new Promise(r=>setTimeout(r,1000));}button.disabled=false;button.textContent='ПРОВЕРИТЬ PREMIUM';button.onclick=refreshWinterPremium;}else{button.disabled=false;button.textContent=status==='failed'?'ПОВТОРИТЬ ОПЛАТУ · 150 ⭐':'ОТКРЫТЬ PREMIUM · 150 ⭐';}});}catch(e){button.disabled=false;button.textContent='ОТКРЫТЬ PREMIUM · 150 ⭐';alert(e.message);}}
 
+async function loadWinterAchievements(){
+ const root=document.getElementById('gdWinterAchievements');if(!root)return;
+ try{
+  const data=await api('/api/winter/achievements'),count=document.getElementById('gdWinterAchievementCount');
+  if(count)count.textContent=data.unlocked+' / '+data.total;
+  root.replaceChildren();
+  data.achievements.forEach(item=>{
+   const card=document.createElement('div');card.className='gd-winter-task';
+   const info=document.createElement('div'),title=document.createElement('b'),desc=document.createElement('small'),progress=document.createElement('em'),bar=document.createElement('div'),fill=document.createElement('i');
+   title.textContent=(item.unlocked?'🏅 ':'🔒 ')+item.title;desc.textContent=item.description;progress.textContent=item.progress+' / '+item.target;
+   bar.className='gd-winter-task-progress';fill.style.width=(item.progress/item.target*100)+'%';bar.appendChild(fill);info.append(title,desc,progress,bar);card.append(info);
+   const state=document.createElement('button');state.textContent=item.unlocked?'ОТКРЫТО':'В ПРОЦЕССЕ';state.disabled=true;card.append(state);root.append(card);
+  });
+ }catch(error){root.textContent='Не удалось загрузить достижения: '+error.message;}
+}
+
+async function loadWinterLeaderboard(){
+ const root=document.getElementById('gdWinterLeaderboard');if(!root)return;
+ try{
+  const data=await api('/api/winter/leaderboard'),me=document.getElementById('gdWinterMyRank');
+  if(me)me.textContent=data.me?'Твоё место: #'+data.me.place+' · '+Number(data.me.season_xp).toLocaleString('ru-RU')+' XP':'Твоё место: пока нет сезонного опыта';
+  root.replaceChildren();
+  if(!data.players.length){root.textContent='Рейтинг появится после первых сезонных начислений XP.';return;}
+  data.players.forEach(player=>{
+   const row=document.createElement('div');row.className='gd-winter-task';
+   const info=document.createElement('div'),name=document.createElement('b'),score=document.createElement('small');
+   name.textContent=(player.place===1?'🥇 ':player.place===2?'🥈 ':player.place===3?'🥉 ':'#'+player.place+' ')+player.name+(player.is_me?' · ТЫ':'');
+   score.textContent=Number(player.season_xp).toLocaleString('ru-RU')+' XP';info.append(name,score);row.append(info);
+   const place=document.createElement('button');place.textContent='#'+player.place;place.disabled=true;row.append(place);root.append(row);
+  });
+ }catch(error){root.textContent='Не удалось загрузить рейтинг: '+error.message;}
+}
+
+async function loadWinterNftClaims(){
+ const root=document.getElementById('winterNftAdminClaims'),message=document.getElementById('winterNftAdminMessage');
+ if(!root||!message)return;
+ root.replaceChildren();message.textContent='Загружаем зимние NFT-заявки…';
+ try{
+  const data=await api('/api/admin/winter/nft-claims'),claims=data.claims||[];
+  message.textContent='Ожидают ручной выдачи: '+claims.length;
+  if(!claims.length){root.textContent='Новых заявок на зимние NFT нет.';return;}
+  claims.forEach(claim=>{
+   const card=document.createElement('div');card.className='request';
+   const info=document.createElement('div');
+   info.textContent='Premium NFT · уровень '+claim.level+' · '+claim.track.toUpperCase()+' · '+(claim.username?'@'+claim.username:claim.first_name||'Игрок')+' · Telegram ID '+claim.telegram_id;
+   const done=document.createElement('button');done.textContent='ОТМЕТИТЬ КАК ВЫДАННЫЙ';done.onclick=()=>fulfillWinterNftClaim(claim,done);
+   card.append(info,done);root.append(card);
+  });
+ }catch(error){message.textContent=error.message;}
+}
+
+async function fulfillWinterNftClaim(claim,button){
+ if(!confirm('Ты уже отправил NFT этому игроку в Telegram?'))return;
+ button.disabled=true;
+ const message=document.getElementById('winterNftAdminMessage');
+ try{
+  await api('/api/admin/winter/nft-claims/fulfill',{method:'POST',body:JSON.stringify({telegram_id:String(claim.telegram_id),level:Number(claim.level),track:claim.track})});
+  message.textContent='NFT за '+claim.level+' уровень отмечен как выданный. Игроку отправлено уведомление.';
+  await loadWinterNftClaims();
+ }catch(error){message.textContent=error.message;button.disabled=false;}
+}
+
 // New Year 2027 interactions
 let gdSnowballPoll=null;
 let gdSnowballStartedAt=0;
@@ -3717,7 +3794,7 @@ function stopWinterSnowballPoll(){if(gdSnowballPoll){clearInterval(gdSnowballPol
 async function startWinterSnowball(){const stake=Number(document.getElementById('gdSnowballStake').value);const button=document.getElementById('gdSnowballStart');button.disabled=true;gdWinterMessage('Собираем снежный ком…');try{const data=await api('/api/winter/snowball/start',{method:'POST',body:JSON.stringify({stake})});gdSnowballRoundActive=true;gdSnowballStartedAt=Date.now();document.getElementById('gdSnowballArt').textContent='☃️';document.getElementById('gdSnowballStatus').textContent='ШАР РАСТЁТ';document.getElementById('gdSnowballCashout').disabled=false;document.getElementById('gdSnowballBalance').textContent=Number(data.silver).toLocaleString('ru-RU');gdWinterMessage('Ставка принята. Успей сохранить шар!');stopWinterSnowballPoll();gdSnowballPoll=setInterval(tickWinterSnowball,120); }catch(error){button.disabled=false;gdWinterMessage(error.message);}}
 function tickWinterSnowball(){if(!gdSnowballRoundActive)return;const elapsed=(Date.now()-gdSnowballStartedAt)/1000;const multiplier=Math.pow(1.16,elapsed);const label=document.getElementById('gdSnowballMultiplier');if(label)label.textContent='×'+multiplier.toFixed(2);const art=document.getElementById('gdSnowballArt');if(art)art.style.transform='scale('+Math.min(1.5,.9+elapsed*.035)+')';if(multiplier>1.3)document.getElementById('gdSnowballStatus').textContent='НЕ РИСКУЙ СЛИШКОМ ДОЛГО';}
 async function cashoutWinterSnowball(){if(!gdSnowballRoundActive)return;const button=document.getElementById('gdSnowballCashout');button.disabled=true;try{const result=await api('/api/winter/snowball/cashout',{method:'POST',body:'{}'});gdSnowballRoundActive=false;stopWinterSnowballPoll();document.getElementById('gdSnowballStart').disabled=false;document.getElementById('gdSnowballMultiplier').textContent='×'+Number(result.multiplier||0).toFixed(2);document.getElementById('gdSnowballBalance').textContent=Number(result.silver||0).toLocaleString('ru-RU');if(result.crashed){document.getElementById('gdSnowballArt').textContent='💥';document.getElementById('gdSnowballStatus').textContent='ШАР РАЗРУШИЛСЯ';gdWinterMessage('Не успел! Ставка потеряна.');}else{document.getElementById('gdSnowballArt').textContent='❄️';document.getElementById('gdSnowballStatus').textContent='ШАР СОХРАНЁН';gdWinterMessage('Ты сохранил шар и получил '+Number(result.payout).toLocaleString('ru-RU')+' серебра!');}}catch(error){button.disabled=false;gdWinterMessage(error.message);}}
-(function initWinterPass(){const xp=Number(document.getElementById('xpValue')?.textContent||0);const level=Math.min(50,Math.floor(xp/100)+1);const el=document.getElementById('gdPassLevel');if(el)el.textContent=level;const fill=document.getElementById('gdPassProgress');if(fill)fill.style.width=((level-1)/49*100)+'%';const xpEl=document.getElementById('gdPassXp');if(xpEl)xpEl.textContent=xp.toLocaleString('ru-RU')+' XP';refreshWinterSnowball();loadWinterTasks();refreshWinterPremium();})();
+(function initWinterPass(){const xp=Number(document.getElementById('xpValue')?.textContent||0);const level=Math.min(50,Math.floor(xp/100)+1);const el=document.getElementById('gdPassLevel');if(el)el.textContent=level;const fill=document.getElementById('gdPassProgress');if(fill)fill.style.width=((level-1)/49*100)+'%';const xpEl=document.getElementById('gdPassXp');if(xpEl)xpEl.textContent=xp.toLocaleString('ru-RU')+' XP';refreshWinterSnowball();loadWinterTasks();refreshWinterPremium();loadWinterAchievements();loadWinterLeaderboard();})();
 
 </script>
 </body>
