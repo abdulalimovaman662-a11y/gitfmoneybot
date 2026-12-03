@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#300711">
-<title>🎅 GIFTS DROP · NEW YEAR</title>
+<title>GIFTS DROP · NEW YEAR</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
@@ -1869,9 +1869,57 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(255,40,72,.28),transpar
 .channel-subscribe-link{display:block;margin:12px 0 2px;padding:13px 12px;text-align:center;text-decoration:none;border:1px solid rgba(214,179,106,.35);border-radius:13px;color:#f4dfa5;background:linear-gradient(110deg,rgba(168,25,48,.24),rgba(214,179,106,.12));font-size:11px;font-weight:900;letter-spacing:.7px}
 .brand-mark{font-size:27px!important;filter:drop-shadow(0 3px 8px rgba(255,255,255,.2))}
 body:before{content:"❄  ✦  ❄  ✧  ❄";position:fixed;top:7px;left:0;right:0;text-align:center;color:rgba(255,255,255,.32);font-size:15px;letter-spacing:22px;pointer-events:none;z-index:0}
+
+/* Subscription wall: the application stays hidden until Telegram confirms membership. */
+body.gd-subscription-checking > :not(#gdSubscriptionGate),
+body.gd-subscription-locked > :not(#gdSubscriptionGate){
+ visibility:hidden!important;pointer-events:none!important
+}
+#gdSubscriptionGate{
+ display:none;position:fixed;inset:0;z-index:100000;place-items:center;
+ padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(255,207,90,.16),transparent 48%),linear-gradient(180deg,#11102b,#0d0c20);
+ color:#fbfaff;text-align:center
+}
+body.gd-subscription-checking #gdSubscriptionGate,
+body.gd-subscription-locked #gdSubscriptionGate{display:grid}
+.gd-subscription-panel{
+ width:min(100%,420px);padding:28px 22px;border-radius:24px;
+ border:1px solid rgba(255,207,90,.3);
+ background:linear-gradient(145deg,rgba(32,29,65,.98),rgba(17,16,43,.98));
+ box-shadow:0 20px 70px rgba(0,0,0,.48)
+}
+.gd-subscription-emblem{font-size:12px;letter-spacing:3px;color:#ffe69a;font-weight:900}
+.gd-subscription-panel h1{font:800 27px 'DM Sans';margin:16px 0 10px;color:#fff}
+.gd-subscription-panel p{font-size:13px;line-height:1.7;color:#c4c0dc}
+.gd-subscription-panel a,.gd-subscription-panel button{
+ display:block;width:100%;margin-top:13px;padding:15px 12px;border-radius:14px;
+ font:800 12px 'DM Sans';letter-spacing:1px;text-decoration:none
+}
+.gd-subscription-panel a{color:#211535;background:linear-gradient(110deg,#ffcf5a,#fff0b5)}
+.gd-subscription-panel button{color:#fff;background:rgba(116,229,255,.1);border:1px solid rgba(116,229,255,.35)}
+.gd-subscription-status{min-height:20px;margin-top:12px;font-size:11px!important;color:#ffe69a!important}
+.brand-mark{overflow:hidden;position:relative}
+.brand-mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.brand-mark-fallback{font-size:14px;font-weight:1000;letter-spacing:-1px}
+.logo{
+ background:linear-gradient(90deg,#fff3d4 0%,#e83d59 24%,#ffda79 48%,#fff 66%,#52d39b 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 9px rgba(255,207,90,.18))
+}
+.logo:after{content:' ✦';font-size:.72em;color:#ffda79;-webkit-text-fill-color:#ffda79}
 </style>
 </head>
-<body>
+<body class="gd-subscription-checking">
+<div id="gdSubscriptionGate" role="dialog" aria-modal="true" aria-labelledby="gdSubscriptionTitle">
+ <div class="gd-subscription-panel">
+  <div class="gd-subscription-emblem">GIFTS DROP · WINTER SEASON</div>
+  <h1 id="gdSubscriptionTitle">Сначала подпишись на канал</h1>
+  <p>Подписка обязательна для доступа ко всем разделам GiftsDrop. После подписки нажми кнопку проверки — мы проверим её прямо через Telegram.</p>
+  <a href="https://t.me/GiftsMoneyBot_official" onclick="openGiftsDropChannel(event)">📢 ПОДПИСАТЬСЯ НА КАНАЛ</a>
+  <button type="button" id="gdSubscriptionCheckButton" onclick="checkGiftsDropSubscription()">🔄 ПРОВЕРИТЬ ПОДПИСКУ</button>
+  <p class="gd-subscription-status" id="gdSubscriptionStatus">Проверяем подписку…</p>
+ </div>
+</div>
 
 <div id="gdLegalGate" role="dialog" aria-modal="true" aria-labelledby="gdLegalTitle">
  <div class="gd-legal-panel">
@@ -1927,7 +1975,7 @@ body:before{content:"❄  ✦  ❄  ✧  ❄";position:fixed;top:7px;left:0;righ
 <div id="gdSnowLayer" aria-hidden="true"></div>
 <header class="app-header">
  <div class="header-brand">
-  <div class="brand-mark" aria-label="Santa Claus">🎅</div>
+  <div class="brand-mark" aria-label="Аватар GiftsDrop"><span class="brand-mark-fallback">GD</span><img id="giftsDropBotAvatar" alt="GiftsDrop" loading="eager" hidden></div>
   <div class="brand-copy"><div class="logo">GIFTS<span>DROP</span></div><div class="subtitle">ИГРАЙ • ПОЛУЧАЙ • ПОБЕЖДАЙ</div></div>
  </div>
  <button class="help-button" onclick="openHelp()" aria-label="Помощь"><span>?</span> Помощь</button>
@@ -2315,6 +2363,67 @@ body:before{content:"❄  ✦  ❄  ✧  ❄";position:fixed;top:7px;left:0;righ
 const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
+
+let gdSubscriptionWasBlocked = false;
+
+async function checkGiftsDropSubscription() {
+ const status=document.getElementById('gdSubscriptionStatus');
+ const button=document.getElementById('gdSubscriptionCheckButton');
+ if(button)button.disabled=true;
+ if(status)status.textContent='Проверяем подписку через Telegram…';
+ try {
+  if(!tg.initData)throw new Error('Открой сайт через кнопку в Telegram-боте GiftsDrop.');
+  const response=await fetch('/api/me/channel-status',{
+   method:'GET',
+   headers:{'X-Telegram-Init-Data':tg.initData},
+   cache:'no-store'
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Не удалось проверить подписку.');
+  if(!data.subscribed){
+   gdSubscriptionWasBlocked=true;
+   document.body.classList.remove('gd-subscription-checking');
+   document.body.classList.add('gd-subscription-locked');
+   if(status)status.textContent='Подписка не найдена. Подпишись на канал и проверь ещё раз.';
+   return false;
+  }
+  document.body.classList.remove('gd-subscription-checking','gd-subscription-locked');
+  if(status)status.textContent='Подписка подтверждена!';
+  if(gdSubscriptionWasBlocked){window.location.reload();return true;}
+  return true;
+ } catch(error) {
+  gdSubscriptionWasBlocked=true;
+  document.body.classList.remove('gd-subscription-checking');
+  document.body.classList.add('gd-subscription-locked');
+  if(status)status.textContent=error.message||'Проверка временно недоступна. Попробуй ещё раз.';
+  return false;
+ } finally {
+  if(button)button.disabled=false;
+ }
+}
+
+function openGiftsDropChannel(event) {
+ if(event)event.preventDefault();
+ if(tg.openTelegramLink)tg.openTelegramLink('https://t.me/GiftsMoneyBot_official');
+ else window.location.href='https://t.me/GiftsMoneyBot_official';
+}
+
+async function loadGiftsDropBotAvatar() {
+ const img=document.getElementById('giftsDropBotAvatar');
+ const fallback=document.querySelector('.brand-mark-fallback');
+ if(!img)return;
+ try {
+  const response=await fetch('/api/bot/avatar',{cache:'force-cache'});
+  const data=await response.json().catch(()=>({}));
+  if(response.ok&&data.photo_url){
+   img.src=data.photo_url;img.hidden=false;
+   if(fallback)fallback.hidden=true;
+  }
+ } catch(error) { console.warn('Не удалось загрузить аватар GiftsDrop:',error); }
+}
+
+checkGiftsDropSubscription();
+loadGiftsDropBotAvatar();
 
 async function initHomeProfileTile() {
  const tile=document.getElementById('homeProfileArt');
