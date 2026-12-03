@@ -2435,6 +2435,9 @@ async function loadGiftsDropBotAvatar() {
 }
 
 checkGiftsDropSubscription();
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible')checkGiftsDropSubscription();
+});
 loadGiftsDropBotAvatar();
 
 async function initHomeProfileTile() {
@@ -2960,6 +2963,12 @@ async function api(url, options={}) {
   }
  });
  const data = await response.json().catch(()=>({}));
+ if(response.status===403&&data.subscription_required){
+  gdSubscriptionWasBlocked=true;
+  document.body.classList.add('gd-subscription-locked');
+  const gateStatus=document.getElementById('gdSubscriptionStatus');
+  if(gateStatus)gateStatus.textContent='Подписка не найдена. Подпишись на канал и проверь ещё раз.';
+ }
  if(!response.ok) throw new Error(data.error||'Ошибка сервера');
  return data;
 }
