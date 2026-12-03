@@ -1378,6 +1378,78 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    // Публичный логотип-аватар самого бота GiftsDrop (не эмодзи и не аватар посетителя).
+    if (url.pathname === '/api/bot/avatar' && req.method === 'GET') {
+      const meResponse = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getMe`);
+      const meData = await meResponse.json();
+      if (!meResponse.ok || !meData.ok || !meData.result) {
+        return send(res, 502, { error: 'Не удалось получить профиль бота' });
+      }
+
+      const photosResponse = await fetch(
+        `https://api.telegram.org/bot${BOT_TOKEN}/getUserProfilePhotos?user_id=${encodeURIComponent(meData.result.id)}&limit=1`
+      );
+      const photosData = await photosResponse.json();
+      if (!photosResponse.ok || !photosData.ok) {
+        return send(res, 502, { error: 'Не удалось получить аватар бота' });
+      }
+      const sizes = photosData.result && photosData.result.photos && photosData.result.photos[0];
+      if (!sizes || !sizes.length) return send(res, 200, { photo_url: null });
+
+      const photo = sizes[sizes.length - 1];
+      const fileResponse = await fetch(
+        `https://api.telegram.org/bot${BOT_TOKEN}/getFile?file_id=${encodeURIComponent(photo.file_id)}`
+      );
+      const fileData = await fileResponse.json();
+      if (!fileResponse.ok || !fileData.ok || !fileData.result || !fileData.result.file_path) {
+        return send(res, 502, { error: 'Не удалось загрузить аватар бота' });
+      }
+
+      const imageResponse = await fetch(
+        `https://api.telegram.org/file/bot${BOT_TOKEN}/${fileData.result.file_path}`
+      );
+      if (!imageResponse.ok) return send(res, 502, { error: 'Аватар бота временно недоступен' });
+      const contentType = imageResponse.headers.get('content-type') || 'image/jpeg';
+      const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
+      if (imageBuffer.length > 2 * 1024 * 1024) {
+        return send(res, 413, { error: 'Аватар бота слишком большой' });
+      }
+      return send(res, 200, {
+        photo_url: `data:${contentType};base64,${imageBuffer.toString('base64')}`
+      });
+    }
+
+    // Серверная блокировка всех функций сайта для неподписанных пользователей.
+    // Внутренние вызовы бота и только публичные ресурсы исключены.
+    if (
+      url.pathname.startsWith('/api/') &&
+      !url.pathname.startsWith('/api/internal/') &&
+      !['/api/me/channel-status', '/api/me/avatar', '/api/wins/recent'].includes(url.pathname)
+    ) {
+      const user = getTelegramUser(req);
+      if (!user) {
+        return send(res, 401, {
+          error: 'Открой GiftsDrop через Telegram, чтобы подтвердить аккаунт.'
+        });
+      }
+
+      try {
+        const subscribed = await checkRequiredChannel(user.id);
+        if (!subscribed) {
+          return send(res, 403, {
+            error: '⛔ Сначала подпишись на канал GiftsDrop.',
+            channel_url: 'https://t.me/GiftsMoneyBot_official',
+            subscription_required: true
+          });
+        }
+      } catch (error) {
+        return send(res, 503, {
+          error: error.message || 'Проверка подписки временно недоступна.',
+          subscription_required: true
+        });
+      }
+    }
+
     // Аватар текущего пользователя: Telegram Bot API, только для владельца initData.
     if (url.pathname === '/api/me/avatar' && req.method === 'GET') {
       const user = getTelegramUser(req);
