@@ -20,6 +20,15 @@ const pool = new Pool({ connectionString: DATABASE_URL });
 
 const toStars = (gram) => Math.ceil(gram * 62.6 / 10) * 10;
 
+// Краш-точка с 1% математическим преимуществом платформы.
+// Большинство раундов заканчивается ближе к 1.10x; высокие множители реже.
+// Криптографический RNG не зависит от клиента и не позволяет предсказать исход.
+function generateWinterSnowballCrashPoint() {
+  const roll = crypto.randomInt(0, 1_000_000) / 1_000_000;
+  const rawMultiplier = 0.99 / (1 - roll);
+  return Math.max(1.10, Math.min(10.00, Math.floor(rawMultiplier * 100) / 100));
+}
+
 const giftImage = (slug) =>
   `https://fragment.com/file/gifts/${slug}/thumb.webp`;
 
@@ -444,6 +453,10 @@ async function initDatabase() {
       payout INTEGER NOT NULL DEFAULT 0,
       settled_at TIMESTAMPTZ
     );
+    ALTER TABLE winter_snowballs DROP CONSTRAINT IF EXISTS winter_snowballs_crash_at_check;
+    ALTER TABLE winter_snowballs DROP CONSTRAINT IF EXISTS winter_snowballs_crash_at_range_check;
+    ALTER TABLE winter_snowballs ADD CONSTRAINT winter_snowballs_crash_at_range_check
+      CHECK (crash_at >= 1.10 AND crash_at <= 10.00);
     CREATE UNIQUE INDEX IF NOT EXISTS winter_snowballs_one_active
       ON winter_snowballs(telegram_id) WHERE status = 'active';
     CREATE INDEX IF NOT EXISTS winter_snowballs_user_recent
@@ -2529,12 +2542,13 @@ const server = http.createServer(async (req, res) => {
       if (!active.rowCount) return send(res, 200, { active: null, silver: Number(balance.rows[0]?.silver || 0) });
       const round = active.rows[0];
       const elapsed = Math.max(0, (Date.now() - new Date(round.started_at).getTime()) / 1000);
-      const multiplier = Number(Math.pow(1.16, elapsed).toFixed(2));
-      if (multiplier >= Number(round.crash_at)) {
+      const liveMultiplier = Math.pow(1.16, elapsed);
+      const multiplier = Math.floor(liveMultiplier * 100) / 100;
+      if (liveMultiplier >= Number(round.crash_at)) {
         await pool.query("UPDATE winter_snowballs SET status='crashed', settled_at=NOW(), multiplier=$1 WHERE id=$2 AND status='active'", [round.crash_at, round.id]);
         return send(res, 200, { active: null, crashed: true, lost: Number(round.stake), silver: Number(balance.rows[0]?.silver || 0) });
       }
-      return send(res, 200, { active: { id: Number(round.id), stake: Number(round.stake), multiplier }, silver: Number(balance.rows[0]?.silver || 0) });
+      return send(res, 200, { active: { id: Number(round.id), stake: Number(round.stake), multiplier, started_at: round.started_at }, silver: Number(balance.rows[0]?.silver || 0) });
     }
 
     // Старт раунда: ставка списывается атомарно, точка разрушения хранится только на сервере.
@@ -2558,7 +2572,7 @@ const server = http.createServer(async (req, res) => {
           await client.query('ROLLBACK');
           return send(res, 409, { error: 'У тебя уже растёт снежный ком' });
         }
-        const crashAt = Number((1.15 + Math.random() * 3.85).toFixed(3));
+        const crashAt = generateWinterSnowballCrashPoint();
         await client.query('UPDATE users SET silver=silver-$1 WHERE telegram_id=$2', [stake, String(user.id)]);
         const created = await client.query(
           "INSERT INTO winter_snowballs (telegram_id, stake, crash_at) VALUES ($1,$2,$3) RETURNING id, started_at",
@@ -2591,8 +2605,9 @@ const server = http.createServer(async (req, res) => {
         }
         const round = roundResult.rows[0];
         const elapsed = Math.max(0, (Date.now() - new Date(round.started_at).getTime()) / 1000);
-        const multiplier = Number(Math.pow(1.16, elapsed).toFixed(2));
-        if (multiplier >= Number(round.crash_at)) {
+        const liveMultiplier = Math.pow(1.16, elapsed);
+      const multiplier = Math.floor(liveMultiplier * 100) / 100;
+        if (liveMultiplier >= Number(round.crash_at)) {
           await client.query("UPDATE winter_snowballs SET status='crashed', multiplier=crash_at, settled_at=NOW() WHERE id=$1", [round.id]);
           await client.query('COMMIT');
           return send(res, 200, { success: false, crashed: true, lost: Number(round.stake) });
