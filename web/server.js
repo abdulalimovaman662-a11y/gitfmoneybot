@@ -2534,21 +2534,60 @@ const server = http.createServer(async (req, res) => {
       const user = getTelegramUser(req);
       if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
       await ensureUser(user, req);
-      const active = await pool.query(
-        "SELECT id, stake, crash_at, started_at, status FROM winter_snowballs WHERE telegram_id = $1 AND status = 'active' ORDER BY id DESC LIMIT 1",
-        [String(user.id)]
-      );
-      const balance = await pool.query('SELECT silver FROM users WHERE telegram_id = $1', [String(user.id)]);
-      if (!active.rowCount) return send(res, 200, { active: null, silver: Number(balance.rows[0]?.silver || 0) });
-      const round = active.rows[0];
-      const elapsed = Math.max(0, (Date.now() - new Date(round.started_at).getTime()) / 1000);
-      const liveMultiplier = Math.pow(1.16, elapsed);
-      const multiplier = Math.floor(liveMultiplier * 100) / 100;
-      if (liveMultiplier >= Number(round.crash_at)) {
-        await pool.query("UPDATE winter_snowballs SET status='crashed', settled_at=NOW(), multiplier=$1 WHERE id=$2 AND status='active'", [round.crash_at, round.id]);
-        return send(res, 200, { active: null, crashed: true, lost: Number(round.stake), silver: Number(balance.rows[0]?.silver || 0) });
+
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        const active = await client.query(
+          "SELECT id, stake, crash_at, started_at FROM winter_snowballs WHERE telegram_id = $1 AND status = 'active' ORDER BY id DESC LIMIT 1 FOR UPDATE",
+          [String(user.id)]
+        );
+        const balance = await client.query(
+          'SELECT silver FROM users WHERE telegram_id = $1',
+          [String(user.id)]
+        );
+        const silver = Number(balance.rows[0]?.silver || 0);
+
+        if (!active.rowCount) {
+          await client.query('COMMIT');
+          return send(res, 200, { active: null, silver });
+        }
+
+        const round = active.rows[0];
+        const elapsed = Math.max(0, (Date.now() - new Date(round.started_at).getTime()) / 1000);
+        const liveMultiplier = Math.pow(1.16, elapsed);
+        const multiplier = Math.floor(liveMultiplier * 100) / 100;
+
+        if (liveMultiplier >= Number(round.crash_at)) {
+          await client.query(
+            "UPDATE winter_snowballs SET status='crashed', settled_at=NOW(), multiplier=crash_at WHERE id=$1 AND status='active'",
+            [round.id]
+          );
+          await client.query('COMMIT');
+          return send(res, 200, {
+            active: null,
+            crashed: true,
+            lost: Number(round.stake),
+            silver
+          });
+        }
+
+        await client.query('COMMIT');
+        return send(res, 200, {
+          active: {
+            id: Number(round.id),
+            stake: Number(round.stake),
+            multiplier,
+            started_at: round.started_at
+          },
+          silver
+        });
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+      } finally {
+        client.release();
       }
-      return send(res, 200, { active: { id: Number(round.id), stake: Number(round.stake), multiplier, started_at: round.started_at }, silver: Number(balance.rows[0]?.silver || 0) });
     }
 
     // Старт раунда: ставка списывается атомарно, точка разрушения хранится только на сервере.
@@ -2609,8 +2648,17 @@ const server = http.createServer(async (req, res) => {
       const multiplier = Math.floor(liveMultiplier * 100) / 100;
         if (liveMultiplier >= Number(round.crash_at)) {
           await client.query("UPDATE winter_snowballs SET status='crashed', multiplier=crash_at, settled_at=NOW() WHERE id=$1", [round.id]);
+          const balance = await client.query(
+            'SELECT silver FROM users WHERE telegram_id=$1',
+            [String(user.id)]
+          );
           await client.query('COMMIT');
-          return send(res, 200, { success: false, crashed: true, lost: Number(round.stake) });
+          return send(res, 200, {
+            success: false,
+            crashed: true,
+            lost: Number(round.stake),
+            silver: Number(balance.rows[0]?.silver || 0)
+          });
         }
         const payout = Math.floor(Number(round.stake) * multiplier);
         await client.query("UPDATE winter_snowballs SET status='cashed_out', multiplier=$1, payout=$2, settled_at=NOW() WHERE id=$3", [multiplier, payout, round.id]);
