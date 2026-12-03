@@ -535,6 +535,22 @@ function getTelegramUser(req) {
   return verifyTelegram(req.headers['x-telegram-init-data']);
 }
 
+const REQUIRED_CHANNEL = '@GiftsMoneyBot_official';
+
+async function checkRequiredChannel(telegramId) {
+  const response = await fetch(
+    `https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(REQUIRED_CHANNEL)}&user_id=${encodeURIComponent(telegramId)}`,
+    { signal: AbortSignal.timeout(8000) }
+  );
+  const data = await response.json();
+  if (!response.ok || !data.ok || !data.result) {
+    throw new Error('Не удалось проверить подписку. Добавь бота GiftsDrop администратором канала и попробуй снова.');
+  }
+  const member = data.result;
+  return member.status === 'creator' || member.status === 'administrator' ||
+    member.status === 'member' || (member.status === 'restricted' && member.is_member === true);
+}
+
 function getReferralId(req) {
   try {
     const params = new URLSearchParams(
@@ -1351,6 +1367,17 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    if (url.pathname === '/api/me/channel-status' && req.method === 'GET') {
+      const user = getTelegramUser(req);
+      if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
+      try {
+        const subscribed = await checkRequiredChannel(user.id);
+        return send(res, 200, { subscribed, channel_url: 'https://t.me/GiftsMoneyBot_official' });
+      } catch (error) {
+        return send(res, 503, { error: error.message, subscribed: false, channel_url: 'https://t.me/GiftsMoneyBot_official' });
+      }
+    }
+
     // Аватар текущего пользователя: Telegram Bot API, только для владельца initData.
     if (url.pathname === '/api/me/avatar' && req.method === 'GET') {
       const user = getTelegramUser(req);
@@ -1990,6 +2017,20 @@ const server = http.createServer(async (req, res) => {
       }
 
       await ensureUser(user, req);
+
+      let subscribed = false;
+      try {
+        subscribed = await checkRequiredChannel(user.id);
+      } catch (error) {
+        return send(res, 503, { error: error.message || 'Проверка подписки временно недоступна. Попробуй позже.' });
+      }
+      if (!subscribed) {
+        return send(res, 403, {
+          error: '⛔ Чтобы крутить рулетку, подпишись на канал GiftsDrop и нажми «Проверить подписку».',
+          channel_url: 'https://t.me/GiftsMoneyBot_official',
+          subscription_required: true
+        });
+      }
 
       const client = await pool.connect();
 
