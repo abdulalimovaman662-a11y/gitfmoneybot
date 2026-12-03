@@ -102,19 +102,14 @@ async def shared_user(tg_user, referral_id=None):
 
 def main_keyboard():
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="🎰 Крутить рулетку", callback_data="spin")],
-        [InlineKeyboardButton(text="🌐 Открыть сайт GiftsDrop", web_app=WebAppInfo(url="https://gitfmoneybot-production.up.railway.app"))],
+        [InlineKeyboardButton(
+            text="🎰 КРУТИТЬ РУЛЕТКУ",
+            web_app=WebAppInfo(url="https://gitfmoneybot-production.up.railway.app")
+        )],
         [
-            InlineKeyboardButton(text="🪙 20 серебра — 20 Stars", callback_data="buy_20_silver"),
-            InlineKeyboardButton(text="🪙 60 серебра — 60 Stars", callback_data="buy_60_silver")
-        ],
-        [InlineKeyboardButton(text="➕ Своя сумма (до 1000 ⭐)", callback_data="custom_silver")],
-        [
-            InlineKeyboardButton(text="👤 Мой баланс", callback_data="balance"),
-            InlineKeyboardButton(text="🎁 Призы", callback_data="prizes")
-        ],
-        [InlineKeyboardButton(text="🔗 Пригласить друзей", callback_data="referral")],
-        [InlineKeyboardButton(text="📜 Правила", callback_data="rules")]
+            InlineKeyboardButton(text="💬 Поддержка", url="https://t.me/traptrap4"),
+            InlineKeyboardButton(text="📢 Канал", url="https://t.me/GiftsMoneyBot_official")
+        ]
     ])
 
 
@@ -349,12 +344,12 @@ async def start(message: Message):
 
     if result.get("created"):
         text = (
-            "🎉 Добро пожаловать в GiftsDrop!\n\n"
+            "🎅 Добро пожаловать в новогодний GiftsDrop! 🎄\n\n"
             "Тебе начислено 3 бесплатные прокрутки.\n"
-            "Удачи! 🍀"
+            "Открывай сайт, подписывайся на наш канал и забирай подарки! 🎁"
         )
     else:
-        text = "С возвращением! 🎰"
+        text = "🎄 С возвращением в GiftsDrop! Санта уже приготовил подарки 🎅"
 
     await message.answer(text, reply_markup=main_keyboard())
 
