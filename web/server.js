@@ -2567,6 +2567,7 @@ const server = http.createServer(async (req, res) => {
           return send(res, 200, {
             active: null,
             crashed: true,
+            multiplier: Number(round.crash_at),
             lost: Number(round.stake),
             silver
           });
@@ -2656,6 +2657,7 @@ const server = http.createServer(async (req, res) => {
           return send(res, 200, {
             success: false,
             crashed: true,
+            multiplier: Number(round.crash_at),
             lost: Number(round.stake),
             silver: Number(balance.rows[0]?.silver || 0)
           });
