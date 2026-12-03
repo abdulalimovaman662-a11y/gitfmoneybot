@@ -2090,19 +2090,7 @@ const server = http.createServer(async (req, res) => {
 
       await ensureUser(user, req);
 
-      let subscribed = false;
-      try {
-        subscribed = await checkRequiredChannel(user.id);
-      } catch (error) {
-        return send(res, 503, { error: error.message || 'Проверка подписки временно недоступна. Попробуй позже.' });
-      }
-      if (!subscribed) {
-        return send(res, 403, {
-          error: '⛔ Чтобы крутить рулетку, подпишись на канал GiftsDrop и нажми «Проверить подписку».',
-          channel_url: 'https://t.me/GiftsMoneyBot_official',
-          subscription_required: true
-        });
-      }
+      // Подписка уже проверена общей серверной защитой всех /api/* маршрутов.
 
       const client = await pool.connect();
 
