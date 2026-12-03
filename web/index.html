@@ -2023,8 +2023,8 @@ body.gd-subscription-locked #gdSubscriptionGate{display:grid}
   <div class="gd-winter-task-list" id="gdWinterTasks"><div class="gd-task-preview">Загружаем 85 заданий…</div></div>
  </section>
  <section class="gd-winter-panel gd-snowball-panel">
-  <div class="gd-winter-panel-head"><div><small>ЗИМНЯЯ МИНИ-ИГРА</small><h3>⛄ СНЕЖНЫЙ КОМ</h3></div><b>×?</b></div>
-  <p class="gd-winter-copy">Ставь серебро, смотри, как растёт снежный ком и множитель. Успей нажать «СОХРАНИТЬ ШАР», пока он не разрушился.</p>
+  <div class="gd-winter-panel-head"><div><small>ЗИМНЯЯ МИНИ-ИГРА</small><h3>⛄ СНЕЖНЫЙ КОМ</h3></div><b>×10 MAX</b></div>
+  <p class="gd-winter-copy">Краш случайный: может упасть уже на ×1.10, иногда дойти до ×5 и выше. Максимальный множитель — ×10. Успей сохранить шар до краша.</p>
   <div class="gd-snowball-stage"><div class="gd-snowball-orbit"></div><div class="gd-snowball-art" id="gdSnowballArt">☃️</div><div class="gd-snowball-multiplier" id="gdSnowballMultiplier">×1.00</div><small id="gdSnowballStatus">ГОТОВ К ИГРЕ</small></div>
   <label class="gd-stake-label" for="gdSnowballStake">СТАВКА · СЕРЕБРО</label>
   <input id="gdSnowballStake" type="number" min="1" max="100000" step="1" value="10">
@@ -3973,6 +3973,7 @@ async function refreshWinterSnowball(){
    document.getElementById('gdSnowballCashout').disabled=true;
    if(data.crashed){
     document.getElementById('gdSnowballArt').textContent='💥';
+    document.getElementById('gdSnowballMultiplier').textContent='×'+Number(data.multiplier||0).toFixed(2);
     document.getElementById('gdSnowballStatus').textContent='ШАР РАЗРУШИЛСЯ';
     gdWinterMessage('Шар разрушился. Ставка потеряна.');
    }
