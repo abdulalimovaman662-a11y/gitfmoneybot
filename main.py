@@ -5,7 +5,7 @@ import random
 import sqlite3
 import aiohttp
 
-from aiogram import Bot, Dispatcher, F
+from aiogram import Bot, Dispatcher, F, BaseMiddleware
 from aiogram.filters import Command, CommandStart
 from aiogram.types import (
     Message,
@@ -111,6 +111,82 @@ def main_keyboard():
             InlineKeyboardButton(text="📢 Канал", url="https://t.me/GiftsMoneyBot_official")
         ]
     ])
+
+
+CHANNEL_USERNAME = "@GiftsMoneyBot_official"
+
+
+async def user_is_subscribed(user_id):
+    member = await bot.get_chat_member(CHANNEL_USERNAME, user_id)
+    return (
+        member.status in {"creator", "administrator", "member"}
+        or (member.status == "restricted" and getattr(member, "is_member", False))
+    )
+
+
+def subscription_keyboard(referral_id=None):
+    referral_value = int(referral_id or 0)
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(
+            text="📢 ПОДПИСАТЬСЯ НА КАНАЛ",
+            url="https://t.me/GiftsMoneyBot_official"
+        )],
+        [InlineKeyboardButton(
+            text="🔄 ПРОВЕРИТЬ ПОДПИСКУ",
+            callback_data=f"check_subscription:{referral_value}"
+        )]
+    ])
+
+
+async def send_subscription_prompt(message, referral_id=None, unavailable=False):
+    text = (
+        "🎄 Чтобы открыть GiftsDrop, сначала подпишись на наш канал.\n\n"
+        "После подписки нажми «Проверить подписку» — меню и сайт откроются автоматически."
+    )
+    if unavailable:
+        text = (
+            "⚠️ Сейчас Telegram не смог проверить подписку.\n"
+            "Убедись, что подписался на канал, и нажми «Проверить подписку» ещё раз."
+        )
+    await message.answer(text, reply_markup=subscription_keyboard(referral_id))
+
+
+class SubscriptionGuardMiddleware(BaseMiddleware):
+    async def __call__(self, handler, event, data):
+        if isinstance(event, Message):
+            command = (event.text or "").split(maxsplit=1)[0].split("@")[0] if event.text else ""
+            if command == "/start":
+                return await handler(event, data)
+
+        if isinstance(event, CallbackQuery):
+            callback_data = event.data or ""
+            if callback_data.startswith("check_subscription:"):
+                return await handler(event, data)
+
+        user = getattr(event, "from_user", None)
+        if user is None:
+            return await handler(event, data)
+
+        try:
+            subscribed = await user_is_subscribed(user.id)
+        except Exception as error:
+            print(f"Не удалось проверить подписку {user.id}: {error}")
+            subscribed = False
+
+        if subscribed:
+            return await handler(event, data)
+
+        if isinstance(event, Message):
+            await send_subscription_prompt(event)
+        elif isinstance(event, CallbackQuery):
+            await event.answer("Сначала подпишись на канал GiftsDrop.", show_alert=True)
+            if event.message:
+                await send_subscription_prompt(event.message)
+        return None
+
+
+dp.message.middleware(SubscriptionGuardMiddleware())
+dp.callback_query.middleware(SubscriptionGuardMiddleware())
 
 
 async def show_balance(message_or_callback, user_id):
@@ -325,6 +401,25 @@ async def sync_gift_payment(payment, user_id, order):
     return False, "Не удалось связаться с сервером магазина"
 
 
+async def send_welcome_menu(message, referral_id=None):
+    try:
+        result = await shared_user(message.from_user, referral_id)
+    except Exception as error:
+        await message.answer(f"Сервис временно недоступен: {error}")
+        return
+
+    if result.get("created"):
+        text = (
+            "🎄 Добро пожаловать в новогодний GiftsDrop! ❄️\n\n"
+            "Тебе начислено 3 бесплатные прокрутки.\n"
+            "Открывай сайт и забирай подарки! 🎁"
+        )
+    else:
+        text = "❄️ С возвращением в GiftsDrop! Новогодние подарки уже ждут тебя 🎁"
+
+    await message.answer(text, reply_markup=main_keyboard())
+
+
 @dp.message(CommandStart())
 async def start(message: Message):
     args = message.text.split(maxsplit=1)
@@ -337,21 +432,41 @@ async def start(message: Message):
             pass
 
     try:
-        result = await shared_user(message.from_user, referral_id)
+        if not await user_is_subscribed(message.from_user.id):
+            await send_subscription_prompt(message, referral_id)
+            return
     except Exception as error:
-        await message.answer(f"Сервис временно недоступен: {error}")
+        print(f"Ошибка проверки подписки при /start: {error}")
+        await send_subscription_prompt(message, referral_id, unavailable=True)
         return
 
-    if result.get("created"):
-        text = (
-            "🎅 Добро пожаловать в новогодний GiftsDrop! 🎄\n\n"
-            "Тебе начислено 3 бесплатные прокрутки.\n"
-            "Открывай сайт, подписывайся на наш канал и забирай подарки! 🎁"
-        )
-    else:
-        text = "🎄 С возвращением в GiftsDrop! Санта уже приготовил подарки 🎅"
+    await send_welcome_menu(message, referral_id)
 
-    await message.answer(text, reply_markup=main_keyboard())
+
+@dp.callback_query(F.data.startswith("check_subscription:"))
+async def check_subscription_callback(callback: CallbackQuery):
+    try:
+        if not await user_is_subscribed(callback.from_user.id):
+            await callback.answer("Подписка пока не найдена. Подпишись и попробуй снова.", show_alert=True)
+            return
+    except Exception as error:
+        print(f"Ошибка повторной проверки подписки: {error}")
+        await callback.answer("Не удалось проверить подписку. Попробуй ещё раз позже.", show_alert=True)
+        return
+
+    try:
+        referral_raw = (callback.data or "").split(":", 1)[1]
+        referral_id = int(referral_raw) if referral_raw.isdigit() and int(referral_raw) > 0 else None
+    except (IndexError, ValueError):
+        referral_id = None
+
+    await callback.answer("Подписка подтверждена! 🎄")
+    if callback.message:
+        try:
+            await callback.message.delete()
+        except Exception:
+            pass
+        await send_welcome_menu(callback.message, referral_id)
 
 
 @dp.message(Command("roulette"))
