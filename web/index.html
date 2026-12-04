@@ -2438,17 +2438,13 @@ function openGiftsDropChannel(event) {
  else window.location.href='https://t.me/GiftsMoneyBot_official';
 }
 
-async function loadGiftsDropBotAvatar() {
+function loadGiftsDropBotAvatar() {
  const img=document.getElementById('giftsDropBotAvatar');
  const fallback=document.querySelector('.brand-mark-fallback');
  if(!img)return;
- try {
-  const response=await fetch('/assets/giftsdrop-avatar.webp',{cache:'force-cache'});
-  if(response.ok){
-   img.src='/assets/giftsdrop-avatar.webp?v=1';img.hidden=false;
-   if(fallback)fallback.hidden=true;
-  }
- } catch(error) { console.warn('Не удалось загрузить аватар GiftsDrop:',error); }
+ img.onload=()=>{img.hidden=false;if(fallback)fallback.hidden=true;};
+ img.onerror=()=>{img.hidden=true;if(fallback)fallback.hidden=false;};
+ img.src='https://raw.githubusercontent.com/abdulalimovaman662-a11y/gitfmoneybot/feature/giftsdrop-platform-foundation/web/assets/giftsdrop-avatar.webp';
 }
 
 checkGiftsDropSubscription();
