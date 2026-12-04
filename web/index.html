@@ -1932,6 +1932,40 @@ body.gd-subscription-locked #gdSubscriptionGate{display:grid}
  filter:drop-shadow(0 0 9px rgba(255,207,90,.18))
 }
 .logo:after{content:' ✦';font-size:.72em;color:#ffda79;-webkit-text-fill-color:#ffda79}
+
+/* GiftsDrop holiday touches: garland on the wordmark + interactive footer tree */
+.logo{position:relative;display:inline-block;padding-top:10px}
+.logo:before{content:"";position:absolute;left:3%;right:3%;top:8px;height:9px;border-top:2px solid rgba(255,224,160,.9);border-radius:50%;transform:rotate(-2deg);pointer-events:none}
+.logo:after{content:"";position:absolute;left:2%;right:2%;top:2px;height:15px;background:
+ radial-gradient(circle at 8% 72%,#ff526d 0 2.4px,transparent 3.4px),
+ radial-gradient(circle at 25% 35%,#ffe18a 0 2.4px,transparent 3.4px),
+ radial-gradient(circle at 42% 72%,#6fe6b1 0 2.4px,transparent 3.4px),
+ radial-gradient(circle at 59% 35%,#70dfff 0 2.4px,transparent 3.4px),
+ radial-gradient(circle at 76% 72%,#ff6da8 0 2.4px,transparent 3.4px),
+ radial-gradient(circle at 93% 35%,#ffe18a 0 2.4px,transparent 3.4px);
+ filter:drop-shadow(0 0 4px rgba(255,220,150,.75));
+ animation:gdGarlandTwinkle 1.8s ease-in-out infinite alternate;
+ pointer-events:none}
+@keyframes gdGarlandTwinkle{from{opacity:.68}to{opacity:1;filter:drop-shadow(0 0 7px rgba(255,220,150,.95))}}
+.gd-holiday-footer{position:relative;z-index:2;text-align:center;padding:18px 0 calc(94px + env(safe-area-inset-bottom));margin-top:8px}
+.gd-holiday-caption{margin:0 0 9px;color:#ffe0a0;font-size:9px;font-weight:900;letter-spacing:2.5px}
+.gd-holiday-tree-button{display:inline-flex;flex-direction:column;align-items:center;gap:7px;padding:13px 22px 12px;border:1px solid rgba(255,220,160,.34);border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(255,224,160,.16),transparent 72%),linear-gradient(145deg,rgba(105,0,26,.76),rgba(22,8,18,.96));box-shadow:0 9px 28px rgba(0,0,0,.24),0 0 22px rgba(255,190,100,.1);color:#ffe8b7;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gd-holiday-tree-art{display:block;font-size:62px;line-height:1.05;transform-origin:50% 90%;filter:drop-shadow(0 5px 12px rgba(255,206,115,.24))}
+.gd-holiday-tree-label{font-size:9px;font-weight:900;letter-spacing:1.8px}
+.gd-holiday-tree-button:active{transform:scale(.97)}
+.gd-holiday-tree-button.is-jumping .gd-holiday-tree-art{animation:gdHolidayTreeBounce .78s cubic-bezier(.25,.8,.25,1)}
+@keyframes gdHolidayTreeBounce{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-21px) rotate(-7deg)}43%{transform:translateY(0) rotate(6deg)}62%{transform:translateY(-10px) rotate(-3deg)}82%{transform:translateY(0) rotate(1deg)}}
+.gd-holiday-overlay{display:none;position:fixed;inset:0;z-index:99990;place-items:center;padding:22px;background:rgba(8,3,8,.78);backdrop-filter:blur(7px)}
+.gd-holiday-overlay.is-visible{display:grid}
+.gd-holiday-card{position:relative;width:min(100%,360px);padding:30px 22px 27px;text-align:center;border:1px solid rgba(255,220,160,.42);border-radius:25px;background:radial-gradient(ellipse at 50% 0,rgba(255,190,90,.2),transparent 56%),linear-gradient(155deg,#4b0719,#160910 78%);box-shadow:0 22px 70px rgba(0,0,0,.55),0 0 34px rgba(255,180,90,.12);animation:gdHolidayCardIn .38s cubic-bezier(.2,.8,.2,1)}
+.gd-holiday-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.gd-holiday-card-art{font-size:44px;letter-spacing:5px;margin-bottom:12px}
+.gd-holiday-card h2{margin:0;color:#ffe2a3;font:800 27px 'DM Sans',sans-serif;text-shadow:0 0 18px rgba(255,190,100,.24)}
+.gd-holiday-card p{margin:11px 0 0;color:#f5dce0;font-size:12px;line-height:1.65}
+@keyframes gdHolidayCardIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.gd-holiday-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.logo:after,.gd-holiday-tree-button.is-jumping .gd-holiday-tree-art,.gd-holiday-card{animation:none!important}}
+
 </style>
 </head>
 <body class="gd-subscription-checking">
@@ -2386,6 +2420,23 @@ body.gd-subscription-locked #gdSubscriptionGate{display:grid}
 </section>
 
 <div class="footer">GIFTSDROP MARKET • PREMIUM EXPERIENCE</div>
+
+<section class="gd-holiday-footer" aria-label="Новогоднее поздравление">
+ <p class="gd-holiday-caption">МАЛЕНЬКОЕ НОВОГОДНЕЕ ЧУДО</p>
+ <button class="gd-holiday-tree-button" id="gdHolidayTreeGreeting" type="button" onclick="gdOpenHolidayGreeting()" aria-label="Нажми на ёлку для поздравления">
+  <span class="gd-holiday-tree-art" aria-hidden="true">🎄</span>
+  <span class="gd-holiday-tree-label">НАЖМИ НА ЁЛКУ</span>
+ </button>
+</section>
+<div class="gd-holiday-overlay" id="gdHolidayGreeting" aria-hidden="true" onclick="if(event.target===this)gdCloseHolidayGreeting()">
+ <div class="gd-holiday-card" role="dialog" aria-modal="true" aria-labelledby="gdHolidayGreetingTitle">
+  <button class="gd-holiday-close" type="button" onclick="gdCloseHolidayGreeting()" aria-label="Закрыть">×</button>
+  <div class="gd-holiday-card-art" aria-hidden="true">✨🎄✨</div>
+  <h2 id="gdHolidayGreetingTitle">С Новым годом!</h2>
+  <p>Пусть новый год принесёт удачу, яркие победы и побольше подарков в GiftsDrop! ❤️</p>
+ </div>
+</div>
+
 
 
 
@@ -4118,6 +4169,20 @@ async function cashoutWinterSnowball(){
  }
 }
 (function initWinterPass(){const xp=Number(document.getElementById('xpValue')?.textContent||0);const level=Math.min(50,Math.floor(xp/100)+1);const el=document.getElementById('gdPassLevel');if(el)el.textContent=level;const fill=document.getElementById('gdPassProgress');if(fill)fill.style.width=((level-1)/49*100)+'%';const xpEl=document.getElementById('gdPassXp');if(xpEl)xpEl.textContent=xp.toLocaleString('ru-RU')+' XP';refreshWinterSnowball();loadWinterTasks();refreshWinterPremium();loadWinterAchievements();loadWinterLeaderboard();})();
+
+
+function gdOpenHolidayGreeting(){
+ const tree=document.getElementById('gdHolidayTreeGreeting');
+ const overlay=document.getElementById('gdHolidayGreeting');
+ if(tree){tree.classList.remove('is-jumping');void tree.offsetWidth;tree.classList.add('is-jumping');}
+ if(overlay){overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');document.body.classList.add('gd-holiday-open');}
+}
+function gdCloseHolidayGreeting(){
+ const overlay=document.getElementById('gdHolidayGreeting');
+ if(overlay){overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');}
+ document.body.classList.remove('gd-holiday-open');
+}
+document.addEventListener('keydown',function(event){if(event.key==='Escape')gdCloseHolidayGreeting();});
 
 </script>
 </body>
