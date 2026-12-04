@@ -549,19 +549,68 @@ function getTelegramUser(req) {
 }
 
 const REQUIRED_CHANNEL = '@GiftsMoneyBot_official';
+const referralMembershipCache = new Map();
 
 async function checkRequiredChannel(telegramId) {
+  const key = String(telegramId);
+  const cached = referralMembershipCache.get(key);
+  if (cached && Date.now() - cached.checkedAt < 60000) return cached.isMember;
+
   const response = await fetch(
-    `https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(REQUIRED_CHANNEL)}&user_id=${encodeURIComponent(telegramId)}`,
+    `https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(REQUIRED_CHANNEL)}&user_id=${encodeURIComponent(key)}`,
     { signal: AbortSignal.timeout(8000) }
   );
   const data = await response.json();
   if (!response.ok || !data.ok || !data.result) {
-    throw new Error('Не удалось проверить подписку. Добавь бота GiftsDrop администратором канала и попробуй снова.');
+    throw new Error(data.description || 'Telegram не смог проверить подписку');
   }
   const member = data.result;
-  return member.status === 'creator' || member.status === 'administrator' ||
+  const isMember = member.status === 'creator' || member.status === 'administrator' ||
     member.status === 'member' || (member.status === 'restricted' && member.is_member === true);
+  referralMembershipCache.set(key, { isMember, checkedAt: Date.now() });
+  if (referralMembershipCache.size > 5000) {
+    const oldestKey = referralMembershipCache.keys().next().value;
+    referralMembershipCache.delete(oldestKey);
+  }
+  return isMember;
+}
+
+async function getReferralRewardProgress(referrerId) {
+  const invited = await pool.query(`
+    SELECT u.telegram_id
+    FROM users u
+    WHERE u.referred_by = $1
+      AND EXISTS (
+        SELECT 1 FROM spin_history sh
+        WHERE sh.telegram_id = u.telegram_id
+      )
+    ORDER BY u.created_at ASC
+    LIMIT 1000
+  `, [String(referrerId)]);
+
+  let qualified = 0;
+  let verificationErrors = 0;
+  const batchSize = 10;
+  for (let offset = 0; offset < invited.rows.length && qualified < 10; offset += batchSize) {
+    const batch = invited.rows.slice(offset, offset + batchSize);
+    const results = await Promise.all(batch.map(async row => {
+      try {
+        return await checkRequiredChannel(row.telegram_id);
+      } catch {
+        verificationErrors += 1;
+        return null;
+      }
+    }));
+    qualified += results.filter(value => value === true).length;
+  }
+
+  return {
+    qualified_count: Math.min(qualified, 10),
+    target: 10,
+    unlocked: qualified >= 10,
+    verification_error: verificationErrors > 0,
+    invited_who_spun: invited.rows.length
+  };
 }
 
 function getReferralId(req) {
@@ -1665,18 +1714,29 @@ const server = http.createServer(async (req, res) => {
       const user = getTelegramUser(req);
       if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
       await ensureUser(user, req);
-      const result = await pool.query(
-        `SELECT id AS inventory_id, prize_type, prize_name, prize_stars,
-                prize_image_url, status, created_at
-         FROM user_inventory
-         WHERE telegram_id = $1 AND status IN ('owned', 'withdraw_pending')
-         ORDER BY created_at DESC LIMIT 100`,
-        [String(user.id)]
-      );
-      return send(res, 200, { items: result.rows.map(row => ({
-        ...row, inventory_id: Number(row.inventory_id),
-        prize_stars: Number(row.prize_stars) || 0
-      })) });
+      const [result, referralReward] = await Promise.all([
+        pool.query(
+          `SELECT id AS inventory_id, prize_type, prize_name, prize_stars,
+                  prize_image_url, status, created_at
+           FROM user_inventory
+           WHERE telegram_id = $1 AND status IN ('owned', 'withdraw_pending')
+           ORDER BY created_at DESC LIMIT 100`,
+          [String(user.id)]
+        ),
+        getReferralRewardProgress(String(user.id))
+      ]);
+      return send(res, 200, {
+        items: result.rows.map(row => ({
+          ...row, inventory_id: Number(row.inventory_id),
+          prize_stars: Number(row.prize_stars) || 0
+        })),
+        referral_reward: {
+          ...referralReward,
+          gift_name: 'Big Years',
+          gift_stars: 380,
+          gift_image_url: giftImage('bigyears')
+        }
+      });
     }
 
     if (url.pathname === '/api/me/withdrawals' && req.method === 'POST') {
