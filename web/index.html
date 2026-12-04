@@ -1933,28 +1933,24 @@ body.gd-subscription-locked #gdSubscriptionGate{display:grid}
 }
 .logo:after{content:' ✦';font-size:.72em;color:#ffda79;-webkit-text-fill-color:#ffda79}
 
-/* GiftsDrop holiday touches: garland on the wordmark + interactive footer tree */
-.logo{position:relative;display:inline-block;padding-top:10px}
-.logo:before{content:"";position:absolute;left:3%;right:3%;top:8px;height:9px;border-top:2px solid rgba(255,224,160,.9);border-radius:50%;transform:rotate(-2deg);pointer-events:none}
-.logo:after{content:"";position:absolute;left:2%;right:2%;top:2px;height:15px;background:
- radial-gradient(circle at 8% 72%,#ff526d 0 2.4px,transparent 3.4px),
- radial-gradient(circle at 25% 35%,#ffe18a 0 2.4px,transparent 3.4px),
- radial-gradient(circle at 42% 72%,#6fe6b1 0 2.4px,transparent 3.4px),
- radial-gradient(circle at 59% 35%,#70dfff 0 2.4px,transparent 3.4px),
- radial-gradient(circle at 76% 72%,#ff6da8 0 2.4px,transparent 3.4px),
- radial-gradient(circle at 93% 35%,#ffe18a 0 2.4px,transparent 3.4px);
- filter:drop-shadow(0 0 4px rgba(255,220,150,.75));
- animation:gdGarlandTwinkle 1.8s ease-in-out infinite alternate;
- pointer-events:none}
-@keyframes gdGarlandTwinkle{from{opacity:.68}to{opacity:1;filter:drop-shadow(0 0 7px rgba(255,220,150,.95))}}
-.gd-holiday-footer{position:relative;z-index:2;text-align:center;padding:18px 0 calc(94px + env(safe-area-inset-bottom));margin-top:8px}
-.gd-holiday-caption{margin:0 0 9px;color:#ffe0a0;font-size:9px;font-weight:900;letter-spacing:2.5px}
-.gd-holiday-tree-button{display:inline-flex;flex-direction:column;align-items:center;gap:7px;padding:13px 22px 12px;border:1px solid rgba(255,220,160,.34);border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(255,224,160,.16),transparent 72%),linear-gradient(145deg,rgba(105,0,26,.76),rgba(22,8,18,.96));box-shadow:0 9px 28px rgba(0,0,0,.24),0 0 22px rgba(255,190,100,.1);color:#ffe8b7;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.gd-holiday-tree-art{display:block;font-size:62px;line-height:1.05;transform-origin:50% 90%;filter:drop-shadow(0 5px 12px rgba(255,206,115,.24))}
-.gd-holiday-tree-label{font-size:9px;font-weight:900;letter-spacing:1.8px}
-.gd-holiday-tree-button:active{transform:scale(.97)}
-.gd-holiday-tree-button.is-jumping .gd-holiday-tree-art{animation:gdHolidayTreeBounce .78s cubic-bezier(.25,.8,.25,1)}
-@keyframes gdHolidayTreeBounce{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-21px) rotate(-7deg)}43%{transform:translateY(0) rotate(6deg)}62%{transform:translateY(-10px) rotate(-3deg)}82%{transform:translateY(0) rotate(1deg)}}
+
+/* GiftsDrop holiday header: a real draped light string and a small tree beside the wordmark */
+.logo-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px}
+.logo{position:relative;display:inline-block;padding-top:13px}
+.gd-logo-garland{position:absolute;z-index:3;left:-3%;top:-2px;width:106%;height:28px;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.gd-logo-garland .wire{fill:none;stroke:#342316;stroke-width:2.2;stroke-linecap:round}
+.gd-logo-garland .wire-highlight{fill:none;stroke:#b58a4c;stroke-width:.7;opacity:.85}
+.gd-logo-garland .socket{fill:#4a3420;stroke:#d2aa68;stroke-width:.65}
+.gd-logo-garland .bulb{stroke:#fff2cf;stroke-width:.65;filter:drop-shadow(0 0 3px currentColor);animation:gdBulbGlow 1.6s ease-in-out infinite alternate}
+.gd-logo-garland .bulb:nth-of-type(2n){animation-delay:.45s}
+.gd-logo-garland .bulb:nth-of-type(3n){animation-delay:.9s}
+.gd-logo-garland .red{fill:#ff405b;color:#ff405b}.gd-logo-garland .gold{fill:#ffd76b;color:#ffd76b}.gd-logo-garland .green{fill:#62e6a1;color:#62e6a1}.gd-logo-garland .blue{fill:#68dfff;color:#68dfff}
+@keyframes gdBulbGlow{from{opacity:.68}to{opacity:1;filter:drop-shadow(0 0 6px currentColor)}}
+.gd-header-tree{width:37px;height:43px;flex:0 0 37px;padding:2px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.gd-header-tree svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55));transform-origin:50% 92%}
+.gd-header-tree.is-jumping svg{animation:gdHolidayTreeBounce .78s cubic-bezier(.25,.8,.25,1)}
+.gd-header-tree:active{transform:scale(.94)}
+@keyframes gdHolidayTreeBounce{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-13px) rotate(-7deg)}43%{transform:translateY(0) rotate(6deg)}62%{transform:translateY(-7px) rotate(-3deg)}82%{transform:translateY(0) rotate(1deg)}}
 .gd-holiday-overlay{display:none;position:fixed;inset:0;z-index:99990;place-items:center;padding:22px;background:rgba(8,3,8,.78);backdrop-filter:blur(7px)}
 .gd-holiday-overlay.is-visible{display:grid}
 .gd-holiday-card{position:relative;width:min(100%,360px);padding:30px 22px 27px;text-align:center;border:1px solid rgba(255,220,160,.42);border-radius:25px;background:radial-gradient(ellipse at 50% 0,rgba(255,190,90,.2),transparent 56%),linear-gradient(155deg,#4b0719,#160910 78%);box-shadow:0 22px 70px rgba(0,0,0,.55),0 0 34px rgba(255,180,90,.12);animation:gdHolidayCardIn .38s cubic-bezier(.2,.8,.2,1)}
@@ -1964,7 +1960,7 @@ body.gd-subscription-locked #gdSubscriptionGate{display:grid}
 .gd-holiday-card p{margin:11px 0 0;color:#f5dce0;font-size:12px;line-height:1.65}
 @keyframes gdHolidayCardIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 body.gd-holiday-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.logo:after,.gd-holiday-tree-button.is-jumping .gd-holiday-tree-art,.gd-holiday-card{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.gd-logo-garland .bulb,.gd-header-tree.is-jumping svg,.gd-holiday-card{animation:none!important}}
 
 </style>
 </head>
@@ -2035,7 +2031,7 @@ body.gd-holiday-open{overflow:hidden}
 <header class="app-header">
  <div class="header-brand">
   <div class="brand-mark" aria-label="Аватар GiftsDrop"><span class="brand-mark-fallback">GD</span><img id="giftsDropBotAvatar" alt="GiftsDrop" loading="eager" hidden></div>
-  <div class="brand-copy"><div class="logo">GIFTS<span>DROP</span></div><div class="subtitle">ИГРАЙ • ПОЛУЧАЙ • ПОБЕЖДАЙ</div></div>
+  <div class="brand-copy"><div class="logo-wrap"><div class="logo">GIFTS<span>DROP</span><svg class="gd-logo-garland" viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path class="wire" d="M2 3 C34 3 35 23 68 23 S103 3 120 3 S153 23 180 23 S211 3 238 3"/><path class="wire-highlight" d="M2 2 C34 2 35 22 68 22 S103 2 120 2 S153 22 180 22 S211 2 238 2"/><g><path class="socket" d="M18 7v4h5V7z"/><circle class="bulb red" cx="20.5" cy="14" r="4.1"/><path class="socket" d="M52 17v4h5v-4z"/><circle class="bulb gold" cx="54.5" cy="24" r="4.1"/><path class="socket" d="M87 13v4h5v-4z"/><circle class="bulb green" cx="89.5" cy="20" r="4.1"/><path class="socket" d="M117 5v4h5V5z"/><circle class="bulb blue" cx="119.5" cy="12" r="4.1"/><path class="socket" d="M150 13v4h5v-4z"/><circle class="bulb red" cx="152.5" cy="20" r="4.1"/><path class="socket" d="M185 17v4h5v-4z"/><circle class="bulb gold" cx="187.5" cy="24" r="4.1"/><path class="socket" d="M218 6v4h5V6z"/><circle class="bulb green" cx="220.5" cy="13" r="4.1"/></g></svg></div><button class="gd-header-tree" id="gdHolidayTreeGreeting" type="button" onclick="gdOpenHolidayGreeting()" aria-label="Нажми на ёлку для поздравления"><svg viewBox="0 0 42 50" role="img" aria-hidden="true"><path d="M21 1l2.4 5 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" fill="#ffe49a"/><path d="M21 8L7 25h8L4 39h13v8h8v-8h13L27 25h8z" fill="#176a45" stroke="#83d6a5" stroke-width="1.1" stroke-linejoin="round"/><path d="M21 13L12 25h6L9 36h12V13z" fill="#23885a" opacity=".8"/><path d="M18 47h6v3h-6z" fill="#9b5b32"/><circle cx="13" cy="29" r="2" fill="#ff5367"/><circle cx="28" cy="31" r="2" fill="#ffd66e"/><circle cx="20" cy="39" r="2" fill="#75ddff"/><circle cx="31" cy="40" r="1.7" fill="#ff789f"/></svg></button></div><div class="subtitle">ИГРАЙ • ПОЛУЧАЙ • ПОБЕЖДАЙ</div></div>
  </div>
  <button class="help-button" onclick="openHelp()" aria-label="Помощь"><span>?</span> Помощь</button>
  <div class="header-strip" aria-label="Текущий онлайн"><span class="live-dot"></span><span>Онлайн</span><strong class="activity-count" id="activityCount">123</strong></div>
@@ -2421,13 +2417,6 @@ body.gd-holiday-open{overflow:hidden}
 
 <div class="footer">GIFTSDROP MARKET • PREMIUM EXPERIENCE</div>
 
-<section class="gd-holiday-footer" aria-label="Новогоднее поздравление">
- <p class="gd-holiday-caption">МАЛЕНЬКОЕ НОВОГОДНЕЕ ЧУДО</p>
- <button class="gd-holiday-tree-button" id="gdHolidayTreeGreeting" type="button" onclick="gdOpenHolidayGreeting()" aria-label="Нажми на ёлку для поздравления">
-  <span class="gd-holiday-tree-art" aria-hidden="true">🎄</span>
-  <span class="gd-holiday-tree-label">НАЖМИ НА ЁЛКУ</span>
- </button>
-</section>
 <div class="gd-holiday-overlay" id="gdHolidayGreeting" aria-hidden="true" onclick="if(event.target===this)gdCloseHolidayGreeting()">
  <div class="gd-holiday-card" role="dialog" aria-modal="true" aria-labelledby="gdHolidayGreetingTitle">
   <button class="gd-holiday-close" type="button" onclick="gdCloseHolidayGreeting()" aria-label="Закрыть">×</button>
