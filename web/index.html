@@ -2443,10 +2443,9 @@ async function loadGiftsDropBotAvatar() {
  const fallback=document.querySelector('.brand-mark-fallback');
  if(!img)return;
  try {
-  const response=await fetch('/api/bot/avatar',{cache:'force-cache'});
-  const data=await response.json().catch(()=>({}));
-  if(response.ok&&data.photo_url){
-   img.src=data.photo_url;img.hidden=false;
+  const response=await fetch('/assets/giftsdrop-avatar.webp',{cache:'force-cache'});
+  if(response.ok){
+   img.src='/assets/giftsdrop-avatar.webp?v=1';img.hidden=false;
    if(fallback)fallback.hidden=true;
   }
  } catch(error) { console.warn('Не удалось загрузить аватар GiftsDrop:',error); }
