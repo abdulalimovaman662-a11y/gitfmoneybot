@@ -201,6 +201,14 @@ async function initDatabase() {
       ADD COLUMN IF NOT EXISTS selected_wings TEXT NOT NULL DEFAULT 'auto',
       ADD COLUMN IF NOT EXISTS admin_profile_grant_applied BOOLEAN NOT NULL DEFAULT FALSE;
 
+    CREATE TABLE IF NOT EXISTS referral_reward_qualifications (
+      invitee_id BIGINT PRIMARY KEY REFERENCES users(telegram_id),
+      referrer_id BIGINT NOT NULL REFERENCES users(telegram_id),
+      qualified_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS referral_reward_qualifications_referrer_idx
+      ON referral_reward_qualifications(referrer_id, qualified_at DESC);
+
     CREATE TABLE IF NOT EXISTS spin_history (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id),
@@ -558,7 +566,7 @@ async function checkRequiredChannel(telegramId) {
 
   const response = await fetch(
     `https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(REQUIRED_CHANNEL)}&user_id=${encodeURIComponent(key)}`,
-    { signal: AbortSignal.timeout(8000) }
+    { signal: AbortSignal.timeout(4000) }
   );
   const data = await response.json();
   if (!response.ok || !data.ok || !data.result) {
@@ -576,43 +584,60 @@ async function checkRequiredChannel(telegramId) {
 }
 
 async function getReferralRewardProgress(referrerId) {
-  const invited = await pool.query(`
-    SELECT u.telegram_id
-    FROM users u
-    WHERE u.referred_by = $1
-      AND EXISTS (
-        SELECT 1 FROM spin_history sh
-        WHERE sh.telegram_id = u.telegram_id
-      )
-    ORDER BY u.created_at ASC
-    LIMIT 1000
-  `, [String(referrerId)]);
-
-  let qualified = 0;
+  const ownerId = String(referrerId);
+  const saved = await pool.query(
+    'SELECT COUNT(*)::INTEGER AS total FROM referral_reward_qualifications WHERE referrer_id = $1',
+    [ownerId]
+  );
+  let qualified = Number(saved.rows[0]?.total || 0);
   let verificationErrors = 0;
-  const batchSize = 10;
-  for (let offset = 0; offset < invited.rows.length && qualified < 10; offset += batchSize) {
-    const batch = invited.rows.slice(offset, offset + batchSize);
-    const results = await Promise.all(batch.map(async row => {
-      try {
-        return await checkRequiredChannel(row.telegram_id);
-      } catch {
-        verificationErrors += 1;
-        return null;
-      }
-    }));
-    qualified += results.filter(value => value === true).length;
+
+  if (qualified < 10) {
+    const invited = await pool.query(`
+      SELECT u.telegram_id
+      FROM users u
+      WHERE u.referred_by = $1
+        AND EXISTS (
+          SELECT 1 FROM spin_history sh
+          WHERE sh.telegram_id = u.telegram_id
+        )
+        AND NOT EXISTS (
+          SELECT 1 FROM referral_reward_qualifications rq
+          WHERE rq.invitee_id = u.telegram_id
+        )
+      ORDER BY u.created_at DESC
+      LIMIT 50
+    `, [ownerId]);
+
+    const batchSize = 20;
+    for (let offset = 0; offset < invited.rows.length && qualified < 10; offset += batchSize) {
+      const batch = invited.rows.slice(offset, offset + batchSize);
+      const results = await Promise.all(batch.map(async row => {
+        try {
+          const isMember = await checkRequiredChannel(row.telegram_id);
+          if (!isMember) return false;
+          await pool.query(`
+            INSERT INTO referral_reward_qualifications (invitee_id, referrer_id)
+            VALUES ($1, $2)
+            ON CONFLICT (invitee_id) DO NOTHING
+          `, [String(row.telegram_id), ownerId]);
+          return true;
+        } catch {
+          verificationErrors += 1;
+          return null;
+        }
+      }));
+      qualified += results.filter(value => value === true).length;
+    }
   }
 
   return {
     qualified_count: Math.min(qualified, 10),
     target: 10,
     unlocked: qualified >= 10,
-    verification_error: verificationErrors > 0,
-    invited_who_spun: invited.rows.length
+    verification_error: verificationErrors > 0
   };
 }
-
 function getReferralId(req) {
   try {
     const params = new URLSearchParams(
