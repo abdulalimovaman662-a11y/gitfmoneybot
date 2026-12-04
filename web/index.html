@@ -767,6 +767,19 @@ button:disabled{opacity:.55;filter:saturate(.65)}
 .inventory-name{display:block;margin-top:9px;font-size:11px;color:#fff;overflow-wrap:anywhere}
 .inventory-meta{display:block;margin-top:5px;color:#b8b0d9;font-size:9px}
 .inventory-status{display:inline-block;margin-top:8px;padding:5px 7px;border-radius:8px;background:rgba(255,207,90,.1);color:#ffe69a;font-size:8px;font-weight:800}
+.referral-reward-card{border-color:rgba(201,155,255,.32)}
+.referral-reward-layout{display:grid;grid-template-columns:112px minmax(0,1fr);gap:13px;align-items:center}
+.referral-reward-art{height:122px;border-radius:14px;overflow:hidden;background:radial-gradient(circle,rgba(164,115,255,.24),rgba(30,24,64,.8));display:grid;place-items:center}
+.referral-reward-art img{width:100%;height:100%;object-fit:contain;padding:7px}
+.referral-reward-art.is-locked img{filter:grayscale(.9) brightness(.52)}
+.referral-reward-copy{min-width:0}
+.referral-reward-status{display:inline-block;padding:6px 8px;border-radius:8px;background:rgba(255,207,90,.1);color:#ffe69a;font-size:8px;font-weight:900;letter-spacing:.5px}
+.referral-reward-status.is-ready{background:rgba(94,220,165,.13);color:#9ff0c6}
+.referral-reward-progress{height:7px;margin:9px 0 6px;border-radius:20px;background:rgba(255,255,255,.1);overflow:hidden}
+.referral-reward-progress>span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#9565df,#75e5ff);transition:width .35s}
+.referral-reward-count{color:#e8dcff;font-size:10px;font-weight:900}
+.referral-reward-note{margin:10px 0 0;color:#b8b0d9;font-size:10px;line-height:1.6}
+@media(max-width:360px){.referral-reward-layout{grid-template-columns:92px minmax(0,1fr);gap:10px}.referral-reward-art{height:108px}}
 .rocket-hero{position:relative;overflow:hidden;padding:24px 20px 22px;border:1px solid rgba(255,139,103,.38);border-radius:26px;background:radial-gradient(ellipse at 50% 42%,rgba(255,119,66,.23),transparent 47%),linear-gradient(150deg,#431c50,#17132f 70%,#10152e);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 30px rgba(255,100,70,.09)}
 .rocket-orbit{position:relative;width:110px;height:110px;margin:0 auto 8px;border:1px solid rgba(255,151,110,.22);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,126,80,.22),transparent 70%);box-shadow:0 0 40px rgba(255,93,68,.15)}
 .rocket-emoji{font-size:56px;filter:drop-shadow(0 0 20px rgba(255,151,103,.65));transform:rotate(-28deg)}
@@ -2330,6 +2343,11 @@ body.gd-subscription-locked #gdSubscriptionGate{display:grid}
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ИНВЕНТАРЬ</span></div>
  <div class="page-intro inventory-intro"><span class="eyebrow">YOUR TREASURE</span><h1>Твой инвентарь</h1><p>Здесь собраны выигранные NFT и подарки. Доступные NFT можно отправить на вывод. Серебро вывести нельзя.</p></div>
  <div class="inventory-summary"><span>🎒 МОИ ПРЕДМЕТЫ</span><b id="inventoryCount">—</b></div>
+ <div class="card referral-reward-card" id="referralRewardCard">
+  <div class="section-tag">INVITE REWARD</div>
+  <h2>NFT за 10 друзей</h2>
+  <div id="referralRewardContent"><p class="muted">Проверяем выполнение условий…</p></div>
+ </div>
  <div class="card inventory-card"><div id="inventoryItems"><p class="muted">Загружаем инвентарь…</p></div></div>
  <div class="notice">Серебро нельзя вывести. Выводятся только NFT и подарки. Вывод оформляется заявкой и подтверждается администратором после фактической отправки подарка.</div>
 </section>
@@ -2709,6 +2727,48 @@ function addCoreError(missions,achievements,message){
  [missions,achievements].forEach(el=>{el.replaceChildren();const p=document.createElement('p');p.className='gd-core-empty';p.textContent='Не удалось загрузить данные. '+message;el.appendChild(p);});
 }
 
+function renderReferralReward(reward) {
+ const host=document.getElementById('referralRewardContent');
+ if(!host)return;
+ const data=reward&&typeof reward==='object'?reward:{};
+ const qualified=Math.max(0,Math.min(10,Number(data.qualified_count)||0));
+ const unlocked=data.unlocked===true&&qualified>=10;
+ host.replaceChildren();
+
+ const layout=document.createElement('div');layout.className='referral-reward-layout';
+ const art=document.createElement('div');art.className='referral-reward-art'+(unlocked?'':' is-locked');
+ const image=document.createElement('img');
+ image.src=String(data.gift_image_url||'https://fragment.com/file/gifts/bigyears/thumb.webp');
+ image.alt=String(data.gift_name||'NFT-подарок Big Years');
+ image.loading='lazy';
+ image.onerror=()=>{image.remove();art.textContent='Фото подарка временно недоступно';art.style.padding='8px';art.style.textAlign='center';art.style.fontSize='10px';};
+ art.appendChild(image);
+
+ const copy=document.createElement('div');copy.className='referral-reward-copy';
+ const status=document.createElement('span');
+ status.className='referral-reward-status'+(unlocked?' is-ready':'');
+ status.textContent=unlocked?'НАГРАДА ДОСТУПНА':'ЗАБЛОКИРОВАНО';
+ const name=document.createElement('b');name.className='inventory-name';name.textContent=String(data.gift_name||'Big Years');
+ const value=document.createElement('span');value.className='inventory-meta';value.textContent=(Number(data.gift_stars)||380)+' ⭐ · Telegram NFT';
+ const count=document.createElement('div');count.className='referral-reward-count';count.textContent=qualified+'/10 друзей выполнили условия';
+ const progress=document.createElement('div');progress.className='referral-reward-progress';
+ const fill=document.createElement('span');fill.style.width=(qualified*10)+'%';progress.appendChild(fill);
+ copy.append(status,name,value,count,progress);
+ layout.append(art,copy);
+ host.appendChild(layout);
+
+ const note=document.createElement('p');note.className='referral-reward-note';
+ note.textContent=unlocked
+  ?'Все условия выполнены. NFT будет выдан администратором вручную.'
+  :'Пригласи 10 уникальных друзей. Каждый должен перейти по твоей ссылке, подписаться на @GiftsMoneyBot_official и прокрутить рулетку хотя бы один раз.';
+ host.appendChild(note);
+ if(data.verification_error===true){
+  const warning=document.createElement('p');warning.className='referral-reward-note';
+  warning.textContent='Telegram временно не ответил на часть проверок подписки. Обнови инвентарь чуть позже.';
+  host.appendChild(warning);
+ }
+}
+
 async function loadInventory() {
  const container=document.getElementById('inventoryItems');
  const count=document.getElementById('inventoryCount');
@@ -2717,10 +2777,11 @@ async function loadInventory() {
  try {
   const data=await api('/api/me/inventory');
   const items=Array.isArray(data.items)?data.items:[];
+  renderReferralReward(data.referral_reward);
   count.textContent=String(items.length);
   if(!items.length) {
    const empty=document.createElement('p');empty.className='muted';
-   empty.textContent='Пока здесь пусто. Выигранные NFT появятся здесь.';
+   empty.textContent='Пока здесь нет выигранных NFT. Карточка награды за друзей отображается выше.';
    container.appendChild(empty);return;
   }
   const grid=document.createElement('div');grid.className='inventory-grid';
@@ -2739,7 +2800,7 @@ async function loadInventory() {
    const meta=document.createElement('span');meta.className='inventory-meta';
    meta.textContent=(Number(itemData.prize_stars)>0?Number(itemData.prize_stars)+' ⭐ · ':'')+(itemData.created_at?new Date(itemData.created_at).toLocaleDateString('ru-RU'):'');
    const status=document.createElement('span');status.className='inventory-status';
-   status.textContent=itemData.status==='withdraw_pending'?'ЗАЯВКА НА ВЫВОД': 'В ИНВЕНТАРЕ';
+   status.textContent=itemData.status==='withdraw_pending'?'ЗАЯВКА НА ВЫВОД':'В ИНВЕНТАРЕ';
    item.append(art,name,meta,status);
    if(itemData.status==='owned') {
     const withdraw=document.createElement('button');
@@ -2760,11 +2821,14 @@ async function loadInventory() {
   });
   container.appendChild(grid);
  } catch(error) {
-  count.textContent='—';const failed=document.createElement('p');failed.className='muted';
-  failed.textContent='Не удалось загрузить инвентарь. Открой раздел позже.';container.appendChild(failed);
+  count.textContent='—';
+  const failed=document.createElement('p');failed.className='muted';
+  failed.textContent='Не удалось загрузить инвентарь. Открой раздел позже.';
+  container.appendChild(failed);
+  const reward=document.getElementById('referralRewardContent');
+  if(reward)reward.textContent='Не удалось проверить награду. Попробуй обновить инвентарь позже.';
  }
 }
-
 async function loadProfile() {
  try {
   const user = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : {};
