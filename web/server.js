@@ -616,12 +616,13 @@ async function getReferralRewardProgress(referrerId) {
         try {
           const isMember = await checkRequiredChannel(row.telegram_id);
           if (!isMember) return false;
-          await pool.query(`
+          const savedQualification = await pool.query(`
             INSERT INTO referral_reward_qualifications (invitee_id, referrer_id)
             VALUES ($1, $2)
             ON CONFLICT (invitee_id) DO NOTHING
+            RETURNING invitee_id
           `, [String(row.telegram_id), ownerId]);
-          return true;
+          return savedQualification.rowCount === 1;
         } catch {
           verificationErrors += 1;
           return null;
