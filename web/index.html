@@ -1844,6 +1844,12 @@ body{background:radial-gradient(ellipse at 50% -12%,rgba(255,40,72,.28),transpar
   <div class="gd-winter-pills"><span>50 УРОВНЕЙ PASS</span><span>85 ЗАДАНИЙ</span><span>ЗИМНИЕ ИГРЫ</span></div>
   <button class="gd-winter-tree" id="gdWinterTree" type="button" onclick="claimWinterTree()" aria-label="Забрать подарок у ёлки"><span>🎄</span><small>ЗАБРАТЬ<br>2 ПРОКРУТКИ</small></button>
  </section>
+ <section class="gd-winter-panel" id="gdDailyReward">
+  <div class="gd-winter-panel-head"><div><small>ПОДАРОК КАЖДЫЙ ДЕНЬ</small><h3>🎁 ЕЖЕДНЕВНАЯ НАГРАДА</h3></div><b id="gdDailyStreak">0 ДНЕЙ</b></div>
+  <p class="gd-winter-copy" id="gdDailyStatus">Забирай бесплатные прокрутки каждый день. За 7 дней подряд — сразу 3 прокрутки!</p>
+  <button id="gdDailyClaim" type="button" onclick="claimDailyReward()">ЗАБРАТЬ НАГРАДУ</button>
+  <div class="gd-winter-note" id="gdDailyMessage" role="status">Награда обновляется каждый день по UTC.</div>
+ </section>
  <section class="gd-winter-panel" id="gdWinterPass">
   <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ПРОПУСК</small><h3>❄ NEW YEAR PASS</h3></div><b>50 LVL</b></div>
   <div class="gd-pass-track"><div class="gd-pass-track-fill" id="gdPassProgress"></div></div>
@@ -3326,6 +3332,7 @@ async function completeGiftOrder(id,button) {
 
 
 loadAccount();
+refreshDailyReward();
 loadGiftCatalog();
 refreshRocketState();
 setInterval(()=>{if(document.getElementById('tab-rocket')?.classList.contains('active'))refreshRocketState();},650);
@@ -3671,6 +3678,55 @@ let gdSnowballStartedAt=0;
 let gdSnowballRoundActive=false;
 function gdWinterMessage(message){const el=document.getElementById('gdSnowballMessage');if(el)el.textContent=message;}
 async function claimWinterTree(){const button=document.getElementById('gdWinterTree');if(!button)return;button.disabled=true;try{const result=await api('/api/winter/tree/claim',{method:'POST',body:'{}'});button.innerHTML='<span>🎁</span><small>ПОДАРОК<br>ПОЛУЧЕН</small>';document.getElementById('spins').textContent=result.free_spins;document.getElementById('spinsBalance').textContent=result.free_spins;alert('🎄 Ты получил 2 бесплатные прокрутки!');}catch(error){button.disabled=false;if(error.message.includes('уже забрал')){button.innerHTML='<span>🎁</span><small>ПОДАРОК<br>ПОЛУЧЕН</small>';button.disabled=true;}else alert(error.message);}}
+async function refreshDailyReward(){
+ const button=document.getElementById('gdDailyClaim');
+ if(!button)return;
+ try{
+  const data=await api('/api/daily-reward');
+  const streak=document.getElementById('gdDailyStreak');
+  const status=document.getElementById('gdDailyStatus');
+  const message=document.getElementById('gdDailyMessage');
+  if(streak)streak.textContent=Number(data.streak_days||0)+' ДНЕЙ';
+  if(data.claimed_today){
+   button.textContent='НАГРАДА ПОЛУЧЕНА';
+   button.disabled=true;
+   if(status)status.textContent='Сегодня ты уже забрал подарок. Возвращайся завтра!';
+  }else{
+   button.textContent='ЗАБРАТЬ '+Number(data.reward_spins||1)+' ПРОКРУТК'+(Number(data.reward_spins||1)===1?'У':'И');
+   button.disabled=false;
+   if(status)status.textContent='Твоя серия: '+Number(data.streak_days||0)+' дн. За 7-й день подряд — 3 бесплатные прокрутки!';
+  }
+  if(message)message.textContent='Всего получено наград: '+Number(data.total_claims||0);
+ }catch(error){
+  button.disabled=false;
+  const message=document.getElementById('gdDailyMessage');
+  if(message)message.textContent='Не удалось загрузить награду. Попробуй обновить страницу.';
+  console.warn('Daily reward status:',error);
+ }
+}
+async function claimDailyReward(){
+ const button=document.getElementById('gdDailyClaim');
+ if(!button||button.disabled)return;
+ button.disabled=true;
+ try{
+  const result=await api('/api/daily-reward/claim',{method:'POST',body:'{}'});
+  const spins=document.getElementById('spins');
+  const spinsBalance=document.getElementById('spinsBalance');
+  if(spins)spins.textContent=result.free_spins;
+  if(spinsBalance)spinsBalance.textContent=result.free_spins;
+  const message=document.getElementById('gdDailyMessage');
+  if(message)message.textContent='🎄 Начислено '+result.spins_awarded+' бесплатных прокруток! Серия: '+result.streak_days+' дн.';
+  await refreshDailyReward();
+ }catch(error){
+  if(error.message.includes('уже забрал'))await refreshDailyReward();
+  else{
+   button.disabled=false;
+   const message=document.getElementById('gdDailyMessage');
+   if(message)message.textContent=error.message;
+  }
+ }
+}
+
 async function refreshWinterSnowball(){try{const data=await api('/api/winter/snowball');const bal=document.getElementById('gdSnowballBalance');if(bal)bal.textContent=Number(data.silver||0).toLocaleString('ru-RU');if(data.active){gdSnowballRoundActive=true;gdSnowballStartedAt=Date.now()-Math.max(0,(Number(data.multiplier)>1?Math.log(Number(data.multiplier))/Math.log(1.16):0))*1000;document.getElementById('gdSnowballStart').disabled=true;document.getElementById('gdSnowballCashout').disabled=false;document.getElementById('gdSnowballStatus').textContent='ШАР РАСТЁТ';if(!gdSnowballPoll){gdSnowballPoll=setInterval(tickWinterSnowball,120);}}else if(gdSnowballRoundActive){gdSnowballRoundActive=false;stopWinterSnowballPoll();document.getElementById('gdSnowballStart').disabled=false;document.getElementById('gdSnowballCashout').disabled=true;if(data.crashed){document.getElementById('gdSnowballArt').textContent='💥';document.getElementById('gdSnowballStatus').textContent='ШАР РАЗРУШИЛСЯ';gdWinterMessage('Шар разрушился. Ставка потеряна.');}}}catch(e){console.warn('Winter game status:',e.message);}}
 function stopWinterSnowballPoll(){if(gdSnowballPoll){clearInterval(gdSnowballPoll);gdSnowballPoll=null;}}
 async function startWinterSnowball(){const stake=Number(document.getElementById('gdSnowballStake').value);const button=document.getElementById('gdSnowballStart');button.disabled=true;gdWinterMessage('Собираем снежный ком…');try{const data=await api('/api/winter/snowball/start',{method:'POST',body:JSON.stringify({stake})});gdSnowballRoundActive=true;gdSnowballStartedAt=Date.now();document.getElementById('gdSnowballArt').textContent='☃️';document.getElementById('gdSnowballStatus').textContent='ШАР РАСТЁТ';document.getElementById('gdSnowballCashout').disabled=false;document.getElementById('gdSnowballBalance').textContent=Number(data.silver).toLocaleString('ru-RU');gdWinterMessage('Ставка принята. Успей сохранить шар!');stopWinterSnowballPoll();gdSnowballPoll=setInterval(tickWinterSnowball,120); }catch(error){button.disabled=false;gdWinterMessage(error.message);}}
