@@ -3714,9 +3714,9 @@ async function claimDailyReward(){
   const spinsBalance=document.getElementById('spinsBalance');
   if(spins)spins.textContent=result.free_spins;
   if(spinsBalance)spinsBalance.textContent=result.free_spins;
+  await refreshDailyReward();
   const message=document.getElementById('gdDailyMessage');
   if(message)message.textContent='🎄 Начислено '+result.spins_awarded+' бесплатных прокруток! Серия: '+result.streak_days+' дн.';
-  await refreshDailyReward();
  }catch(error){
   if(error.message.includes('уже забрал'))await refreshDailyReward();
   else{
