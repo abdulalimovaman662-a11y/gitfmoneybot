@@ -401,6 +401,13 @@ async function initDatabase() {
       claimed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
+    CREATE TABLE IF NOT EXISTS daily_login_rewards (
+      telegram_id BIGINT PRIMARY KEY REFERENCES users(telegram_id) ON DELETE CASCADE,
+      last_claimed_on DATE,
+      streak_days INTEGER NOT NULL DEFAULT 0 CHECK (streak_days >= 0),
+      total_claims INTEGER NOT NULL DEFAULT 0 CHECK (total_claims >= 0)
+    );
+
     CREATE TABLE IF NOT EXISTS winter_snowballs (
       id BIGSERIAL PRIMARY KEY,
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id),
@@ -2302,6 +2309,79 @@ const server = http.createServer(async (req, res) => {
             : 'Заявка отклонена'
         });
 
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+      } finally {
+        client.release();
+      }
+    }
+
+    // Ежедневная награда: 1 прокрутка, а за каждый 7-й день подряд — 3.
+    if (url.pathname === '/api/daily-reward' && req.method === 'GET') {
+      const user = getTelegramUser(req);
+      if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
+      await ensureUser(user, req);
+      const today = new Date().toISOString().slice(0, 10);
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const result = await pool.query(
+        'SELECT last_claimed_on::text AS last_claimed_on, streak_days, total_claims FROM daily_login_rewards WHERE telegram_id = $1',
+        [String(user.id)]
+      );
+      const row = result.rows[0] || {};
+      const claimedToday = row.last_claimed_on === today;
+      const activeStreak = row.last_claimed_on === today || row.last_claimed_on === yesterday
+        ? Number(row.streak_days || 0) : 0;
+      const nextStreak = claimedToday ? activeStreak + 1 : (row.last_claimed_on === yesterday ? activeStreak + 1 : 1);
+      return send(res, 200, {
+        can_claim: !claimedToday,
+        claimed_today: claimedToday,
+        streak_days: activeStreak,
+        total_claims: Number(row.total_claims || 0),
+        reward_spins: nextStreak % 7 === 0 ? 3 : 1
+      });
+    }
+
+    if (url.pathname === '/api/daily-reward/claim' && req.method === 'POST') {
+      const user = getTelegramUser(req);
+      if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
+      await ensureUser(user, req);
+      const today = new Date().toISOString().slice(0, 10);
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query(
+          'INSERT INTO daily_login_rewards (telegram_id) VALUES ($1) ON CONFLICT (telegram_id) DO NOTHING',
+          [String(user.id)]
+        );
+        const previous = await client.query(
+          'SELECT last_claimed_on::text AS last_claimed_on, streak_days, total_claims FROM daily_login_rewards WHERE telegram_id = $1 FOR UPDATE',
+          [String(user.id)]
+        );
+        const row = previous.rows[0];
+        if (row.last_claimed_on === today) {
+          await client.query('ROLLBACK');
+          return send(res, 409, { error: 'Сегодня ты уже забрал ежедневную награду' });
+        }
+        const streakDays = row.last_claimed_on === yesterday ? Number(row.streak_days) + 1 : 1;
+        const rewardSpins = streakDays % 7 === 0 ? 3 : 1;
+        await client.query(
+          'UPDATE daily_login_rewards SET last_claimed_on = $1::date, streak_days = $2, total_claims = total_claims + 1 WHERE telegram_id = $3',
+          [today, streakDays, String(user.id)]
+        );
+        const balance = await client.query(
+          'UPDATE users SET free_spins = free_spins + $1 WHERE telegram_id = $2 RETURNING free_spins',
+          [rewardSpins, String(user.id)]
+        );
+        await client.query('COMMIT');
+        return send(res, 200, {
+          success: true,
+          spins_awarded: rewardSpins,
+          free_spins: Number(balance.rows[0].free_spins),
+          streak_days: streakDays,
+          total_claims: Number(row.total_claims || 0) + 1
+        });
       } catch (error) {
         await client.query('ROLLBACK');
         throw error;
