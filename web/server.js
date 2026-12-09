@@ -16,7 +16,13 @@ if (!BOT_TOKEN || !DATABASE_URL || !ADMIN_ID) {
   throw new Error('Проверь BOT_TOKEN, DATABASE_URL и ADMIN_ID');
 }
 
-const pool = new Pool({ connectionString: DATABASE_URL });
+const pool = new Pool({
+  connectionString: DATABASE_URL,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 5000,
+  keepAlive: true
+});
 
 const toStars = (gram) => Math.ceil(gram * 62.6 / 10) * 10;
 
@@ -215,6 +221,8 @@ async function initDatabase() {
       prize_type TEXT NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    CREATE INDEX IF NOT EXISTS spin_history_user_recent_idx
+      ON spin_history(telegram_id, created_at DESC);
 
     CREATE TABLE IF NOT EXISTS prize_claims (
       id BIGSERIAL PRIMARY KEY,
@@ -702,16 +710,19 @@ async function ensureUser(user, req) {
     await awardXp(pool, telegramId, 50, 'welcome', `welcome:${telegramId}`);
   }
 
-  // Разовая стартовая выдача только аккаунту с точным username @RichGues.
-  await pool.query(`
-    UPDATE users
-    SET xp = GREATEST(xp, 625124950),
-        rank_bonus_openings = GREATEST(rank_bonus_openings, 5000),
-        admin_profile_grant_applied = TRUE
-    WHERE telegram_id = $1
-      AND LOWER(COALESCE(username, '')) = 'richgues'
-      AND (admin_profile_grant_applied = FALSE OR xp < 625124950 OR rank_bonus_openings < 5000)
-  `, [telegramId]);
+  // Проверяем разовую админскую выдачу только для нужного аккаунта.
+  // Не отправляем лишний UPDATE в PostgreSQL на каждом запросе остальных игроков.
+  if (String(user.username || '').toLowerCase() === 'richgues') {
+    await pool.query(`
+      UPDATE users
+      SET xp = GREATEST(xp, 625124950),
+          rank_bonus_openings = GREATEST(rank_bonus_openings, 5000),
+          admin_profile_grant_applied = TRUE
+      WHERE telegram_id = $1
+        AND LOWER(COALESCE(username, '')) = 'richgues'
+        AND (admin_profile_grant_applied = FALSE OR xp < 625124950 OR rank_bonus_openings < 5000)
+    `, [telegramId]);
+  }
 
   // Реферальные начисления нужны только при первом создании аккаунта.
   if (!upsert.rows[0]?.was_created || !referralId || referralId === telegramId) {
@@ -1665,7 +1676,8 @@ const server = http.createServer(async (req, res) => {
       await recordDailyVisit(pool, String(user.id));
 
       const result = await pool.query(`
-        SELECT silver, free_spins, referral_count, xp, rank_bonus_openings, selected_wings
+        SELECT silver, free_spins, referral_count, xp, rank_bonus_openings, selected_wings,
+          (SELECT COUNT(*)::BIGINT FROM spin_history WHERE telegram_id = users.telegram_id) AS spin_total
         FROM users
         WHERE telegram_id = $1
       `, [String(user.id)]);
@@ -1673,11 +1685,7 @@ const server = http.createServer(async (req, res) => {
       const referralCount = Number(account.referral_count) || 0;
       const experience = Math.max(0, Number(account.xp) || 0);
       const levelStats = getLevelStats(experience);
-      const spinCount = await pool.query(
-        'SELECT COUNT(*)::BIGINT AS total FROM spin_history WHERE telegram_id = $1',
-        [String(user.id)]
-      );
-      const totalOpenings = Number(spinCount.rows[0].total || 0) + Math.max(0, Number(account.rank_bonus_openings) || 0);
+      const totalOpenings = Number(account.spin_total || 0) + Math.max(0, Number(account.rank_bonus_openings) || 0);
       const rank = getProfileRank(totalOpenings);
 
       return send(res, 200, {
