@@ -205,6 +205,24 @@ async function recordActivity(db, telegramId, eventType, sourceId, amount = 1, p
 }
 
 async function recordDailyVisit(pool, telegramId) {
+  // Повторные запросы /api/me в тот же день не должны каждый раз открывать
+  // транзакцию и выполнять несколько INSERT/UPDATE. Событие проверяем для
+  // сохранения совместимости с аккаунтами, у которых XP уже начислялся ранее.
+  const alreadyRecorded = await pool.query(`
+    SELECT (
+      u.last_xp_date = ${utcDateSql()}
+      AND EXISTS (
+        SELECT 1 FROM activity_events ae
+        WHERE ae.telegram_id = u.telegram_id
+          AND ae.event_type = 'daily_visit'
+          AND ae.source_id = 'daily-visit:' || ${utcDateSql()}::text
+      )
+    ) AS done
+    FROM users u
+    WHERE u.telegram_id = $1
+  `, [String(telegramId)]);
+  if (alreadyRecorded.rows[0]?.done) return;
+
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
