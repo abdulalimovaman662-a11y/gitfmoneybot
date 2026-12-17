@@ -566,29 +566,54 @@ function getTelegramUser(req) {
 
 const REQUIRED_CHANNEL = '@GiftsMoneyBot_official';
 const referralMembershipCache = new Map();
+const referralMembershipPending = new Map();
 
 async function checkRequiredChannel(telegramId) {
   const key = String(telegramId);
   const cached = referralMembershipCache.get(key);
   if (cached && Date.now() - cached.checkedAt < 60000) return cached.isMember;
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(REQUIRED_CHANNEL)}&user_id=${encodeURIComponent(key)}`,
-    { signal: AbortSignal.timeout(4000) }
-  );
-  const data = await response.json();
-  if (!response.ok || !data.ok || !data.result) {
-    throw new Error(data.description || 'Telegram не смог проверить подписку');
+  // Один запрос Telegram на пользователя: параллельные API-маршруты
+  // ждут общий Promise, а не создают десятки одинаковых запросов.
+  const pending = referralMembershipPending.get(key);
+  if (pending) return pending;
+
+  const checkPromise = (async () => {
+    const startedAt = Date.now();
+    try {
+      const response = await fetch(
+        `https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(REQUIRED_CHANNEL)}&user_id=${encodeURIComponent(key)}`,
+        { signal: AbortSignal.timeout(4000) }
+      );
+      const data = await response.json();
+      if (!response.ok || !data.ok || !data.result) {
+        throw new Error(data.description || 'Telegram не смог проверить подписку');
+      }
+      const member = data.result;
+      const isMember = member.status === 'creator' || member.status === 'administrator' ||
+        member.status === 'member' || (member.status === 'restricted' && member.is_member === true);
+      referralMembershipCache.set(key, { isMember, checkedAt: Date.now() });
+      if (referralMembershipCache.size > 5000) {
+        const oldestKey = referralMembershipCache.keys().next().value;
+        referralMembershipCache.delete(oldestKey);
+      }
+      return isMember;
+    } finally {
+      const durationMs = Date.now() - startedAt;
+      if (durationMs >= 500) {
+        console.warn('[perf] telegram_membership_check', { duration_ms: durationMs });
+      }
+    }
+  })();
+
+  referralMembershipPending.set(key, checkPromise);
+  try {
+    return await checkPromise;
+  } finally {
+    if (referralMembershipPending.get(key) === checkPromise) {
+      referralMembershipPending.delete(key);
+    }
   }
-  const member = data.result;
-  const isMember = member.status === 'creator' || member.status === 'administrator' ||
-    member.status === 'member' || (member.status === 'restricted' && member.is_member === true);
-  referralMembershipCache.set(key, { isMember, checkedAt: Date.now() });
-  if (referralMembershipCache.size > 5000) {
-    const oldestKey = referralMembershipCache.keys().next().value;
-    referralMembershipCache.delete(oldestKey);
-  }
-  return isMember;
 }
 
 async function getReferralRewardProgress(referrerId) {
@@ -814,6 +839,25 @@ async function createTelegramInvoice(order) {
 }
 
 const server = http.createServer(async (req, res) => {
+  const requestStartedAt = Date.now();
+  const requestPath = (req.url || '').split('?')[0];
+  res.on('finish', () => {
+    const durationMs = Date.now() - requestStartedAt;
+    if (durationMs >= 750) {
+      console.warn('[perf] http_request', {
+        method: req.method,
+        path: requestPath,
+        status: res.statusCode,
+        duration_ms: durationMs,
+        db_pool: {
+          total: pool.totalCount,
+          idle: pool.idleCount,
+          waiting: pool.waitingCount
+        }
+      });
+    }
+  });
+
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
 
