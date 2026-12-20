@@ -1978,6 +1978,22 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom)) !important}
 #gdBottomNav .nav-icon{font-size:19px !important;line-height:1.1 !important}
 #gdBottomNav .nav-button.active{color:#ffd2e7 !important;background:rgba(255,105,170,.1) !important;border-color:rgba(255,105,170,.2) !important}
 @media(min-width:600px){#gdBottomNav.bottom-nav{left:50% !important;right:auto !important;transform:translateX(-50%) !important}}
+
+/* Compact home dashboard: all sections are opened as separate pages */
+.home-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:7px !important}
+.home-tile{aspect-ratio:auto !important;height:88px !important;min-height:0 !important;padding:7px 4px !important;border-radius:14px !important;align-items:center !important;justify-content:center !important;gap:4px !important;text-align:center !important}
+.home-tile-icon{width:29px !important;height:29px !important;min-width:29px !important;border-radius:9px !important;font-size:17px !important;margin:0 !important}
+.home-tile-copy{width:100% !important;min-width:0 !important;gap:0 !important}
+.home-tile-title{font-size:8px !important;line-height:1.15 !important;letter-spacing:.1px !important;white-space:normal !important}
+.home-tile-subtitle,.home-tile-arrow{display:none !important}
+.home-tile .tile-art{opacity:.55}
+.home-intro{padding:10px 2px 12px !important;margin:0 !important}
+.home-title{font-size:20px !important;margin:2px 0 !important}
+.home-description{font-size:10px !important;margin:0 !important}
+.home-kicker{font-size:8px !important;letter-spacing:1px !important}
+#tab-home{padding-bottom:8px !important}
+@media(max-height:740px){.home-tile{height:76px !important}.home-grid{gap:5px !important}.home-intro{padding:6px 2px 8px !important}}
+@media(max-width:360px){.home-tile{height:76px !important}.home-tile-title{font-size:7px !important}.home-grid{gap:5px !important}}
 </style>
 </head>
 <body class="gd-subscription-checking">
@@ -2059,49 +2075,6 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom)) !important}
 
 
 <section class="tab-page home-page active" id="tab-home">
- <section class="gd-winter-hero" aria-label="Новогодний сезон GiftsDrop">
-  <div class="gd-winter-kicker">GIFTSDROP · WINTER SEASON 2027</div>
-  <div class="gd-winter-snowcap">❄</div>
-  <h2>НОВОГОДНЯЯ<br><span>ОХОТА ЗА ПОДАРКАМИ</span></h2>
-  <p>Сезон открыт · 1 декабря — 31 января</p>
-  <div class="gd-winter-pills"><span>50 УРОВНЕЙ PASS</span><span>85 ЗАДАНИЙ</span><span>ЗИМНИЕ ИГРЫ</span></div>
-  <button class="gd-winter-tree" id="gdWinterTree" type="button" onclick="claimWinterTree()" aria-label="Забрать подарок у ёлки"><span>🎄</span><small>ЗАБРАТЬ<br>2 ПРОКРУТКИ</small></button>
- </section>
- <section class="gd-winter-panel" id="gdWinterPass">
-  <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ПРОПУСК</small><h3>❄ NEW YEAR PASS</h3></div><b>50 LVL</b></div>
-  <div class="gd-pass-track"><div class="gd-pass-track-fill" id="gdPassProgress"></div></div>
-  <div class="gd-pass-meta"><span>Твой уровень: <b id="gdPassLevel">1</b> / 50</span><span id="gdPassXp">0 XP</span></div>
-  <div class="gd-pass-rewards"><div><strong>БЕСПЛАТНО</strong><span>Серебро · прокрутки · NFT</span></div><div class="premium"><strong>PREMIUM · 150 ⭐</strong><span id="gdWinterPremiumState">Дополнительная линия наград</span><button class="gd-winter-premium-button" id="gdWinterPremiumButton" onclick="buyWinterPremium()">ОТКРЫТЬ PREMIUM · 150 ⭐</button></div><div class="gd-pass-reward-list" id="gdPassRewardList"><div class="gd-winter-note">Загружаем награды 50 уровней…</div></div></div>
-  <div class="gd-winter-note">Оплата проходит через Telegram Stars. Premium откроется только после подтверждения успешного платежа ботом.</div>
- </section>
- <section class="gd-winter-panel">
-  <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ЧЕЛЛЕНДЖ</small><h3>📜 85 ЗАДАНИЙ</h3></div><b>85</b></div>
-  <p class="gd-winter-copy">85 сезонных испытаний: посещения, рулетка, арена, коллекция, друзья и снежный ком. Выполняй задания, забирай XP и серебро.</p>
-  <div class="gd-task-categories"><span>ПОСЕЩЕНИЯ</span><span>РУЛЕТКА</span><span>АРЕНА</span><span>КОЛЛЕКЦИЯ</span><span>ДРУЗЬЯ</span><span>СНЕЖНЫЙ КОМ</span></div>
-  <div class="gd-winter-task-stats"><span id="gdWinterTaskProgress">Загружаем задания…</span><span>XP + серебро</span></div>
-  <div class="gd-winter-task-list" id="gdWinterTasks"><div class="gd-task-preview">Загружаем 85 заданий…</div></div>
- </section>
- <section class="gd-winter-panel gd-snowball-panel">
-  <div class="gd-winter-panel-head"><div><small>ЗИМНЯЯ МИНИ-ИГРА</small><h3>⛄ СНЕЖНЫЙ КОМ</h3></div><b>×10 MAX</b></div>
-  <p class="gd-winter-copy">Краш случайный: может упасть уже на ×1.10, иногда дойти до ×5 и выше. Максимальный множитель — ×10. Успей сохранить шар до краша.</p>
-  <div class="gd-snowball-stage"><div class="gd-snowball-orbit"></div><div class="gd-snowball-art" id="gdSnowballArt">☃️</div><div class="gd-snowball-multiplier" id="gdSnowballMultiplier">×1.00</div><small id="gdSnowballStatus">ГОТОВ К ИГРЕ</small></div>
-  <label class="gd-stake-label" for="gdSnowballStake">СТАВКА · СЕРЕБРО</label>
-  <input id="gdSnowballStake" type="number" min="1" max="100000" step="1" value="10">
-  <div class="gd-snowball-balance">Баланс: <b id="gdSnowballBalance">—</b> серебра</div>
-  <button id="gdSnowballStart" onclick="startWinterSnowball()">СОБРАТЬ СНЕЖНЫЙ КОМ</button>
-  <button id="gdSnowballCashout" class="gd-snowball-save" onclick="cashoutWinterSnowball()" disabled>СОХРАНИТЬ ШАР</button>
-  <div class="gd-winter-note">Если ком разрушится — ставка сгорает. Если успеешь сохранить шар — получишь ставку × текущий множитель.</div>
-  <div id="gdSnowballMessage" role="status"></div>
- </section>
- <section class="gd-winter-panel">
-  <div class="gd-winter-panel-head"><div><small>ТВОИ РЕЗУЛЬТАТЫ</small><h3>🏅 ДОСТИЖЕНИЯ СЕЗОНА</h3></div><b id="gdWinterAchievementCount">0 / 6</b></div>
-  <div class="gd-winter-task-list" id="gdWinterAchievements"><div class="gd-winter-note">Загружаем достижения…</div></div>
- </section>
- <section class="gd-winter-panel">
-  <div class="gd-winter-panel-head"><div><small>СОРЕВНОВАНИЕ</small><h3>🏆 ЗИМНИЙ РЕЙТИНГ</h3></div><b>TOP 20</b></div>
-  <div class="gd-winter-note" id="gdWinterMyRank">Загружаем твоё место…</div>
-  <div class="gd-winter-task-list" id="gdWinterLeaderboard"><div class="gd-winter-note">Загружаем рейтинг…</div></div>
- </section>
  <div class="home-intro">
   <div class="home-kicker">🎄 GIFTS DROP • NEW YEAR EXPERIENCE • 🎅</div>
   <h1 class="home-title">Выбери свой раздел</h1>
@@ -2137,6 +2110,9 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom)) !important}
   <button class="home-tile gd-art-tile player-tile" onclick="showTab('players')" style="--tile-bg:linear-gradient(145deg,#183b62,#10182f);--tile-border:rgba(105,174,255,.28);--tile-glow:rgba(60,140,255,.42)" aria-label="Поиск игроков">
    <span class="tile-art players-tile-art" aria-hidden="true"><span class="tile-player-orb orb-one">✦</span><span class="tile-player-orb orb-two">◆</span><span class="tile-player-orb orb-three">●</span><span class="tile-art-caption">PLAYER NETWORK</span></span>
    <span class="home-tile-icon"><span class="gd-home-emoji">🔎</span></span><span class="home-tile-copy"><span class="home-tile-title">ПОИСК ИГРОКОВ</span><span class="home-tile-subtitle">Профили, ранги и достижения</span></span><span class="home-tile-arrow">↗</span>
+  </button>
+  <button class="home-tile gd-art-tile" onclick="showTab('snowball')" style="--tile-bg:linear-gradient(145deg,#2c5682,#101a35);--tile-border:rgba(125,205,255,.3);--tile-glow:rgba(70,170,255,.45)" aria-label="Открыть снежный ком">
+   <span class="tile-art" aria-hidden="true"><span class="tile-art-caption">WINTER GAME</span></span><span class="home-tile-icon"><span class="gd-home-emoji">⛄</span></span><span class="home-tile-copy"><span class="home-tile-title">СНЕЖНЫЙ КОМ</span><span class="home-tile-subtitle">Зимняя мини-игра</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-battles" onclick="showTab('battles')" aria-label="NFT-баттлы">
    <span class="tile-art battle-tile-art" aria-hidden="true"><span class="battle-swords">⚔</span><span class="battle-gem">💎</span><span class="battle-spark">✦</span></span>
@@ -2429,6 +2405,39 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom)) !important}
  <div class="card"><div class="section-tag">RECENT EXPERIENCE</div><h2>История опыта</h2><div id="coreXpHistory"><p class="muted">Загружаем историю…</p></div></div>
  <div class="card"><div class="section-tag">DAILY + WEEKLY</div><h2>Задания</h2><div id="coreMissionList"><p class="muted">Загружаем задания…</p></div></div>
  <div class="card"><div class="section-tag">MILESTONES</div><h2>Достижения</h2><div id="coreAchievementList"><p class="muted">Загружаем достижения…</p></div></div>
+<section class="gd-winter-panel" id="gdWinterPass">
+  <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ПРОПУСК</small><h3>❄ NEW YEAR PASS</h3></div><b>50 LVL</b></div>
+  <div class="gd-pass-track"><div class="gd-pass-track-fill" id="gdPassProgress"></div></div>
+  <div class="gd-pass-meta"><span>Твой уровень: <b id="gdPassLevel">1</b> / 50</span><span id="gdPassXp">0 XP</span></div>
+  <div class="gd-pass-rewards"><div><strong>БЕСПЛАТНО</strong><span>Серебро · прокрутки · NFT</span></div><div class="premium"><strong>PREMIUM · 150 ⭐</strong><span id="gdWinterPremiumState">Дополнительная линия наград</span><button class="gd-winter-premium-button" id="gdWinterPremiumButton" onclick="buyWinterPremium()">ОТКРЫТЬ PREMIUM · 150 ⭐</button></div><div class="gd-pass-reward-list" id="gdPassRewardList"><div class="gd-winter-note">Загружаем награды 50 уровней…</div></div></div>
+  <div class="gd-winter-note">Оплата проходит через Telegram Stars. Premium откроется только после подтверждения успешного платежа ботом.</div>
+ </section>
+<section class="tab-page" id="tab-snowball">
+ <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>СНЕЖНЫЙ КОМ</span></div>
+ <div class="page-intro"><span class="eyebrow">GIFTSDROP • WINTER GAME</span><h1>Снежный ком</h1><p>Отдельная зимняя мини-игра.</p></div>
+ <section class="gd-winter-panel gd-snowball-panel">
+  <div class="gd-winter-panel-head"><div><small>ЗИМНЯЯ МИНИ-ИГРА</small><h3>⛄ СНЕЖНЫЙ КОМ</h3></div><b>×10 MAX</b></div>
+  <p class="gd-winter-copy">Краш случайный: может упасть уже на ×1.10, иногда дойти до ×5 и выше. Максимальный множитель — ×10. Успей сохранить шар до краша.</p>
+  <div class="gd-snowball-stage"><div class="gd-snowball-orbit"></div><div class="gd-snowball-art" id="gdSnowballArt">☃️</div><div class="gd-snowball-multiplier" id="gdSnowballMultiplier">×1.00</div><small id="gdSnowballStatus">ГОТОВ К ИГРЕ</small></div>
+  <label class="gd-stake-label" for="gdSnowballStake">СТАВКА · СЕРЕБРО</label>
+  <input id="gdSnowballStake" type="number" min="1" max="100000" step="1" value="10">
+  <div class="gd-snowball-balance">Баланс: <b id="gdSnowballBalance">—</b> серебра</div>
+  <button id="gdSnowballStart" onclick="startWinterSnowball()">СОБРАТЬ СНЕЖНЫЙ КОМ</button>
+  <button id="gdSnowballCashout" class="gd-snowball-save" onclick="cashoutWinterSnowball()" disabled>СОХРАНИТЬ ШАР</button>
+  <div class="gd-winter-note">Если ком разрушится — ставка сгорает. Если успеешь сохранить шар — получишь ставку × текущий множитель.</div>
+  <div id="gdSnowballMessage" role="status"></div>
+ </section>
+</section>
+
+<section class="gd-winter-panel">
+  <div class="gd-winter-panel-head"><div><small>ТВОИ РЕЗУЛЬТАТЫ</small><h3>🏅 ДОСТИЖЕНИЯ СЕЗОНА</h3></div><b id="gdWinterAchievementCount">0 / 6</b></div>
+  <div class="gd-winter-task-list" id="gdWinterAchievements"><div class="gd-winter-note">Загружаем достижения…</div></div>
+ </section>
+<section class="gd-winter-panel">
+  <div class="gd-winter-panel-head"><div><small>СОРЕВНОВАНИЕ</small><h3>🏆 ЗИМНИЙ РЕЙТИНГ</h3></div><b>TOP 20</b></div>
+  <div class="gd-winter-note" id="gdWinterMyRank">Загружаем твоё место…</div>
+  <div class="gd-winter-task-list" id="gdWinterLeaderboard"><div class="gd-winter-note">Загружаем рейтинг…</div></div>
+ </section>
 </section>
 
 <div class="footer">GIFTSDROP MARKET • PREMIUM EXPERIENCE</div>
@@ -2659,7 +2668,7 @@ async function loadRecentWins() {
 
 let gdTabTransitionTimer = null;
 function showTab(name) {
- const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','upgrade','players','battles','progress','tasks'];
+ const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','upgrade','players','battles','progress','tasks','snowball'];
  const pages = [document.getElementById('tab-home'), ...tabs.map(tab=>document.getElementById('tab-'+tab))].filter(Boolean);
  const targetId = 'tab-'+name;
  const target = document.getElementById(targetId);
@@ -2681,6 +2690,7 @@ function showTab(name) {
  },440);
  if(name==='home'){animateHomeBalanceTile();return;}
  if(name==='battles') loadNftBattles();
+ if(name==='snowball') loadSnowballBalance();
   if(name==='progress') loadCore();
  if(name==='friends') loadReferrals();
  if(name==='balance') loadAccount();
@@ -4194,9 +4204,14 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape')gdCl
 
 <section class="tab-page" id="tab-tasks">
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ЗАДАНИЯ</span></div>
- <div class="page-intro"><span class="eyebrow">GIFTSDROP • REWARDS</span><h1>Задания</h1><p>Ежедневные и специальные задания GiftsDrop.</p></div>
- <div class="card"><div class="section-tag">СКОРО</div><h2>Задания готовятся</h2><p class="muted">Раздел появится здесь, когда задания и начисление наград будут подключены.</p></div>
-</section>
+ <div class="page-intro"><span class="eyebrow">GIFTSDROP • REWARDS</span><h1>Сезонные задания</h1><p>Выполняй испытания и забирай награды.</p></div>
+<section class="gd-winter-panel">
+  <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ЧЕЛЛЕНДЖ</small><h3>📜 85 ЗАДАНИЙ</h3></div><b>85</b></div>
+  <p class="gd-winter-copy">85 сезонных испытаний: посещения, рулетка, арена, коллекция, друзья и снежный ком. Выполняй задания, забирай XP и серебро.</p>
+  <div class="gd-task-categories"><span>ПОСЕЩЕНИЯ</span><span>РУЛЕТКА</span><span>АРЕНА</span><span>КОЛЛЕКЦИЯ</span><span>ДРУЗЬЯ</span><span>СНЕЖНЫЙ КОМ</span></div>
+  <div class="gd-winter-task-stats"><span id="gdWinterTaskProgress">Загружаем задания…</span><span>XP + серебро</span></div>
+  <div class="gd-winter-task-list" id="gdWinterTasks"><div class="gd-task-preview">Загружаем 85 заданий…</div></div>
+ </section></section>
 <nav class="bottom-nav" id="gdBottomNav" aria-label="Основная навигация">
  <button class="nav-button" type="button" data-gd-tab="profile" onclick="showTab('profile')"><span class="nav-icon">👤</span><span>Профиль</span></button>
  <button class="nav-button" type="button" data-gd-tab="spin" onclick="showTab('spin')"><span class="nav-icon">🎁</span><span>Кейсы</span></button>
