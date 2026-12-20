@@ -1962,6 +1962,22 @@ body.gd-subscription-locked #gdSubscriptionGate{display:grid}
 body.gd-holiday-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.gd-logo-garland .bulb,.gd-header-tree.is-jumping svg,.gd-holiday-card{animation:none!important}}
 
+
+/* GiftsDrop fixed four-tab navigation */
+body{padding-bottom:calc(94px + env(safe-area-inset-bottom)) !important}
+#gdBottomNav.bottom-nav{
+ position:fixed !important;z-index:9999 !important;left:0 !important;right:0 !important;bottom:0 !important;
+ width:100% !important;max-width:560px !important;margin:0 auto !important;transform:none !important;
+ display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:4px !important;
+ padding:7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
+ border-radius:18px 18px 0 0 !important;background:rgba(15,14,39,.97) !important;
+ border:1px solid rgba(184,169,255,.2) !important;border-bottom:0 !important;
+ box-shadow:0 -10px 28px rgba(0,0,0,.3) !important;
+}
+#gdBottomNav .nav-button{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:3px !important;min-width:0 !important;min-height:54px !important;margin:0 !important;padding:5px 2px !important;font-size:10px !important;white-space:nowrap !important}
+#gdBottomNav .nav-icon{font-size:19px !important;line-height:1.1 !important}
+#gdBottomNav .nav-button.active{color:#ffd2e7 !important;background:rgba(255,105,170,.1) !important;border-color:rgba(255,105,170,.2) !important}
+@media(min-width:600px){#gdBottomNav.bottom-nav{left:50% !important;right:auto !important;transform:translateX(-50%) !important}}
 </style>
 </head>
 <body class="gd-subscription-checking">
@@ -2643,7 +2659,7 @@ async function loadRecentWins() {
 
 let gdTabTransitionTimer = null;
 function showTab(name) {
- const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','upgrade','players','battles','progress'];
+ const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','upgrade','players','battles','progress','tasks'];
  const pages = [document.getElementById('tab-home'), ...tabs.map(tab=>document.getElementById('tab-'+tab))].filter(Boolean);
  const targetId = 'tab-'+name;
  const target = document.getElementById(targetId);
@@ -2657,6 +2673,7 @@ function showTab(name) {
   }
  });
  target.classList.add('active');
+ document.querySelectorAll('#gdBottomNav [data-gd-tab]').forEach(button=>button.classList.toggle('active',button.dataset.gdTab===name));
  window.scrollTo({top:0,behavior:'auto'});
  gdTabTransitionTimer=setTimeout(()=>{
   pages.forEach(page=>page.classList.remove('is-leaving'));
@@ -4174,5 +4191,17 @@ function gdCloseHolidayGreeting(){
 document.addEventListener('keydown',function(event){if(event.key==='Escape')gdCloseHolidayGreeting();});
 
 </script>
+
+<section class="tab-page" id="tab-tasks">
+ <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ЗАДАНИЯ</span></div>
+ <div class="page-intro"><span class="eyebrow">GIFTSDROP • REWARDS</span><h1>Задания</h1><p>Ежедневные и специальные задания GiftsDrop.</p></div>
+ <div class="card"><div class="section-tag">СКОРО</div><h2>Задания готовятся</h2><p class="muted">Раздел появится здесь, когда задания и начисление наград будут подключены.</p></div>
+</section>
+<nav class="bottom-nav" id="gdBottomNav" aria-label="Основная навигация">
+ <button class="nav-button" type="button" data-gd-tab="profile" onclick="showTab('profile')"><span class="nav-icon">👤</span><span>Профиль</span></button>
+ <button class="nav-button" type="button" data-gd-tab="spin" onclick="showTab('spin')"><span class="nav-icon">🎁</span><span>Кейсы</span></button>
+ <button class="nav-button" type="button" data-gd-tab="tasks" onclick="showTab('tasks')"><span class="nav-icon">📋</span><span>Задания</span></button>
+ <button class="nav-button" type="button" data-gd-tab="balance" onclick="showTab('balance')"><span class="nav-icon">⭐</span><span>Пополнение</span></button>
+</nav>
 </body>
 </html>
