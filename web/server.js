@@ -1455,6 +1455,26 @@ const server = http.createServer(async (req, res) => {
       const user = getTelegramUser(req);
       if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
       await ensureUser(user, req);
+
+      // Вывод доступен только после подтверждённого пополнения баланса
+      // минимум на 25 Telegram Stars. Считаем только реальные платежи,
+      // которыми было начислено серебро; заявки на ручное пополнение не учитываем.
+      const paidTopups = await pool.query(
+        `SELECT COALESCE(SUM(stars), 0)::BIGINT AS total
+         FROM bot_payments
+         WHERE telegram_id = $1 AND silver > 0 AND stars > 0`,
+        [String(user.id)]
+      );
+      const totalPaidStars = Number(paidTopups.rows[0]?.total || 0);
+      if (totalPaidStars < 25) {
+        return send(res, 403, {
+          error: 'Для вывода NFT необходимо пополнить баланс минимум на 25 Telegram Stars.',
+          required_stars: 25,
+          paid_stars: totalPaidStars,
+          remaining_stars: 25 - totalPaidStars
+        });
+      }
+
       const body = await readBody(req);
       const inventoryId = String(body.inventory_id || '');
       if (!/^\d+$/.test(inventoryId)) {
