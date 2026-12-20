@@ -1788,6 +1788,27 @@ body.gd-legal-locked{overflow:hidden}
  .home-tile-subtitle{display:none}
 }
 
+
+/* Нижняя навигация: четыре главных раздела */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+#gdBottomNav.bottom-nav{
+ position:fixed!important;z-index:999!important;left:0!important;right:0!important;bottom:0!important;
+ width:100%!important;max-width:560px!important;margin:0 auto!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;
+ padding:7px 9px calc(7px + env(safe-area-inset-bottom))!important;
+ border-radius:18px 18px 0 0!important;border:1px solid rgba(255,120,184,.24)!important;border-bottom:0!important;
+ background:rgba(25,5,16,.96)!important;box-shadow:0 -8px 28px rgba(0,0,0,.32)!important;
+}
+#gdBottomNav .nav-button{
+ min-width:0!important;min-height:53px!important;margin:0!important;padding:5px 2px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+ color:#d5a9c1!important;font-size:10px!important;font-weight:800!important;white-space:nowrap!important;
+ border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;
+}
+#gdBottomNav .nav-icon{font-size:19px!important;line-height:1.1!important;opacity:1!important}
+#gdBottomNav .nav-button.active{color:#ffd0e7!important;background:rgba(255,79,154,.17)!important;border-color:rgba(255,120,184,.42)!important}
+@media(max-width:360px){#gdBottomNav .nav-button{font-size:9px!important}#gdBottomNav .nav-icon{font-size:17px!important}}
+
 </style>
 </head>
 <body>
@@ -2347,7 +2368,7 @@ async function loadRecentWins() {
 
 let gdTabTransitionTimer = null;
 function showTab(name) {
- const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','rocket','upgrade','players','battles'];
+ const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','rocket','upgrade','players','battles','tasks'];
  const pages = [document.getElementById('tab-home'), ...tabs.map(tab=>document.getElementById('tab-'+tab))].filter(Boolean);
  const targetId = 'tab-'+name;
  const target = document.getElementById(targetId);
@@ -2361,6 +2382,7 @@ function showTab(name) {
   }
  });
  target.classList.add('active');
+ document.querySelectorAll('#gdBottomNav [data-gd-tab]').forEach(button=>button.classList.toggle('active',button.dataset.gdTab===name));
  window.scrollTo({top:0,behavior:'auto'});
  gdTabTransitionTimer=setTimeout(()=>{
   pages.forEach(page=>page.classList.remove('is-leaving'));
@@ -3640,6 +3662,20 @@ function renderNftBattleResult(battle){
  });
 })();
 </script>
+
+
+<section class="tab-page" id="tab-tasks">
+ <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ЗАДАНИЯ</span></div>
+ <div class="page-intro"><span class="eyebrow">GIFTSDROP • REWARDS</span><h1>Задания</h1><p>Ежедневные и специальные задания GiftsDrop.</p></div>
+ <div class="card"><div class="section-tag">СКОРО</div><h2>Задания готовятся</h2><p class="muted">Раздел появится здесь, когда задания и начисление наград будут подключены.</p></div>
+</section>
+
+<nav class="bottom-nav" id="gdBottomNav" aria-label="Основная навигация">
+ <button class="nav-button" type="button" data-gd-tab="profile" onclick="showTab('profile')"><span class="nav-icon">👤</span><span>Профиль</span></button>
+ <button class="nav-button" type="button" data-gd-tab="spin" onclick="showTab('spin')"><span class="nav-icon">🎁</span><span>Кейсы</span></button>
+ <button class="nav-button" type="button" data-gd-tab="tasks" onclick="showTab('tasks')"><span class="nav-icon">📋</span><span>Задания</span></button>
+ <button class="nav-button" type="button" data-gd-tab="balance" onclick="showTab('balance')"><span class="nav-icon">⭐</span><span>Пополнение</span></button>
+</nav>
 
 </body>
 </html>
