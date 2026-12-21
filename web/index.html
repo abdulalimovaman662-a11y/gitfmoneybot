@@ -2066,6 +2066,14 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
 #tab-home .home-grid .home-tile .gd-live-pill i{width:8px!important;height:8px!important;border-radius:50%!important;background:#31e59a!important;box-shadow:0 0 10px rgba(49,229,154,.95)!important}
 @media(max-width:390px){#tab-home .home-grid{gap:10px!important}#tab-home .home-grid .home-tile{border-radius:21px!important}#tab-home .home-grid .home-tile .home-tile-copy{padding:0 12px 13px!important}#tab-home .home-grid .home-tile .home-tile-title{font-size:clamp(17px,5vw,21px)!important}}
 
+
+/* Remove legacy diagonal tile artwork layers; keep only the dedicated SVG image */
+#tab-home .home-grid .home-tile .tile-art::before,
+#tab-home .home-grid .home-tile .tile-art::after{content:none!important;display:none!important;opacity:0!important;background:none!important;transform:none!important;clip-path:none!important;filter:none!important}
+#tab-home .home-grid .home-tile .tile-art{background-color:transparent!important;background-blend-mode:normal!important;mix-blend-mode:normal!important}
+#tab-home .home-grid .home-tile .tile-art>*{display:none!important;visibility:hidden!important;opacity:0!important}
+#tab-home .home-grid .home-tile .tile-art{background-size:100% 100%!important;background-position:center center!important}
+
 </style>
 </head>
 <body class="gd-subscription-checking">
