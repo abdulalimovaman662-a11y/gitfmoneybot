@@ -2074,6 +2074,29 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
 #tab-home .home-grid .home-tile .tile-art>*{display:none!important;visibility:hidden!important;opacity:0!important}
 #tab-home .home-grid .home-tile .tile-art{background-size:100% 100%!important;background-position:center center!important}
 
+
+/* GiftsDrop: render the dedicated artwork as the card background itself.
+   The old .tile-art decorations are disabled so no legacy polygon can cover it. */
+#tab-home .home-grid .home-tile{background-color:#11172b!important;background-repeat:no-repeat!important;background-size:cover!important;background-position:center center!important;isolation:isolate!important}
+#tab-home .home-grid .home-tile:nth-child(1){background-image:url('/assets/tiles/roulette.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(2){background-image:url('/assets/tiles/prizes.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(3){background-image:url('/assets/tiles/shop.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(4){background-image:url('/assets/tiles/balance.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(5){background-image:url('/assets/tiles/friends.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(6){background-image:url('/assets/tiles/profile.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(7){background-image:url('/assets/tiles/inventory.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(8){background-image:url('/assets/tiles/upgrade.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(9){background-image:url('/assets/tiles/players.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(10){background-image:url('/assets/tiles/snowball.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(11){background-image:url('/assets/tiles/battles.svg')!important}
+#tab-home .home-grid .home-tile:nth-child(12){background-image:url('/assets/tiles/progress.svg')!important}
+#tab-home .home-grid .home-tile>.tile-art,
+#tab-home .home-grid .home-tile>.home-tile-icon{display:none!important}
+#tab-home .home-grid .home-tile:before{z-index:1!important;inset:45% 0 0!important;background:linear-gradient(180deg,transparent 0%,rgba(5,8,22,.86) 100%)!important;filter:none!important;opacity:1!important}
+#tab-home .home-grid .home-tile:after{z-index:2!important;inset:0!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:inherit!important;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 36%,transparent 70%,rgba(255,255,255,.05))!important}
+#tab-home .home-grid .home-tile>.gd-live-pill{z-index:5!important}
+#tab-home .home-grid .home-tile>.home-tile-copy{z-index:5!important}
+
 </style>
 </head>
 <body class="gd-subscription-checking">
