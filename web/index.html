@@ -2097,6 +2097,16 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
 #tab-home .home-grid .home-tile>.gd-live-pill{z-index:5!important}
 #tab-home .home-grid .home-tile>.home-tile-copy{z-index:5!important}
 
+
+/* Hotfix: the legacy combined selector was applying the dark gradient to .tile-art
+   and covering the artwork. Use the card background image only. */
+#tab-home .home-grid .home-tile>.tile-art{display:none!important;background:none!important;opacity:0!important}
+#tab-home .home-grid .home-tile{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+#tab-home .home-grid .home-tile:before{content:""!important;position:absolute!important;z-index:1!important;inset:48% 0 0!important;width:auto!important;height:auto!important;background:linear-gradient(180deg,transparent 0%,rgba(5,8,22,.86) 100%)!important;opacity:1!important;pointer-events:none!important}
+#tab-home .home-grid .home-tile:after{z-index:2!important}
+#tab-home .home-grid .home-tile>.gd-live-pill,#tab-home .home-grid .home-tile>.home-tile-copy{position:relative!important;z-index:5!important}
+#tab-home .home-grid .home-tile>.gd-live-pill{position:absolute!important}
+
 </style>
 </head>
 <body class="gd-subscription-checking">
