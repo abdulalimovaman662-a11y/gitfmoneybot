@@ -2834,6 +2834,24 @@ const server = http.createServer(async (req, res) => {
       );
     }
 
+    // Статические иллюстрации карточек GiftsDrop
+    if (url.pathname.startsWith('/assets/tiles/')) {
+      const fileName = path.basename(url.pathname);
+      if (!/^[a-z-]+\\.svg$/.test(fileName)) return send(res, 404, { error: 'Файл не найден' });
+      const assetPath = path.join(__dirname, 'assets', 'tiles', fileName);
+      return fs.readFile(assetPath, (err, content) => {
+        if (err) {
+          res.writeHead(404, { 'Cache-Control': 'no-store' });
+          return res.end('Изображение не найдено');
+        }
+        res.writeHead(200, {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600'
+        });
+        res.end(content);
+      });
+    }
+
     return send(res, 404, {
       error: 'Страница не найдена'
     });
