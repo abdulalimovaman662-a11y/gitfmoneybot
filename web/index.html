@@ -2717,8 +2717,8 @@ async function loadRecentWins() {
    return;
   }
 
-  // Это случайные анонимные псевдонимы для приватности, не реальные Telegram-ники.
-  const nickRoots=['NeonFox','LunaByte','PixelWolf','StarNinja','MangoCat','CyberBee','Frosty','RubyFox','SkyDrop','NovaKid','TurboBear','MiniBoss','GhostPlay','LuckyRay','VioletX','KiraMoon','DarkPixel','SunnyFox','BlueComet','FirePanda','Cloudy','MegaMew','NightOwl','GoldRush','TinyTiger','EchoStar','Minty','ZeroCool','PinkStorm','CosmoCat','RapidFox','IceNova','Dreamer','WildBerry','ByteKing','MoonDust'];
+  // Случайные анонимные псевдонимы: реальные выигрыши, но не реальные Telegram-ники.
+  const nickRoots=['NeonFox','LunaByte','PixelWolf','StarNinja','MangoCat','CyberBee','Frosty','RubyFox','SkyDrop','NovaKid','TurboBear','MiniBoss','GhostPlay','LuckyRay','VioletX','KiraMoon','DarkPixel','SunnyFox','BlueComet','FirePanda','Cloudy','MegaMew','NightOwl','GoldRush','TinyTiger','EchoStar','Minty','ZeroCool','PinkStorm','CosmoCat','RapidFox','IceNova','Dreamer','WildBerry','ByteKing','MoonDust','Лисёнок','Снежок','Котик','Мишка','Искорка','Ракета','Туман','Волк','Звёздный','Панда','Сахарок','Ночной','Илья','Макс','Даня','Артём','Кирилл','Маша','Соня','Лёва','Тимур','Егор','Вика','Луна','Тигр','Бублик','Капля','Рысь','Феникс','Мята','Шторм'];
   const palettes=[
    'linear-gradient(135deg,#ffcf5a,#ff72b6)','linear-gradient(135deg,#74e5ff,#8d83ff)',
    'linear-gradient(135deg,#9ef0bd,#42b8a5)','linear-gradient(135deg,#ff9d76,#ffcf5a)',
@@ -2734,7 +2734,7 @@ async function loadRecentWins() {
     chip.className='win-chip';
     const avatar=document.createElement('span');
     avatar.className='win-avatar';
-    const nick=nickRoots[index%nickRoots.length]+(index>=nickRoots.length?String(Math.floor(index/nickRoots.length)+1):'');
+    const nick=nickRoots[index] || ('Игрок'+String(1000+Math.floor(Math.random()*8999)));
     avatar.textContent=nick.slice(0,2).toUpperCase();
     avatar.style.background=palettes[index%palettes.length];
 
@@ -2765,7 +2765,7 @@ async function loadRecentWins() {
   track.append(...Array.from(duplicate.children));
   // Держим скорость движения примерно одинаковой при разном числе карточек.
   const halfWidth=track.scrollWidth/2;
-  track.style.animationDuration=Math.max(14,halfWidth/135)+'s';
+  track.style.animationDuration=Math.max(28,halfWidth/72)+'s';
   track.style.animation='none';
   void track.offsetWidth;
   track.style.animation='';
