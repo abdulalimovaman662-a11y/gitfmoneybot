@@ -1809,6 +1809,48 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 #gdBottomNav .nav-button.active{color:#ffd0e7!important;background:rgba(255,79,154,.17)!important;border-color:rgba(255,120,184,.42)!important}
 @media(max-width:360px){#gdBottomNav .nav-button{font-size:9px!important}#gdBottomNav .nav-icon{font-size:17px!important}}
 
+
+/* GiftsDrop soft cartoon refresh — image-free UI */
+:root{--gd-ink:#39264f;--gd-muted:#806b91;--gd-pink:#ff8fbd;--gd-lilac:#b99aff;--gd-mint:#8fe8ce}
+body{background:radial-gradient(ellipse at 12% 0%,#ffe1ef 0,transparent 34%),radial-gradient(ellipse at 90% 12%,#dcd0ff 0,transparent 34%),linear-gradient(180deg,#fff3fa 0%,#f4edff 55%,#fff5ed 100%)!important;color:var(--gd-ink)!important}
+.app-header{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,239,249,.9))!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:0 0 28px 28px!important;box-shadow:0 12px 30px rgba(116,76,139,.10)!important}
+.logo,.home-title,h1,h2{color:#49305e!important}
+.subtitle,.home-description{color:#907b9f!important}
+.brand-mark{background:linear-gradient(145deg,#ffacd0,#c2a6ff)!important;border-radius:16px!important;box-shadow:0 7px 18px #d6b7ed!important}
+.pepe-plush-banner{position:relative;display:flex;align-items:center;gap:12px;margin:10px 0 13px;padding:12px 15px;border-radius:22px;background:linear-gradient(110deg,#d9ffe9,#e7dcff 58%,#ffe1f0);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(119,87,148,.12);overflow:hidden}
+.pepe-plush-banner:after{content:"";position:absolute;width:110px;height:110px;right:-30px;top:-50px;border-radius:50%;background:rgba(255,255,255,.42)}
+.pepe-plush-figure{z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,#b6f2d5,#82d9b7);font-size:37px;box-shadow:inset 0 3px 0 rgba(255,255,255,.65),0 6px 12px rgba(72,137,111,.15);animation:pepePlushBob 2.8s ease-in-out infinite;transform-origin:50% 80%}
+.pepe-plush-copy{z-index:1;display:flex;flex-direction:column;gap:4px;min-width:0}.pepe-plush-copy b{font-size:12px;letter-spacing:1.5px;color:#4c426e}.pepe-plush-copy small{font-size:10px;color:#796b91}.pepe-plush-spark,.pepe-plush-tag{z-index:1;color:#8d6dd0;font-size:20px}
+@keyframes pepePlushBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.home-page{background:transparent!important}.home-intro{padding-top:10px}
+.home-kicker{color:#a16caa!important}.home-kicker:before{background:#75dcb7!important;box-shadow:0 0 12px #75dcb7!important}
+.home-grid{gap:11px!important}
+#tab-home .home-tile{background:linear-gradient(150deg,var(--tile-pastel-a,#fff),var(--tile-pastel-b,#f2e8ff))!important;border:1px solid rgba(255,255,255,.96)!important;border-radius:23px!important;box-shadow:0 9px 22px rgba(114,79,137,.13),inset 0 2px 0 rgba(255,255,255,.9)!important;color:#49345e!important}
+#tab-home .home-tile:before{filter:blur(13px)!important;opacity:.38!important}
+#tab-home .home-tile:after{background:linear-gradient(145deg,rgba(255,255,255,.35),transparent 65%)!important}
+#tab-home .home-tile-roulette{--tile-pastel-a:#f0dcff;--tile-pastel-b:#d9c8ff;--tile-glow:#bd9aff}
+#tab-home .home-tile-prizes{--tile-pastel-a:#d9f5ff;--tile-pastel-b:#c7e9ff;--tile-glow:#8edbff}
+#tab-home .home-tile-gifts{--tile-pastel-a:#ffe0ef;--tile-pastel-b:#ffd0e3;--tile-glow:#ff9bc8}
+#tab-home .home-tile-balance{--tile-pastel-a:#fff0c9;--tile-pastel-b:#ffe1a5;--tile-glow:#ffd36c}
+#tab-home .home-tile-friends{--tile-pastel-a:#d9f8e9;--tile-pastel-b:#c4efdf;--tile-glow:#86dfb9}
+#tab-home .home-tile-profile{--tile-pastel-a:#e1e8ff;--tile-pastel-b:#d0d9ff;--tile-glow:#9cafff}
+#tab-home .home-tile-inventory{--tile-pastel-a:#fce5d8;--tile-pastel-b:#f8d7c8;--tile-glow:#ffc19f}
+#tab-home .home-tile-rocket{--tile-pastel-a:#d9efff;--tile-pastel-b:#d2e0ff;--tile-glow:#99caff}
+#tab-home .home-tile-upgrade{--tile-pastel-a:#f5e1ff;--tile-pastel-b:#e8d5ff;--tile-glow:#c69aff}
+#tab-home .home-tile-battles{--tile-pastel-a:#ffe1e5;--tile-pastel-b:#ffd0d8;--tile-glow:#ff9eae}
+.home-tile-icon{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 13px rgba(119,82,145,.12),inset 0 2px 0 #fff!important}
+.gd-home-emoji{display:inline-block;filter:drop-shadow(0 3px 2px rgba(89,61,112,.16));animation:gdEmojiFloat 3s ease-in-out infinite;transform-origin:50% 70%}
+.home-tile:nth-child(2n) .gd-home-emoji{animation-delay:-1.4s}
+@keyframes gdEmojiFloat{0%,100%{transform:translateY(0) rotate(-5deg) scale(1)}50%{transform:translateY(-4px) rotate(5deg) scale(1.08)}}
+.home-tile-title{color:#49345e!important}.home-tile-subtitle{color:#806c91!important}
+.home-tile-arrow{background:rgba(255,255,255,.6)!important;color:#8062a6!important}
+.card,.stat,.notice{border-radius:22px!important;box-shadow:0 9px 24px rgba(114,79,137,.10)!important}
+.bottom-nav{background:rgba(255,249,255,.94)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 -8px 28px rgba(111,77,137,.10)!important}
+.nav-button,.nav-icon{color:#826c95!important}
+.nav-button.active{color:#b66caa!important}
+button{border-radius:17px!important}
+@media(prefers-reduced-motion:reduce){.pepe-plush-figure,.gd-home-emoji{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1866,6 +1908,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 
 <div id="gdSnowLayer" aria-hidden="true"></div>
 <header class="app-header">
+ <div class="pepe-plush-banner" aria-label="Плюшевый Pepe — Telegram подарок"><span class="pepe-plush-spark">✦</span><span class="pepe-plush-figure" aria-hidden="true">🐸</span><span class="pepe-plush-copy"><b>PLUSH PEPE</b><small>Коллекционный подарок Telegram</small></span><span class="pepe-plush-tag">💚</span></div>
  <div class="header-brand">
   <div class="brand-mark">✦</div>
   <div class="brand-copy"><div class="logo">GIFTS<span>DROP</span></div><div class="subtitle">ИГРАЙ • ПОЛУЧАЙ • ПОБЕЖДАЙ</div></div>
@@ -2218,7 +2261,7 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-async function initHomeProfileTile() {
+function initHomeProfileTile() {
  const tile=document.getElementById('homeProfileArt');
  if(!tile)return;
  const user=tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user:{};
@@ -2228,18 +2271,6 @@ async function initHomeProfileTile() {
  fallback.textContent=(user.first_name||'👤').slice(0,1).toUpperCase();
  tile.appendChild(fallback);
  const name=document.createElement('span');name.className='profile-tile-name';name.textContent=displayName;tile.appendChild(name);
- if(user.photo_url){
-  const img=document.createElement('img');img.src=user.photo_url;img.alt='Аватар пользователя';img.loading='eager';
-  img.onerror=()=>img.remove();tile.replaceChild(img,fallback);
- }else{
-  try{
-   const avatar=await api('/api/me/avatar');
-   if(avatar.photo_url){
-    const img=document.createElement('img');img.src=avatar.photo_url;img.alt='Аватар пользователя';img.loading='eager';
-    img.onerror=()=>img.remove();tile.replaceChild(img,fallback);
-   }
-  }catch(error){console.warn('Не удалось загрузить аватар Telegram:',error);}
- }
 }
 initHomeProfileTile();
 
@@ -2783,7 +2814,7 @@ function rouletteGiftCard(product) {
  return {
   name:product.name,
   stars:Number(product.stars)||0,
-  image_url:product.image_url||'',
+  image_url:'',
   emoji:product.emoji||'🎁'
  };
 }
@@ -2815,16 +2846,7 @@ async function buildRoulette(result,winningGift=null) {
   card.className='roulette-item';
   const art=document.createElement('div');
   art.className='roulette-item-art';
-  if(gift&&gift.image_url) {
-   const img=document.createElement('img');
-   img.src=gift.image_url;
-   img.alt=gift.name;
-   img.loading='eager';
-   img.onerror=()=>{img.remove();art.textContent=gift.emoji||'🎁';};
-   art.appendChild(img);
-  } else {
-   art.textContent=gift?gift.emoji:'🫧';
-  }
+  art.textContent=gift?gift.emoji:'🫧';
   const name=document.createElement('b');
   name.textContent=gift?gift.name:'Без выигрыша';
   const sub=document.createElement('small');
@@ -3947,17 +3969,17 @@ function renderNftBattleResult(battle){
 }
 #tab-home .home-grid .home-tile > .tile-art{display:none!important}
 #tab-home .home-grid .home-tile > .home-tile-copy{z-index:4!important}
-#tab-home .home-tile-roulette{background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-prizes{background-image:url("https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-gifts{background-image:url("https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-balance{background-image:url("https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-friends{background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-profile{background-image:url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-inventory{background-image:url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-rocket{background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-upgrade{background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-roulette{}
+#tab-home .home-tile-prizes{}
+#tab-home .home-tile-gifts{}
+#tab-home .home-tile-balance{}
+#tab-home .home-tile-friends{}
+#tab-home .home-tile-profile{}
+#tab-home .home-tile-inventory{}
+#tab-home .home-tile-rocket{}
+#tab-home .home-tile-upgrade{}
 #tab-home .home-grid .home-tile[aria-label="Поиск игроков"]{background-image:url("https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-battles{background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=85")!important;background-position:65% center!important}
+#tab-home .home-tile-battles{background-position:65% center!important}
 #tab-home .home-tile-profile > .profile-art{display:grid!important;z-index:3!important;right:9px!important;top:8px!important;width:54px!important;height:54px!important}
 #tab-home .home-tile-profile .profile-tile-name{display:none!important}
 #tab-home .home-grid .home-tile:active{transform:scale(.975)!important}
