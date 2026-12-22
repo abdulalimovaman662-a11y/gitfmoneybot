@@ -2308,7 +2308,86 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    // Статические файлы GiftsDrop (аватар и изображения интерфейса)
+    // SVG-иллюстрации главных игровых карточек
+    const tileAsset = url.pathname.match(/^\/assets\/tiles\/(roulette|prizes|shop|balance|friends|profile|inventory|upgrade|battles|players|progress|snowball)\.svg$/);
+    if (tileAsset && req.method === 'GET') {
+      return fs.readFile(path.join(__dirname, 'assets', 'tiles', tileAsset[1] + '.svg'), (err, file) => {
+        if (err) {
+          res.writeHead(404);
+          return res.end('Файл не найден');
+        }
+        res.writeHead(200, {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Content-Length': file.length,
+          'Cache-Control': 'public, max-age=86400'
+        });
+        res.end(file);
+      });
+    }
+
+    if (url.pathname === '/assets/giftsdrop-avatar.webp' && req.method === 'GET') {
+      return fs.readFile(
+        path.join(__dirname, 'assets', 'giftsdrop-avatar.webp'),
+        (err, file) => {
+          if (err) {
+            res.writeHead(404);
+            return res.end('Файл не найден');
+          }
+          res.writeHead(200, {
+            'Content-Type': 'image/webp',
+            'Content-Length': file.length,
+            'Cache-Control': 'public, max-age=86400'
+          });
+          res.end(file);
+        }
+      );
+    }
+
+    // Главная страница
+    if (url.pathname === '/' && req.method === 'GET') {
+      return fs.readFile(
+        path.join(__dirname, 'index.html'),
+        (err, content) => {
+          if (err) {
+            res.writeHead(500);
+            return res.end('Ошибка загрузки сайта');
+          }
+
+          res.writeHead(200, {
+            'Content-Type': 'text/html; charset=utf-8'
+          });
+
+          res.end(content);
+        }
+      );
+    }
+
+    return send(res, 404, {
+      error: 'Страница не найдена'
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    if (!res.headersSent) {
+      send(res, 500, {
+        error: 'Внутренняя ошибка сервера'
+      });
+    }
+  }
+});
+
+initDatabase()
+  .then(() => {
+    server.listen(PORT, '0.0.0.0', () => {
+      console.log(`GiftsDrop server started on port ${PORT}`);
+    });
+  })
+  .catch(error => {
+    console.error('Ошибка запуска базы данных:', error);
+    process.exit(1);
+  });
+
     if (url.pathname === '/assets/giftsdrop-avatar.webp' && req.method === 'GET') {
       return fs.readFile(
         path.join(__dirname, 'assets', 'giftsdrop-avatar.webp'),
