@@ -1715,11 +1715,12 @@ const server = http.createServer(async (req, res) => {
       `, [String(user.id)]);
 
       const count = Number(result.rows[0].qualified_referral_count) || 0;
-      const latestWin = await pool.query('SELECT prize_name FROM prize_claims WHERE telegram_id = $1 AND prize_name IS NOT NULL ORDER BY created_at DESC LIMIT 1', [String(user.id)]);
+      const latestWin = await pool.query('SELECT prize_name, prize_image_url FROM prize_claims WHERE telegram_id = $1 AND prize_name IS NOT NULL ORDER BY created_at DESC LIMIT 1', [String(user.id)]);
 
       return send(res, 200, {
         referral_count: count,
         latest_win: latestWin.rows[0]?.prize_name || null,
+        latest_win_image: latestWin.rows[0]?.prize_image_url || null,
         progress: count % 10,
         total_rewards: Math.floor(count / 10) * 3,
         remaining: 10 - (count % 10),
