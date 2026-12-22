@@ -1544,7 +1544,7 @@ body{
 .inventory-art i{left:45%;top:0;transform:rotate(12deg);animation:gdFloat 3.1s infinite .3s}
 .inventory-art em{left:22%;top:46%;transform:rotate(8deg);animation:gdFloat 3.4s infinite .6s}
 .inventory-art small{left:65%;top:45%;font-size:16px;animation:gdSpark 2s infinite}
-@keyframes gdRouletteSpin{to{transform:rotate(360deg)}}
+@keyframes gdRouletteSpin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes gdFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @keyframes gdMoneyFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:7deg}}
 @keyframes gdPulse{0%,100%{scale:.94;opacity:.55}50%{scale:1.08;opacity:1}}
