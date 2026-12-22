@@ -1837,6 +1837,30 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 @media(max-width:380px){.home-grid{gap:9px!important}.home-tile{border-radius:18px!important}.home-tile-live{top:9px;left:9px;padding:6px 8px;font-size:9px}.home-tile-copy{padding:36px 10px 10px!important}}
 
 
+/* Playful cartoon direction: bright toy-like surfaces, chunky outlines and bouncy feedback */
+:root{--cartoon-ink:#29143f;--cartoon-pink:#ff86bd;--cartoon-yellow:#ffe27a;--cartoon-blue:#8de8ff;--cartoon-lilac:#c6a2ff}
+body{background:radial-gradient(circle at 8% 8%,rgba(255,132,190,.22) 0 7%,transparent 25%),radial-gradient(circle at 94% 19%,rgba(123,224,255,.2) 0 8%,transparent 27%),linear-gradient(180deg,#21133c 0%,#30174b 52%,#21143b 100%)}
+.app-header{background:linear-gradient(115deg,#49245f,#702a65 58%,#43316f);border:2px solid rgba(255,221,244,.25);border-top:0;border-radius:0 0 27px 27px;box-shadow:0 7px 0 rgba(12,5,30,.2),0 12px 25px rgba(8,3,24,.24)}
+.brand-mark{border:3px solid #ffe6a0!important;border-radius:19px!important;box-shadow:0 4px 0 rgba(28,9,47,.3),0 0 0 3px rgba(255,255,255,.12)!important}
+.app-header .logo{font-family:'DM Sans',Arial,sans-serif;font-weight:1000;letter-spacing:-.4px;text-shadow:0 2px 0 rgba(0,0,0,.2),0 0 13px rgba(255,210,120,.28)}
+.card,.gift-product,.stat,.prize-card,.request,.order-card{border:2px solid rgba(255,221,245,.24)!important;border-radius:25px!important;background:linear-gradient(150deg,rgba(88,48,116,.98),rgba(52,36,91,.98))!important;box-shadow:0 5px 0 rgba(15,7,34,.35),0 12px 22px rgba(10,4,30,.2)!important}
+.home-grid{gap:13px!important}
+.home-tile{border:3px solid rgba(255,231,169,.92)!important;border-radius:25px!important;box-shadow:0 6px 0 rgba(17,7,36,.48),0 12px 20px rgba(8,3,25,.25)!important;transform:translateY(0);transition:transform .16s ease,filter .16s ease}
+.home-tile:nth-child(4n+1){border-color:#ffb4d5!important}
+.home-tile:nth-child(4n+2){border-color:#a8edff!important}
+.home-tile:nth-child(4n+3){border-color:#ffe28b!important}
+.home-tile:nth-child(4n){border-color:#cdb5ff!important}
+.home-tile:active{transform:translateY(4px) scale(.98);filter:brightness(1.12)}
+.home-tile-live{border:2px solid rgba(255,255,255,.7)!important;border-radius:999px!important;background:#3d245e!important;box-shadow:0 3px 0 rgba(0,0,0,.25);backdrop-filter:none!important}
+.home-tile-title{font-weight:1000!important;letter-spacing:.3px!important;text-shadow:0 2px 0 rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.45)!important}
+button{border:2px solid rgba(255,255,255,.38)!important;border-radius:20px!important;background:linear-gradient(135deg,#ffe58b 0%,#ffb4ca 52%,#d7b4ff 100%)!important;color:#3a1c50!important;font-weight:1000!important;box-shadow:0 5px 0 #74456f,0 8px 15px rgba(8,3,25,.22)!important;transition:transform .14s ease,filter .14s ease}
+button:active{transform:translateY(3px) scale(.985)!important;box-shadow:0 2px 0 #74456f,0 4px 9px rgba(8,3,25,.2)!important;filter:saturate(1.15)}
+button.secondary{background:linear-gradient(135deg,#7354a0,#59417f)!important;color:#fff!important;border-color:rgba(224,205,255,.4)!important;box-shadow:0 4px 0 #34234f!important}
+input,select,textarea{border:2px solid rgba(255,208,235,.4)!important;border-radius:17px!important;background:#352451!important;color:#fff!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.16)}
+.header-strip,.wins-ticker{border:2px solid rgba(255,221,245,.22);border-radius:20px;background:rgba(66,39,96,.82)}
+@media(prefers-reduced-motion:no-preference){.home-tile:nth-child(odd){animation:cartoonFloat 4.8s ease-in-out infinite}.home-tile:nth-child(even){animation:cartoonFloat 5.4s ease-in-out infinite -1.5s}}
+@keyframes cartoonFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
+
 /* Keep the full GiftsDrop wordmark visible on narrow Telegram screens */
 .app-header .header-brand{display:flex!important;flex:1 1 100%;width:100%;min-width:0;gap:10px;overflow:visible}
 .app-header .brand-copy{display:block!important;visibility:visible!important;opacity:1!important;flex:1 1 auto;min-width:0;overflow:visible}
