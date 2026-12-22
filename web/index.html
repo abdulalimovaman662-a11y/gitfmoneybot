@@ -3503,7 +3503,7 @@ function selectUpgradeSource(index){
  targets.forEach((item,index)=>{
   const button=document.createElement('button');button.type='button';button.className='upgrade-target-item';button.onclick=()=>selectUpgradeTarget(index,targets);
   const art=document.createElement('div');art.className='upgrade-target-art';art.textContent=item.emoji||'🎁';
-  if(item.image_url){const img=document.createElement('img');img.src=item.image_url;img.alt=item.name||'Подарок';img.onerror=()=>{img.remove();art.textContent=item.emoji||'🎁';};art.replaceChildren(img);}
+  
   const name=document.createElement('b');name.textContent=String(item.name||'NFT-подарок');
   const value=document.createElement('small');value.textContent=(Number(item.stars)||0)+' ⭐';
   button.append(art,name,value);button.dataset.target=String(index);host.appendChild(button);
