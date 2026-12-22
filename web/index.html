@@ -2979,7 +2979,8 @@ async function spin() {
   if(!['none','ordinary','rare','stars'].includes(data.result)) {
    throw new Error('Сервер вернул неизвестный результат прокрутки.');
   }
-  await buildRoulette(data.result,data.gift||null);
+  const displayGift=data.result==='stars'?{name:data.stars_amount+' Telegram Stars',stars:data.stars_amount,emoji:'⭐'}:(data.gift||null);
+  await buildRoulette(data.result,displayGift);
   if(data.result!=='none') triggerWinCelebration(data.result);
   else triggerLossCelebration();
   if(data.result==='none') message.textContent=data.intro_spin?'Это была ознакомительная прокрутка — без выигрыша.':'😢 В этот раз без выигрыша. Попробуй ещё раз!';
