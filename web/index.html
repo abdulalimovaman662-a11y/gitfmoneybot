@@ -2474,15 +2474,7 @@ async function loadInventory() {
   items.forEach(itemData=>{
    const item=document.createElement('article');item.className='inventory-item';
    const art=document.createElement('div');art.className='inventory-art';
-   const url=typeof itemData.prize_image_url==='string'?itemData.prize_image_url:'';
-   try {
-    const parsed=new URL(url,window.location.origin);
-    if(parsed.protocol==='https:'||parsed.protocol==='http:') {
-     const img=document.createElement('img');img.src=parsed.href;img.alt=String(itemData.prize_name||'NFT-подарок');img.loading='lazy';
-     img.onerror=()=>{img.remove();art.textContent='🎁';};art.appendChild(img);
-    } else art.textContent='🎁';
-   } catch {art.textContent='🎁';}
-   const name=document.createElement('b');name.className='inventory-name';name.textContent=String(itemData.prize_name||'NFT-подарок');
+   art.textContent='🎁'; const name=document.createElement('b');name.className='inventory-name';name.textContent=String(itemData.prize_name||'NFT-подарок');
    const meta=document.createElement('span');meta.className='inventory-meta';
    meta.textContent=(Number(itemData.prize_stars)>0?Number(itemData.prize_stars)+' ⭐ · ':'')+(itemData.created_at?new Date(itemData.created_at).toLocaleDateString('ru-RU'):'');
    const status=document.createElement('span');status.className='inventory-status';
@@ -2520,11 +2512,7 @@ async function loadProfile() {
   document.getElementById('profileUsername').textContent=user.username?'@'+user.username:'Аккаунт Telegram';
   const avatar=document.getElementById('profileAvatar');
   initHomeProfileTile();
-  if(user.photo_url) {
-   avatar.innerHTML='';
-   const img=document.createElement('img'); img.src=user.photo_url; img.alt='Аватар Telegram'; avatar.appendChild(img);
-  }
-  const [data]=await Promise.all([
+   const [data]=await Promise.all([
    api('/api/me'),
    loadProfileWinHistory()
   ]);
@@ -2663,25 +2651,7 @@ async function loadProfileWinHistory() {
    item.className='profile-win-item';
    const art=document.createElement('div');
    art.className='profile-win-art';
-   const imageUrl=typeof win.prize_image_url==='string'?win.prize_image_url:'';
-   let safeImageUrl='';
-   try {
-    const parsed=new URL(imageUrl,window.location.origin);
-    if(parsed.protocol==='https:'||parsed.protocol==='http:')safeImageUrl=parsed.href;
-   } catch {}
-   if(safeImageUrl) {
-    const img=document.createElement('img');
-    img.src=safeImageUrl;
-    img.alt=String(win.prize_name||'NFT-подарок');
-    img.loading='lazy';
-    img.onerror=()=>{img.remove();art.textContent=win.prize_type==='rare'?'💎':win.prize_type==='unusual'?'💜':'🎁';};
-    art.appendChild(img);
-   } else {
-    art.textContent=win.prize_type==='rare'?'💎':win.prize_type==='unusual'?'💜':'🎁';
-   }
-   const details=document.createElement('div');
-   details.className='profile-win-details';
-   const name=document.createElement('b');
+   art.textContent=win.prize_type==='rare'?'💎':win.prize_type==='unusual'?'💜':'🎁'; const name=document.createElement('b');
    name.textContent=String(win.prize_name||'NFT-подарок');
    const meta=document.createElement('span');
    const date=win.created_at?new Date(win.created_at).toLocaleDateString('ru-RU'):'Дата неизвестна';
@@ -3024,11 +2994,7 @@ async function loadWithdrawalRequests() {
     '\nСтоимость: '+(request.prize_stars||'—')+' ⭐'+
     '\nЗаявка: '+new Date(request.created_at).toLocaleString('ru-RU');
    card.append(title,info);
-   if(request.prize_image_url){
-    const img=document.createElement('img');img.src=request.prize_image_url;img.alt=request.prize_name||'NFT';
-    img.style.cssText='width:72px;height:72px;object-fit:contain;display:block;margin:8px 0';card.append(img);
-   }
-   const complete=document.createElement('button');complete.textContent='ПОДАРОК ОТПРАВЛЕН';
+    const complete=document.createElement('button');complete.textContent='ПОДАРОК ОТПРАВЛЕН';
    complete.onclick=()=>processWithdrawal(request.id,'complete',complete);
    const reject=document.createElement('button');reject.className='secondary';reject.textContent='ОТКЛОНИТЬ';
    reject.onclick=()=>processWithdrawal(request.id,'reject',reject);
@@ -3073,13 +3039,7 @@ async function loadPrizeClaims() {
     '\nСтоимость: '+(claim.prize_stars||'—')+' ⭐'+
     '\nСтатус: '+(claim.status==='pending'?'ОЖИДАЕТ ВЫДАЧИ':'ВЫДАН');
    item.append(title,info);
-   if(claim.prize_image_url){
-    const image=document.createElement('img');
-    image.src=claim.prize_image_url;image.alt=claim.prize_name||'NFT';
-    image.style.cssText='width:76px;height:76px;object-fit:contain;display:block;margin:8px 0';
-    item.append(image);
-   }
-   if(claim.status==='pending'){
+    if(claim.status==='pending'){
     const done=document.createElement('button');
     done.textContent='ОТМЕТИТЬ КАК ВЫДАННЫЙ';
     done.onclick=()=>completePrizeClaim(claim.id,done);
@@ -3172,21 +3132,7 @@ async function loadGiftCatalog() {
    const art=document.createElement('div');
 art.className='gift-art';
 
-if (product.image_url) {
-  const img = document.createElement('img');
-  img.src = product.image_url;
-  img.alt = product.name;
-  img.loading = 'lazy';
-  img.onerror = () => {
-    img.remove();
-    art.textContent = product.emoji || '🎁';
-  };
-  art.appendChild(img);
-} else {
-  art.textContent = product.emoji || '🎁';
-}
-
-   const name=document.createElement('div');
+art.textContent = product.emoji || '🎁'; const name=document.createElement('div');
    name.className='gift-name';
    name.textContent=product.name;
 
@@ -3647,10 +3593,7 @@ function renderNftBattleResult(battle){
   const list=document.createElement('div');list.className='battle-drops';
   (Array.isArray(items)?items:[]).forEach((drop,index)=>{
    const row=document.createElement('div');row.className='battle-drop';
-   if(drop.gift&&drop.gift.image_url){
-    try{const url=new URL(drop.gift.image_url,window.location.origin);if(url.protocol==='https:'||url.protocol==='http:'){const img=document.createElement('img');img.src=url.href;img.alt=drop.gift.name||'NFT';img.loading='lazy';row.appendChild(img);}}catch{}
-   }
-   const copy=document.createElement('div');copy.className='battle-drop-copy';
+    const copy=document.createElement('div');copy.className='battle-drop-copy';
    const name=document.createElement('b');name.textContent=(index+1)+'. '+(drop.gift?drop.gift.name:'Без выигрыша');
    const meta=document.createElement('small');meta.textContent=drop.gift?Number(drop.value||0).toLocaleString('ru-RU')+' ⭐':'0 ⭐';
    copy.append(name,meta);row.appendChild(copy);list.appendChild(row);
