@@ -2055,7 +2055,7 @@ input,select,textarea{font-size:14px!important}
   </div>
   <div class="wheel-legend" aria-label="Сектора рулетки">
    <div class="wheel-legend-item"><i class="legend-dot empty-dot"></i><span>Без выигрыша</span><b>79,9999999%</b></div>
-   <div class="wheel-legend-item"><i class="legend-dot nft-dot"></i><span>Сердечко / Мишка · 15–100 ⭐</span><b>10%</b></div>
+   <div class="wheel-legend-item"><i class="legend-dot nft-dot"></i><span>Сердечко / Мишка · 15–100 ⭐</span><b>5%</b></div>
    <div class="wheel-legend-item"><i class="legend-dot rare-dot"></i><span>NFT · 101–500 ⭐</span><b>0,0000001%</b></div>
   </div>
   <button id="spinButton" onclick="spin()">КРУТИТЬ РУЛЕТКУ ✦</button>
@@ -2069,8 +2069,8 @@ input,select,textarea{font-size:14px!important}
   <div class="section-tag">WINNING PROBABILITIES</div>
   <h2>Шансы выпадения</h2>
   <div class="odds"><span>🫧 Без выигрыша</span><b>79,9999999%</b></div>
-  <div class="odds"><span>⭐ 1 Telegram Star</span><b>2%</b></div><div class="odds"><span>⭐ 2 Telegram Stars</span><b>2%</b></div><div class="odds"><span>⭐ 3 Telegram Stars</span><b>2%</b></div><div class="odds"><span>⭐ 4 Telegram Stars</span><b>2%</b></div><div class="odds"><span>⭐ 5 Telegram Stars</span><b>2%</b></div>
-  <div class="odds"><span>🎁 Сердечко / Мишка · 15–100 ⭐</span><b>10%</b></div>
+  <div class="odds"><span>⭐ 1 Telegram Star</span><b>3%</b></div><div class="odds"><span>⭐ 2 Telegram Stars</span><b>3%</b></div><div class="odds"><span>⭐ 3 Telegram Stars</span><b>3%</b></div><div class="odds"><span>⭐ 4 Telegram Stars</span><b>3%</b></div><div class="odds"><span>⭐ 5 Telegram Stars</span><b>3%</b></div>
+  <div class="odds"><span>🎁 Сердечко / Мишка · 15–100 ⭐</span><b>5%</b></div>
   <div class="odds"><span>💎 NFT · 101–500 ⭐</span><b>0,0000001%</b></div>
  </div>
 </section>
@@ -2160,7 +2160,7 @@ input,select,textarea{font-size:14px!important}
  <div class="card">
   <div class="section-tag">INVITE & EARN</div>
   <h2>Приглашай друзей</h2>
-  <p class="muted">За каждые 10 приглашённых пользователей получишь 3 бесплатные прокрутки.</p>
+  <p class="muted">Пригласи 10 друзей по своей ссылке. Каждый должен перейти в GiftsDrop и хотя бы один раз прокрутить рулетку — только тогда он засчитается для вывода NFT. За каждые 10 таких друзей также начислим 3 бесплатные прокрутки.</p>
   <div class="ref-stats"><span>Твои приглашения</span><b id="refCount">0</b></div>
   <div class="progress"><div class="progress-fill" id="refProgress"></div></div>
   <div class="ref-stats"><span id="refProgressText">0 из 10</span><span>✦ +3 прокрутки</span></div>
@@ -2172,7 +2172,7 @@ input,select,textarea{font-size:14px!important}
  <div class="card">
   <div class="section-tag">YOUR REWARDS</div>
   <h2>Награды</h2>
-  <p class="muted">За каждые 10 новых приглашённых пользователей начисляются 3 дополнительные бесплатные прокрутки.</p>
+  <p class="muted">Вывод NFT откроется после 10 уникальных друзей, которые перешли по твоей ссылке и совершили хотя бы одну прокрутку.</p>
  </div>
 </section>
 
@@ -2369,6 +2369,7 @@ async function initHomeProfileTile() {
 initHomeProfileTile();
 
 let referralLink = '';
+let referralLatestWin = '';
 let spinning = false;
 let catalogLoaded = false;
 
@@ -2861,6 +2862,7 @@ async function loadReferrals() {
  try {
   const data=await api('/api/referrals');
   referralLink=data.referral_link;
+  referralLatestWin=data.latest_win||'';
   document.getElementById('refCount').textContent=data.referral_count;
   document.getElementById('refProgress').style.width=(data.progress*10)+'%';
   document.getElementById('refProgressText').textContent=
@@ -2893,12 +2895,12 @@ async function copyReferral() {
  }
 }
 
-function shareReferral() {
+async function shareReferral() {
  if(!referralLink)return;
- tg.openTelegramLink(
-  'https://t.me/share/url?url='+encodeURIComponent(referralLink)+
-  '&text='+encodeURIComponent('Заходи в GiftsDrop и попробуй выиграть NFT!')
- );
+ try { if(!referralLatestWin) { const data=await api('/api/referrals'); referralLatestWin=data.latest_win||''; } } catch(error) {}
+ const message=referralLatestWin ? 'Я выиграл '+referralLatestWin+' в GiftsDrop! Заходи по моей ссылке и попробуй тоже!' : 'Залетай в GiftsDrop! Крути рулетку и выигрывай подарки!';
+ const brandImage='https://gitfmoneybot-production.up.railway.app/assets/giftsdrop-avatar.webp';
+ tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(brandImage+'\\n'+referralLink)+'&text='+encodeURIComponent(message));
 }
 
 const ORDINARY_NFT_GIFTS = [
