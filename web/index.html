@@ -2920,13 +2920,7 @@ function renderReferralReward(reward) {
 
  const layout=document.createElement('div');layout.className='referral-reward-layout';
  const art=document.createElement('div');art.className='referral-reward-art'+(unlocked?'':' is-locked');
- const image=document.createElement('img');
- image.src=String(data.gift_image_url||'https://fragment.com/file/gifts/bigyears/thumb.webp');
- image.alt=String(data.gift_name||'NFT-подарок Big Years');
- image.loading='lazy';
- image.onerror=()=>{image.remove();art.textContent='Фото подарка временно недоступно';art.style.padding='8px';art.style.textAlign='center';art.style.fontSize='10px';};
- art.appendChild(image);
-
+ art.textContent='🐸';
  const copy=document.createElement('div');copy.className='referral-reward-copy';
  const status=document.createElement('span');
  status.className='referral-reward-status'+(unlocked?' is-ready':'');
