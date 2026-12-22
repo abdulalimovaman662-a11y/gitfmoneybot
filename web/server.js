@@ -188,6 +188,8 @@ async function initDatabase() {
     ALTER TABLE users
       ADD COLUMN IF NOT EXISTS referred_by BIGINT,
       ADD COLUMN IF NOT EXISTS referral_count INTEGER NOT NULL DEFAULT 0,
+      ADD COLUMN IF NOT EXISTS qualified_referral_count INTEGER NOT NULL DEFAULT 0,
+      ADD COLUMN IF NOT EXISTS referred_spin_completed BOOLEAN NOT NULL DEFAULT FALSE,
       ADD COLUMN IF NOT EXISTS xp BIGINT NOT NULL DEFAULT 0,
       ADD COLUMN IF NOT EXISTS last_xp_date DATE,
       ADD COLUMN IF NOT EXISTS rank_bonus_openings BIGINT NOT NULL DEFAULT 0,
@@ -201,6 +203,9 @@ async function initDatabase() {
       prize_type TEXT NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    UPDATE users referred SET referred_spin_completed = TRUE WHERE referred.referred_by IS NOT NULL AND referred.referred_spin_completed = FALSE AND EXISTS (SELECT 1 FROM spin_history sh WHERE sh.telegram_id = referred.telegram_id);
+    UPDATE users referrer SET qualified_referral_count = (SELECT COUNT(*)::INTEGER FROM users referred WHERE referred.referred_by = referrer.telegram_id AND referred.referred_spin_completed = TRUE);
 
     CREATE TABLE IF NOT EXISTS prize_claims (
       id BIGSERIAL PRIMARY KEY,
@@ -530,43 +535,10 @@ async function ensureUser(user, req) {
       AND (admin_profile_grant_applied = FALSE OR xp < 625124950 OR rank_bonus_openings < 5000)
   `, [telegramId]);
 
-  // Реферальные начисления нужны только при первом создании аккаунта.
-  if (!upsert.rows[0]?.was_created || !referralId || referralId === telegramId) {
-    return;
-  }
-
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    const referrer = await client.query(`
-      UPDATE users
-      SET referral_count = referral_count + 1
-      WHERE telegram_id = $1
-      RETURNING referral_count
-    `, [referralId]);
-
-    if (referrer.rowCount === 1) {
-      await client.query(`
-        UPDATE users
-        SET referred_by = $1
-        WHERE telegram_id = $2
-      `, [referralId, telegramId]);
-
-      const count = Number(referrer.rows[0].referral_count);
-      if (count % 10 === 0) {
-        await client.query(`
-          UPDATE users
-          SET free_spins = free_spins + 3
-          WHERE telegram_id = $1
-        `, [referralId]);
-      }
-    }
-    await client.query('COMMIT');
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
+  // Запоминаем пригласившего при регистрации; реферал засчитывается после первой прокрутки.
+  if (upsert.rows[0]?.was_created && referralId && referralId !== telegramId) {
+    await pool.query('UPDATE users SET referred_by = $1 WHERE telegram_id = $2 AND referred_by IS NULL',
+      [referralId, telegramId]);
   }
 }
 
@@ -1463,24 +1435,12 @@ const server = http.createServer(async (req, res) => {
       if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
       await ensureUser(user, req);
 
-      // Вывод доступен только после подтверждённого пополнения баланса
-      // минимум на 25 Telegram Stars. Считаем только реальные платежи,
-      // которыми было начислено серебро; заявки на ручное пополнение не учитываем.
-      const paidTopups = await pool.query(
-        `SELECT COALESCE(SUM(stars), 0)::BIGINT AS total
-         FROM bot_payments
-         WHERE telegram_id = $1 AND silver > 0 AND stars > 0`,
-        [String(user.id)]
-      );
-      const totalPaidStars = Number(paidTopups.rows[0]?.total || 0);
-      if (totalPaidStars < 25) {
-        return send(res, 403, {
-          error: 'Для вывода NFT необходимо пополнить баланс минимум на 25 Telegram Stars.',
-          required_stars: 25,
-          paid_stars: totalPaidStars,
-          remaining_stars: 25 - totalPaidStars
-        });
-      }
+      const referralGate = await pool.query('SELECT qualified_referral_count FROM users WHERE telegram_id = $1', [String(user.id)]);
+      const qualifiedReferrals = Number(referralGate.rows[0]?.qualified_referral_count || 0);
+      if (qualifiedReferrals < 10) return send(res, 403, {
+        error: 'Для вывода NFT пригласи 10 друзей по своей ссылке. Каждый должен открыть GiftsDrop и хотя бы один раз прокрутить рулетку.',
+        required_referrals: 10, qualified_referrals: qualifiedReferrals, remaining_referrals: 10 - qualifiedReferrals
+      });
 
       const body = await readBody(req);
       const inventoryId = String(body.inventory_id || '');
@@ -1755,15 +1715,17 @@ const server = http.createServer(async (req, res) => {
       await ensureUser(user, req);
 
       const result = await pool.query(`
-        SELECT referral_count
+        SELECT qualified_referral_count
         FROM users
         WHERE telegram_id = $1
       `, [String(user.id)]);
 
-      const count = Number(result.rows[0].referral_count);
+      const count = Number(result.rows[0].qualified_referral_count) || 0;
+      const latestWin = await pool.query('SELECT prize_name FROM prize_claims WHERE telegram_id = $1 AND prize_name IS NOT NULL ORDER BY created_at DESC LIMIT 1', [String(user.id)]);
 
       return send(res, 200, {
         referral_count: count,
+        latest_win: latestWin.rows[0]?.prize_name || null,
         progress: count % 10,
         total_rewards: Math.floor(count / 10) * 3,
         remaining: 10 - (count % 10),
@@ -2069,11 +2031,11 @@ const server = http.createServer(async (req, res) => {
         if (!isIntroSpin) {
           const roll = crypto.randomInt(1_000_000_000);
           if (roll === 999_999_999) prize = 'rare';
-          else if (roll < 20_000_000) { prize = 'stars'; prizeStars = 1; }
-          else if (roll < 40_000_000) { prize = 'stars'; prizeStars = 2; }
-          else if (roll < 60_000_000) { prize = 'stars'; prizeStars = 3; }
-          else if (roll < 80_000_000) { prize = 'stars'; prizeStars = 4; }
-          else if (roll < 100_000_000) { prize = 'stars'; prizeStars = 5; }
+          else if (roll < 30_000_000) { prize = 'stars'; prizeStars = 1; }
+          else if (roll < 60_000_000) { prize = 'stars'; prizeStars = 2; }
+          else if (roll < 90_000_000) { prize = 'stars'; prizeStars = 3; }
+          else if (roll < 120_000_000) { prize = 'stars'; prizeStars = 4; }
+          else if (roll < 150_000_000) { prize = 'stars'; prizeStars = 5; }
           else if (roll < 200_000_000) prize = 'ordinary';
         }
 
@@ -2082,6 +2044,21 @@ const server = http.createServer(async (req, res) => {
           VALUES ($1, $2)
           RETURNING id
         `, [String(user.id), prize]);
+
+        const qualifiedReferral = await client.query(`
+          UPDATE users SET referred_spin_completed = TRUE
+          WHERE telegram_id = $1 AND referred_by IS NOT NULL AND referred_spin_completed = FALSE
+          RETURNING referred_by
+        `, [String(user.id)]);
+        if (qualifiedReferral.rowCount === 1) {
+          const referrerUpdate = await client.query(`
+            UPDATE users SET qualified_referral_count = qualified_referral_count + 1
+            WHERE telegram_id = $1 RETURNING qualified_referral_count
+          `, [qualifiedReferral.rows[0].referred_by]);
+          if (referrerUpdate.rowCount === 1 && Number(referrerUpdate.rows[0].qualified_referral_count) % 10 === 0) {
+            await client.query('UPDATE users SET free_spins = free_spins + 3 WHERE telegram_id = $1', [qualifiedReferral.rows[0].referred_by]);
+          }
+        }
 
         let claimId = null;
         let winningGift = null;
