@@ -8,7 +8,7 @@
 <title>GIFTSDROP MARKET</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root{
  --bg:#090909;--panel:#111110;--gold:#d6b36a;
@@ -1885,6 +1885,24 @@ button.secondary{border-radius:17px;background:rgba(225,198,255,.13);border-colo
 input,select{border-radius:16px}
 .header-strip,.wins-ticker{border-radius:18px}
 @media(max-width:370px){.logo{font-size:16px}.subtitle{font-size:6px}}
+
+/* Rounded cartoon typography, slightly larger and easier to read */
+body,button,input,select,textarea,.app-header,.tab-page,.card,.stat,.gift-product,.prize-card,.request,.order-card,.home-tile,.nav-button,.header-strip,.wins-ticker{
+ font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif!important;
+}
+body{font-size:15px!important;line-height:1.48}
+.app-header .logo,.logo{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif!important;font-weight:800!important;letter-spacing:0!important}
+h1,h2,h3,.home-title,.section-title,.home-tile-title{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif!important;font-weight:800!important;letter-spacing:0!important}
+h1,.home-title{font-size:clamp(23px,6vw,28px)!important;line-height:1.15!important}
+h2{font-size:22px!important;line-height:1.2!important}
+h3{font-size:18px!important}
+p,.muted,.home-description,.card p,.gift-product p{font-size:14px!important;line-height:1.5!important}
+button{font-size:14px!important;font-weight:800!important;letter-spacing:0!important}
+input,select,textarea{font-size:14px!important}
+.home-tile-title{font-size:clamp(16px,4.5vw,21px)!important;line-height:1.12!important}
+.nav-button{font-size:12px!important;font-weight:800!important}
+.nav-icon{font-size:22px!important}
+.app-header .subtitle,.subtitle{font-size:9px!important;letter-spacing:.5px!important}
 </style>
 </head>
 <body>
