@@ -259,6 +259,7 @@ input,select{
 
 @media(prefers-reduced-motion:reduce){.wheel{transition-duration:.01ms}.tab-page{animation:none}}
 
+.gd-card-topup{border-color:rgba(255,207,90,.32)}.gd-card-number{padding:18px 10px;margin:12px 0 7px;text-align:center;border:1px solid rgba(255,230,154,.25);border-radius:15px;background:rgba(8,8,25,.55);font:800 clamp(19px,5.5vw,25px) "DM Sans";letter-spacing:2px;color:#ffe69a;font-variant-numeric:tabular-nums}.gd-card-timer{min-height:18px;text-align:center;color:#9eeeff;font-size:10px;margin:7px 0 2px}
 /* GiftsDrop 2026 visual refresh */
 :root{--bg:#100f27;--panel:#1a1940;--gold:#ffcf5a;--gold2:#ffe69a;--muted:#aaa8c7;--line:rgba(167,150,255,.2);--white:#fbfaff;--pink:#ff72b6;--cyan:#74e5ff}
 body{max-width:560px;margin:0 auto;padding:0 14px calc(108px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 10% 0%,rgba(116,229,255,.15),transparent 38%),radial-gradient(ellipse at 95% 12%,rgba(255,114,182,.14),transparent 35%),linear-gradient(180deg,#11102b,#0d0c20 70%);font-family:'DM Sans',Arial,sans-serif}
@@ -2110,6 +2111,15 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 
 <section class="tab-page" id="tab-balance">
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>БАЛАНС</span></div>
+ <div class="card gd-card-topup">
+  <div class="section-tag">БЫСТРОЕ ПОПОЛНЕНИЕ</div><h2>Перевод на карту</h2>
+  <p class="muted">Номер скрыт. Открой его, чтобы скопировать и сделать перевод.</p>
+  <div class="gd-card-number" id="gdCardNumber">•••• •••• •••• 1007</div>
+  <div class="gd-card-timer" id="gdCardTimer">Карта доступна постоянно · полный номер скрыт</div>
+  <button class="secondary" id="gdRevealCardButton" type="button" onclick="revealTopupCard()">ПОКАЗАТЬ КАРТУ НА 30 МИНУТ</button>
+  <button type="button" id="gdCopyCardButton" onclick="copyTopupCard()" disabled>СКОПИРОВАТЬ НОМЕР КАРТЫ</button>
+  <div class="notice">После перевода баланс не пополняется автоматически. Для автоматического зачисления нужно подключить банковский API или платёжного провайдера.</div>
+ </div>
  <div class="card">
   <div class="section-tag">ADD FUNDS</div>
   <h2>Пополнить баланс</h2>
@@ -2738,6 +2748,23 @@ function openRecipient() {
 let balanceCurrency='coins';
 function setBalanceCurrency(value){balanceCurrency=['coins','stars','rub'].includes(value)?value:'coins';updateBalanceDisplay(window.gdCurrentBalance||0);}
 function updateBalanceDisplay(amount){window.gdCurrentBalance=Number(amount)||0;const labels={coins:'🪙 GIFTDROP COINS',stars:'⭐ TELEGRAM STARS',rub:'₽ РУБЛИ'};const label=document.getElementById('headerBalanceLabel'),value=document.getElementById('headerBalanceValue');if(label)label.textContent=labels[balanceCurrency]||labels.coins;if(value)value.textContent=window.gdCurrentBalance.toLocaleString('ru-RU');}
+const GIFTDROP_TOPUP_CARD='2200701217231007';
+let gdCardRevealUntil=0,gdCardTimerInterval=null;
+function revealTopupCard(){
+ gdCardRevealUntil=Date.now()+1800000;
+ const number=document.getElementById('gdCardNumber'),timer=document.getElementById('gdCardTimer'),copy=document.getElementById('gdCopyCardButton'),reveal=document.getElementById('gdRevealCardButton');
+ if(number)number.textContent='2200 7012 1723 1007';
+ if(copy)copy.disabled=false;
+ if(reveal)reveal.textContent='ПРОДЛИТЬ ДОСТУП НА 30 МИНУТ';
+ if(gdCardTimerInterval)clearInterval(gdCardTimerInterval);
+ const tick=()=>{const left=Math.max(0,gdCardRevealUntil-Date.now());if(timer)timer.textContent=left>0?'Карта доступна ещё '+Math.floor(left/60000)+' мин. '+Math.floor(left%60000/1000)+' сек.':'Время показа закончилось · номер снова скрыт';if(left<=0){if(number)number.textContent='•••• •••• •••• 1007';if(copy)copy.disabled=true;if(reveal)reveal.textContent='ПОКАЗАТЬ КАРТУ НА 30 МИНУТ';clearInterval(gdCardTimerInterval);gdCardTimerInterval=null;}};
+ tick();gdCardTimerInterval=setInterval(tick,1000);
+}
+async function copyTopupCard(){
+ if(Date.now()>gdCardRevealUntil)revealTopupCard();
+ try{await navigator.clipboard.writeText(GIFTDROP_TOPUP_CARD);const timer=document.getElementById('gdCardTimer');if(timer)timer.textContent='Номер карты скопирован · доступ ещё 30 минут';}
+ catch(error){const timer=document.getElementById('gdCardTimer');if(timer)timer.textContent='Не удалось скопировать. Скопируй номер вручную.';}
+}
 function startBankTopup(){const amount=Number(document.getElementById('bankAmount').value),bank=document.getElementById('bankProvider').value;const names={sber:'СберБанк',tbank:'Т-Банк',alfa:'Альфа-Банк'},out=document.getElementById('bankTopupMessage');if(!Number.isSafeInteger(amount)||amount<1||amount>100000){out.textContent='Укажи сумму от 1 до 100000 ₽.';return;}out.textContent='Выбран '+names[bank]+'. Автоматическое списание и зачисление пока не подключены: нужен платёжный провайдер. Деньги не списаны.';}
 
 async function loadAccount() {
