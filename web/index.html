@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#300711">
-<title>GIFTS DROP · NEW YEAR</title>
+<title>GIFTSDROP MARKET</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
@@ -767,19 +767,6 @@ button:disabled{opacity:.55;filter:saturate(.65)}
 .inventory-name{display:block;margin-top:9px;font-size:11px;color:#fff;overflow-wrap:anywhere}
 .inventory-meta{display:block;margin-top:5px;color:#b8b0d9;font-size:9px}
 .inventory-status{display:inline-block;margin-top:8px;padding:5px 7px;border-radius:8px;background:rgba(255,207,90,.1);color:#ffe69a;font-size:8px;font-weight:800}
-.referral-reward-card{border-color:rgba(201,155,255,.32)}
-.referral-reward-layout{display:grid;grid-template-columns:112px minmax(0,1fr);gap:13px;align-items:center}
-.referral-reward-art{height:122px;border-radius:14px;overflow:hidden;background:radial-gradient(circle,rgba(164,115,255,.24),rgba(30,24,64,.8));display:grid;place-items:center}
-.referral-reward-art img{width:100%;height:100%;object-fit:contain;padding:7px}
-.referral-reward-art.is-locked img{filter:grayscale(.9) brightness(.52)}
-.referral-reward-copy{min-width:0}
-.referral-reward-status{display:inline-block;padding:6px 8px;border-radius:8px;background:rgba(255,207,90,.1);color:#ffe69a;font-size:8px;font-weight:900;letter-spacing:.5px}
-.referral-reward-status.is-ready{background:rgba(94,220,165,.13);color:#9ff0c6}
-.referral-reward-progress{height:7px;margin:9px 0 6px;border-radius:20px;background:rgba(255,255,255,.1);overflow:hidden}
-.referral-reward-progress>span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#9565df,#75e5ff);transition:width .35s}
-.referral-reward-count{color:#e8dcff;font-size:10px;font-weight:900}
-.referral-reward-note{margin:10px 0 0;color:#b8b0d9;font-size:10px;line-height:1.6}
-@media(max-width:360px){.referral-reward-layout{grid-template-columns:92px minmax(0,1fr);gap:10px}.referral-reward-art{height:108px}}
 .rocket-hero{position:relative;overflow:hidden;padding:24px 20px 22px;border:1px solid rgba(255,139,103,.38);border-radius:26px;background:radial-gradient(ellipse at 50% 42%,rgba(255,119,66,.23),transparent 47%),linear-gradient(150deg,#431c50,#17132f 70%,#10152e);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 30px rgba(255,100,70,.09)}
 .rocket-orbit{position:relative;width:110px;height:110px;margin:0 auto 8px;border:1px solid rgba(255,151,110,.22);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,126,80,.22),transparent 70%);box-shadow:0 0 40px rgba(255,93,68,.15)}
 .rocket-emoji{font-size:56px;filter:drop-shadow(0 0 20px rgba(255,151,103,.65));transform:rotate(-28deg)}
@@ -1732,18 +1719,6 @@ body{
 .tab-page.active .card{
  animation:none !important;
 }
-.gd-core-xp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px;color:#ffe69a;font-weight:900}
-.gd-core-xp strong{font-size:19px}.gd-core-xp span{font-size:13px}
-.gd-core-item{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.075)}
-.gd-core-item:last-child{border-bottom:0}
-.gd-core-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.gd-core-item-head b{font-size:12px;color:#fff}.gd-core-item-head small{color:#ffe69a;font-size:10px;white-space:nowrap}
-.gd-core-item p{margin:5px 0 9px;color:#aaa8c7;font-size:10px;line-height:1.5}
-.gd-core-track{height:7px;border-radius:10px;background:rgba(255,255,255,.09);overflow:hidden}
-.gd-core-track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#74e5ff,#b99aff,#ff72b6)}
-.gd-core-status{display:block;margin-top:7px;color:#a9f4d1;font-size:9px;font-weight:800}
-.gd-core-item button{width:100%;margin-top:9px;min-height:39px;padding:10px;font-size:10px}
-.gd-core-empty{color:#aaa8c7;font-size:11px;padding:10px 0}
 .bottom-nav{
  -webkit-backdrop-filter:blur(12px) !important;
  backdrop-filter:blur(12px) !important;
@@ -1774,379 +1749,69 @@ body{
 body.gd-legal-locked{overflow:hidden}
 
 
-/* GiftsDrop visual upgrade — cinematic game tiles */
-.home-grid .gd-art-tile{position:relative;min-height:164px;overflow:hidden;isolation:isolate}
-.home-grid .gd-art-tile:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.95}
-.home-grid .gd-art-tile:after{z-index:1;background:linear-gradient(180deg,rgba(8,7,20,.02) 0%,rgba(8,7,20,.06) 34%,rgba(7,6,18,.88) 100%)}
-.gd-art-tile .tile-art{z-index:0;inset:0;opacity:1}
-.gd-art-tile .home-tile-icon{z-index:4}
-.gd-art-tile .home-tile-copy{z-index:4;background:rgba(7,8,24,.48);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(9px);box-shadow:0 7px 20px rgba(0,0,0,.2)}
-.gd-art-tile .home-tile-arrow{z-index:5}
-.rocket-tile-art{background:radial-gradient(ellipse at 72% 38%,rgba(255,177,96,.4),transparent 34%),radial-gradient(ellipse at 22% 20%,rgba(255,87,114,.28),transparent 40%),linear-gradient(135deg,#4b163e 0%,#24133f 52%,#101b39 100%)}
-.rocket-tile-art:before{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(118deg,transparent 0 24px,rgba(255,255,255,.06) 25px 26px,transparent 27px 52px);transform:rotate(-12deg);animation:rocketSkyDrift 12s linear infinite}
-.rocket-tile-art .tile-art-orbit{position:absolute;width:130px;height:130px;right:12px;top:-20px;border:1px solid rgba(255,194,153,.36);border-radius:50%;box-shadow:0 0 28px rgba(255,108,91,.18),inset 0 0 25px rgba(255,108,91,.1)}
-.rocket-tile-art .tile-art-orbit:before,.rocket-tile-art .tile-art-orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%;inset:13px;transform:rotate(52deg) scaleX(.42)}
-.rocket-tile-art .tile-art-orbit:after{inset:-12px 28px;transform:rotate(-38deg) scaleX(.5)}
-.rocket-tile-art .tile-art-object{position:absolute;right:31px;top:12px;font-size:66px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,145,99,.72));transform:rotate(-17deg);animation:rocketTileFloat 3.2s ease-in-out infinite}
-.upgrade-tile-art{background:radial-gradient(ellipse at 68% 34%,rgba(82,239,255,.34),transparent 34%),radial-gradient(ellipse at 18% 15%,rgba(180,129,255,.25),transparent 42%),linear-gradient(135deg,#103b63 0%,#17204c 55%,#31154e 100%)}
-.upgrade-tile-art:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.12) 16%,transparent 17% 42%,rgba(116,229,255,.1) 43%,transparent 44%);animation:upgradeShine 5s ease-in-out infinite}
-.upgrade-tile-art .tile-art-orbit{position:absolute;right:12px;top:-23px;width:132px;height:132px;border:2px solid rgba(116,229,255,.42);border-radius:50%;transform:rotate(-24deg) scaleY(.42);box-shadow:0 0 20px rgba(116,229,255,.22)}
-.upgrade-tile-art .tile-art-orbit:after{content:"";position:absolute;inset:-12px;border:1px solid rgba(255,207,90,.42);border-radius:50%;transform:rotate(55deg) scaleY(1.8)}
-.upgrade-tile-art .tile-art-object{position:absolute;right:39px;top:20px;font-size:62px;filter:drop-shadow(0 0 19px rgba(116,229,255,.8));animation:gemTileFloat 3.5s ease-in-out infinite}
-.players-tile-art{background:radial-gradient(ellipse at 72% 35%,rgba(73,173,255,.38),transparent 37%),radial-gradient(ellipse at 20% 22%,rgba(134,112,255,.22),transparent 42%),linear-gradient(135deg,#102d55 0%,#111b3f 60%,#12152d 100%)}
-.players-tile-art:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(190,228,255,.7) 1px,transparent 1.5px);background-size:19px 19px;opacity:.3}
-.tile-player-orb{position:absolute;display:grid;place-items:center;border-radius:50%;font-weight:900;color:#fff;border:1px solid rgba(255,255,255,.65);box-shadow:0 0 24px rgba(84,174,255,.4),inset 0 0 14px rgba(255,255,255,.18)}
-.tile-player-orb.orb-one{width:49px;height:49px;right:56px;top:14px;background:linear-gradient(145deg,#65d8ff,#5547bb);font-size:20px}
-.tile-player-orb.orb-two{width:35px;height:35px;right:17px;top:51px;background:linear-gradient(145deg,#ff8bc8,#8044bf);font-size:15px}
-.tile-player-orb.orb-three{width:25px;height:25px;right:103px;top:62px;background:linear-gradient(145deg,#9cf5d1,#168b9a);font-size:10px}
-.tile-art-caption{position:absolute;right:13px;top:12px;color:rgba(255,255,255,.72);font-size:7px;font-weight:900;letter-spacing:2px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.players-tile-art .tile-art-caption{top:105px;right:15px}
-@keyframes rocketTileFloat{0%,100%{transform:translateY(0) rotate(-17deg)}50%{transform:translateY(-8px) rotate(-12deg)}}
-@keyframes gemTileFloat{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(5deg)}}
-@keyframes rocketSkyDrift{from{transform:translateX(-15px) rotate(-12deg)}to{transform:translateX(15px) rotate(-12deg)}}
-@keyframes upgradeShine{0%,100%{opacity:.45;transform:translateX(-8%)}50%{opacity:1;transform:translateX(8%)}}
-@media(hover:hover){.gd-art-tile{transition:transform .25s ease,filter .25s ease}.gd-art-tile:hover{transform:translateY(-3px);filter:brightness(1.12)}}
-@media(prefers-reduced-motion:reduce){.rocket-tile-art:before,.rocket-tile-art .tile-art-object,.upgrade-tile-art:before,.upgrade-tile-art .tile-art-object,.gd-art-tile:hover{animation:none!important;transition:none!important}}
-
-
-/* Matching visual language inside the three game screens */
-#tab-rocket .rocket-topline{border:1px solid rgba(255,151,126,.22);background:linear-gradient(100deg,rgba(255,91,91,.12),rgba(130,76,255,.08));border-radius:13px;padding:11px 13px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
-#tab-rocket .rocket-stage{border:1px solid rgba(255,156,124,.48);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 18px 48px rgba(0,0,0,.34),0 0 34px rgba(255,93,84,.12),inset 0 1px rgba(255,255,255,.14)}
-#tab-rocket .rocket-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.07),transparent 30% 70%,rgba(255,110,91,.08))}
-#tab-rocket .rocket-multiplier{text-shadow:0 0 24px rgba(255,181,124,.7)}
-#tab-rocket .rocket-bet-card{border-color:rgba(255,132,112,.28);background:radial-gradient(ellipse at 100% 0%,rgba(255,112,93,.1),transparent 44%),linear-gradient(145deg,rgba(42,28,70,.98),rgba(20,18,48,.99))}
-#tab-upgrade .upgrade-hero-pro{border:1px solid rgba(103,231,255,.5);box-shadow:0 18px 42px rgba(0,0,0,.26),0 0 34px rgba(67,214,255,.1),inset 0 1px rgba(255,255,255,.16)}
-#tab-upgrade .upgrade-wheel{filter:drop-shadow(0 0 25px rgba(80,224,255,.25))}
-#tab-upgrade .upgrade-wheel-ring{border-color:rgba(120,235,255,.58);box-shadow:0 0 24px rgba(91,229,255,.24),inset 0 0 20px rgba(91,229,255,.1)}
-#tab-upgrade .upgrade-wheel-core{box-shadow:0 0 35px rgba(81,225,255,.28),inset 0 1px rgba(255,255,255,.2)}
-#tab-upgrade .upgrade-selector-card{box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06)}
-#tab-players .page-intro,#tab-players .player-search-row{position:relative}
-#tab-players .player-search-row{padding:10px;border:1px solid rgba(105,185,255,.26);border-radius:18px;background:linear-gradient(120deg,rgba(55,143,255,.12),rgba(151,103,255,.1));box-shadow:0 12px 28px rgba(0,0,0,.16)}
-#tab-players .player-search-row input{background:rgba(9,17,40,.82);border-color:rgba(126,192,255,.28);box-shadow:inset 0 1px rgba(255,255,255,.06)}
-#tab-players .player-search-row button{background:linear-gradient(110deg,#56c8ff,#7c86ff 58%,#c17aff);color:#101832;box-shadow:0 7px 22px rgba(87,158,255,.24)}
-#tab-players .player-result{border-color:rgba(118,174,255,.22);background:linear-gradient(110deg,rgba(48,93,164,.2),rgba(120,83,183,.12));box-shadow:0 8px 22px rgba(0,0,0,.12);transition:transform .2s,border-color .2s}
-#tab-players .player-result:active{transform:scale(.985);border-color:rgba(126,210,255,.55)}
-#tab-players .player-result-avatar,#tab-players .public-player-avatar{border:1px solid rgba(190,224,255,.5);box-shadow:0 0 22px rgba(93,157,255,.2),inset 0 1px rgba(255,255,255,.22)}
-#tab-players .public-player-card{border-color:rgba(115,170,255,.34);background:radial-gradient(ellipse at 100% 0%,rgba(78,161,255,.13),transparent 45%),linear-gradient(145deg,rgba(30,39,83,.98),rgba(18,20,50,.99))}
-@media(prefers-reduced-motion:reduce){#tab-players .player-result{transition:none}}
-
-
-/* Progress tile — dimensional XP cube artwork */
-.progress-tile-art{background:radial-gradient(ellipse at 67% 35%,rgba(220,165,255,.38),transparent 38%),radial-gradient(ellipse at 18% 15%,rgba(115,93,255,.28),transparent 44%),linear-gradient(135deg,#4b1d79 0%,#25164e 58%,#151738 100%)}
-.progress-tile-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.045) 19px 20px,transparent 21px 39px)}
-.progress-cube{position:absolute;right:30px;top:19px;width:70px;height:70px;display:grid;place-items:center;transform:rotate(-12deg);border:1px solid rgba(255,255,255,.8);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(154,100,255,.24) 45%,rgba(69,30,130,.76));box-shadow:0 0 0 7px rgba(211,160,255,.08),0 0 32px rgba(194,120,255,.6),inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:blur(4px);animation:progressCubeFloat 3.3s ease-in-out infinite}
-.progress-cube:before,.progress-cube:after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.28);border-radius:11px;transform:rotate(45deg)}
-.progress-cube:after{inset:-8px;border-color:rgba(238,190,255,.28);border-radius:21px}
-.progress-cube i{font-style:normal;font-size:22px;font-weight:1000;letter-spacing:-1px;color:#fff;text-shadow:0 0 9px #d8a6ff,0 0 22px #b76aff}
-.progress-orbit{position:absolute;right:4px;top:2px;width:126px;height:90px;border:1px solid rgba(237,196,255,.36);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 15px rgba(184,113,255,.14)}
-.progress-orbit.orbit-b{right:20px;top:11px;width:96px;height:68px;transform:rotate(48deg);border-color:rgba(255,220,255,.25)}
-.progress-spark{position:absolute;color:#fff;text-shadow:0 0 12px #e5b8ff,0 0 24px #b46bff;font-size:19px;animation:progressSpark 2.5s ease-in-out infinite}
-.progress-spark.spark-a{right:106px;top:23px}.progress-spark.spark-b{right:20px;top:92px;animation-delay:.8s}
-.progress-tile-art .tile-art-caption{right:13px;top:12px}
-@keyframes progressCubeFloat{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-7px) rotate(-5deg)}}
-@keyframes progressSpark{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
-@media(prefers-reduced-motion:reduce){.progress-cube,.progress-spark{animation:none!important}}
-
-/* NEW YEAR 2027 — GiftsDrop winter season */
-:root{--gd-wine:#39000d;--gd-red:#a80025;--gd-ice:#eaf8ff;--gd-gold:#ffe1a0}
-body{background:radial-gradient(ellipse at 50% -12%,rgba(255,40,72,.28),transparent 44%),radial-gradient(ellipse at 100% 42%,rgba(92,0,22,.34),transparent 45%),linear-gradient(180deg,#170008 0%,#090509 76%,#080608 100%)!important}
-.card,.gd-winter-panel{border-color:rgba(255,190,150,.18)}
-.gd-winter-hero{position:relative;isolation:isolate;overflow:hidden;margin:5px 0 17px;padding:28px 15px 25px 104px;border:1px solid rgba(255,207,164,.34);border-radius:25px;background:radial-gradient(ellipse at 85% 0%,rgba(255,105,125,.35),transparent 42%),linear-gradient(145deg,#9d001f 0%,#4a0012 55%,#17000a 100%);box-shadow:0 17px 42px rgba(0,0,0,.38),0 0 30px rgba(210,0,45,.19),inset 0 1px rgba(255,255,255,.15)}
-.gd-winter-hero:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;right:12px;top:18px;color:rgba(255,255,255,.25);font-size:25px;letter-spacing:9px;z-index:-1;transform:rotate(12deg)}
-.gd-winter-kicker{font-size:9px;letter-spacing:2.8px;color:#ffd9c7;font-weight:900}.gd-winter-snowcap{font-size:30px;margin-top:14px;filter:drop-shadow(0 0 13px #bdeaff)}
-.gd-winter-hero h2{font:900 25px 'DM Sans',sans-serif;line-height:1.12;letter-spacing:.3px;margin:8px 0;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.35)}.gd-winter-hero h2 span{color:#ffe0a1}.gd-winter-hero p{font-size:11px;color:#f5cbd0;margin:10px 0 15px}
-.gd-winter-pills{display:flex;flex-wrap:wrap;gap:7px}.gd-winter-pills span,.gd-task-categories span{padding:7px 9px;border:1px solid rgba(255,225,190,.25);border-radius:20px;background:rgba(30,0,10,.27);color:#ffe7cf;font-size:8px;font-weight:900;letter-spacing:.6px}
-.gd-winter-tree{position:absolute;left:13px;top:52px;width:78px;height:90px;margin:0;padding:7px 4px;border-radius:17px;border:1px solid rgba(255,230,175,.5);background:linear-gradient(155deg,#e5b65d,#8b4b17);box-shadow:0 0 22px rgba(255,195,80,.32);color:#260a0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.gd-winter-tree span{font-size:31px;line-height:1}.gd-winter-tree small{font-size:7px;line-height:1.25;font-weight:1000}
-.gd-winter-panel{position:relative;margin:13px 0;padding:17px;border:1px solid rgba(255,199,160,.17);border-radius:21px;background:linear-gradient(145deg,rgba(39,10,20,.97),rgba(16,9,14,.98));box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.04);overflow:hidden}.gd-winter-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.gd-winter-panel-head small{font-size:8px;letter-spacing:2px;color:#e7a7a9;font-weight:900}.gd-winter-panel h3{font:900 18px 'DM Sans',sans-serif;color:#fff;margin:5px 0 0}.gd-winter-panel-head>b{padding:8px 10px;border-radius:12px;background:rgba(255,211,156,.1);border:1px solid rgba(255,211,156,.24);color:#ffe0a4;font-size:10px;white-space:nowrap}
-.gd-pass-track{height:9px;background:#2c1720;border-radius:12px;overflow:hidden;margin:18px 0 8px}.gd-pass-track-fill{height:100%;width:0;background:linear-gradient(90deg,#b3002a,#ff7b8e,#ffe0a0);border-radius:12px;box-shadow:0 0 12px rgba(255,76,104,.55);transition:width .5s}.gd-pass-meta{display:flex;justify-content:space-between;color:#c9aeb4;font-size:10px}.gd-pass-meta b{color:#ffe0a0}.gd-pass-rewards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.gd-pass-rewards>div{padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.035)}.gd-pass-rewards strong{display:block;color:#ffe0a0;font-size:9px;letter-spacing:.6px}.gd-pass-rewards span{display:block;color:#c7b6bc;font-size:9px;line-height:1.5;margin-top:6px}.gd-pass-rewards .premium{border-color:rgba(255,190,100,.35);background:linear-gradient(140deg,rgba(140,75,18,.22),rgba(255,190,100,.04))}.gd-pass-rewards .premium strong{color:#ffd07c}.gd-winter-note{margin-top:12px;padding:10px 11px;border-radius:11px;background:rgba(255,255,255,.035);color:#bdaab1;font-size:9px;line-height:1.6}.gd-winter-copy{color:#c8b6bc;font-size:11px;line-height:1.65;margin:11px 0}.gd-task-categories{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}.gd-task-categories span{font-size:7px;background:rgba(166,0,37,.18)}.gd-task-preview{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}.gd-task-preview b{font-size:10px;color:#fff}.gd-task-preview span{font-size:9px;color:#bdaeb4}.gd-task-preview em{grid-column:2;grid-row:1/3;align-self:center;color:#ffdc9e;font-style:normal;font-size:10px;font-weight:900}
-.gd-snowball-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:195px;margin:14px 0 12px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 55%,rgba(120,204,255,.18),transparent 42%),linear-gradient(145deg,#1a2537,#10131f 72%);border:1px solid rgba(190,225,255,.16)}.gd-snowball-orbit{position:absolute;width:148px;height:148px;border-radius:50%;border:1px dashed rgba(202,233,255,.2);animation:gdSnowOrbit 16s linear infinite}.gd-snowball-art{font-size:67px;line-height:1.2;filter:drop-shadow(0 7px 18px rgba(150,220,255,.45));transition:transform .25s}.gd-snowball-multiplier{font-size:25px;font-weight:1000;color:#fff;text-shadow:0 0 18px rgba(125,205,255,.7);margin-top:4px}.gd-snowball-stage small{font-size:8px;letter-spacing:2px;color:#a9cce7;margin-top:6px}.gd-stake-label{display:block;font-size:9px;letter-spacing:1.5px;color:#f0c8ce;font-weight:900;margin-top:12px}.gd-snowball-balance{font-size:10px;color:#bdaeb4;margin:3px 0 7px}.gd-snowball-balance b{color:#ffe0a0}.gd-snowball-panel input{border-color:rgba(155,212,255,.22);background:#101621}.gd-snowball-panel button{border:1px solid rgba(255,220,180,.4);background:linear-gradient(105deg,#a6002a,#f04a67,#ffbd86);color:#fff}.gd-snowball-panel button.gd-snowball-save{background:linear-gradient(105deg,#176c93,#3eb8d4);border-color:rgba(180,238,255,.5)}.gd-snowball-panel button:disabled{opacity:.35}.gd-snowball-panel #gdSnowballMessage{min-height:18px;color:#ffe0a0;font-size:11px;margin-top:10px}
-@keyframes gdSnowOrbit{to{transform:rotate(360deg)}}@keyframes gdSnowGrow{0%{transform:scale(.9)}100%{transform:scale(1.28)}}
-@media(max-width:390px){.gd-winter-hero{padding-left:98px}.gd-winter-hero h2{font-size:22px}.gd-pass-rewards{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.gd-snowball-orbit{animation:none}}
-
-
-.gd-winter-premium-button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;background:linear-gradient(110deg,#ffe5a0,#d5a94e);color:#29130b;font-weight:900}
-.gd-winter-premium-button:disabled{opacity:.65}.gd-winter-task-stats{display:flex;justify-content:space-between;gap:8px;margin:12px 0;color:#f5dfbd;font-size:12px}
-.gd-winter-task-list{display:grid;gap:8px;max-height:620px;overflow:auto;padding-right:3px}
-.gd-winter-task{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.045)}
-.gd-winter-task b{display:block;font-size:12px;color:#fff}.gd-winter-task small{display:block;margin-top:4px;color:#cdbfc0;font-size:11px}
-.gd-winter-task em{display:block;margin-top:5px;color:#f5d58e;font-size:11px;font-style:normal}.gd-winter-task button{min-width:76px;padding:8px;border:0;border-radius:9px;background:#e8c778;color:#25150e;font-weight:800;font-size:11px}
-.gd-winter-task button:disabled{opacity:.45}.gd-winter-task-progress{height:4px;margin-top:8px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
-.gd-winter-task-progress i{display:block;height:100%;background:linear-gradient(90deg,#8edaff,#ffe19a)}
-
-.gd-pass-reward-list{grid-column:1/-1;display:grid;gap:6px;max-height:460px;overflow:auto;margin-top:12px}
-.gd-pass-reward-row{display:grid;grid-template-columns:34px 1fr 1fr;gap:6px;align-items:center;padding:7px;border-radius:9px;background:rgba(255,255,255,.045);font-size:10px}
-.gd-pass-reward-row b{color:#f6d994}.gd-pass-reward-row button{padding:7px 4px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:rgba(255,255,255,.08);color:#fff;font-size:10px;font-weight:800}
-.gd-pass-reward-row button:disabled{opacity:.42}.gd-pass-reward-row button.ready{background:linear-gradient(110deg,#ffe5a0,#d5a94e);color:#28170d}
-
-.channel-subscribe-link{display:block;margin:12px 0 2px;padding:13px 12px;text-align:center;text-decoration:none;border:1px solid rgba(214,179,106,.35);border-radius:13px;color:#f4dfa5;background:linear-gradient(110deg,rgba(168,25,48,.24),rgba(214,179,106,.12));font-size:11px;font-weight:900;letter-spacing:.7px}
-.brand-mark{font-size:27px!important;filter:drop-shadow(0 3px 8px rgba(255,255,255,.2))}
-body:before{content:"❄  ✦  ❄  ✧  ❄";position:fixed;top:7px;left:0;right:0;text-align:center;color:rgba(255,255,255,.32);font-size:15px;letter-spacing:22px;pointer-events:none;z-index:0}
-
-/* Subscription wall: the application stays hidden until Telegram confirms membership. */
-body.gd-subscription-checking > :not(#gdSubscriptionGate),
-body.gd-subscription-locked > :not(#gdSubscriptionGate){
- visibility:hidden!important;pointer-events:none!important
+/* GiftsDrop: компактное главное меню — все разделы на одном экране телефона */
+.home-page{padding:0 0 8px}
+.home-intro{padding:3px 3px 10px}
+.home-kicker{font-size:8px;letter-spacing:1.4px}
+.home-title{font-size:23px;margin:5px 0 3px}
+.home-description{font-size:10px;line-height:1.35}
+.home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.home-tile{
+ min-height:0;
+ aspect-ratio:1.08/1;
+ padding:9px 8px 8px;
+ border-radius:17px;
 }
-#gdSubscriptionGate{
- display:none;position:fixed;inset:0;z-index:100000;place-items:center;
- padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(255,207,90,.16),transparent 48%),linear-gradient(180deg,#11102b,#0d0c20);
- color:#fbfaff;text-align:center
+.home-tile-icon{width:36px;height:36px;border-radius:12px;font-size:20px}
+.home-tile-title{font-size:10px;line-height:1.12;letter-spacing:0}
+.home-tile-subtitle{font-size:7px;line-height:1.15;margin-top:3px}
+.home-tile-arrow{right:7px;bottom:7px;width:18px;height:18px;font-size:11px}
+.home-tile:before{width:115px!important;height:115px!important;right:-42px!important;top:-46px!important}
+@media(max-width:390px){
+ body{padding-left:9px;padding-right:9px}
+ .app-header{margin-left:-9px;margin-right:-9px;padding-left:9px;padding-right:9px;gap:6px}
+ .home-grid{gap:6px}
+ .home-tile{padding:8px 6px 7px;border-radius:15px}
+ .home-tile-icon{width:32px;height:32px;font-size:18px}
+ .home-tile-title{font-size:9px}
+ .home-tile-subtitle{font-size:6.5px}
+ .home-tile-arrow{width:16px;height:16px;right:6px;bottom:6px}
 }
-body.gd-subscription-checking #gdSubscriptionGate,
-body.gd-subscription-locked #gdSubscriptionGate{display:grid}
-.gd-subscription-panel{
- width:min(100%,420px);padding:28px 22px;border-radius:24px;
- border:1px solid rgba(255,207,90,.3);
- background:linear-gradient(145deg,rgba(32,29,65,.98),rgba(17,16,43,.98));
- box-shadow:0 20px 70px rgba(0,0,0,.48)
+@media(max-height:780px){
+ .app-header{padding-top:calc(7px + env(safe-area-inset-top));padding-bottom:7px;margin-bottom:8px}
+ .header-strip{min-height:27px;padding:5px 9px}
+ .wins-ticker{padding:5px 0}
+ .wins-ticker-label{padding-bottom:3px}
+ .home-intro{padding-bottom:7px}
+ .home-title{font-size:21px}
+ .home-tile{aspect-ratio:1.18/1}
+ .home-tile-subtitle{display:none}
 }
-.gd-subscription-emblem{font-size:12px;letter-spacing:3px;color:#ffe69a;font-weight:900}
-.gd-subscription-panel h1{font:800 27px 'DM Sans';margin:16px 0 10px;color:#fff}
-.gd-subscription-panel p{font-size:13px;line-height:1.7;color:#c4c0dc}
-.gd-subscription-panel a,.gd-subscription-panel button{
- display:block;width:100%;margin-top:13px;padding:15px 12px;border-radius:14px;
- font:800 12px 'DM Sans';letter-spacing:1px;text-decoration:none
-}
-.gd-subscription-panel a{color:#211535;background:linear-gradient(110deg,#ffcf5a,#fff0b5)}
-.gd-subscription-panel button{color:#fff;background:rgba(116,229,255,.1);border:1px solid rgba(116,229,255,.35)}
-.gd-subscription-status{min-height:20px;margin-top:12px;font-size:11px!important;color:#ffe69a!important}
-.brand-mark{overflow:hidden;position:relative}
-.brand-mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
-.brand-mark-fallback{font-size:14px;font-weight:1000;letter-spacing:-1px}
-.logo{
- background:linear-gradient(90deg,#fff3d4 0%,#e83d59 24%,#ffda79 48%,#fff 66%,#52d39b 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 0 9px rgba(255,207,90,.18))
-}
-.logo:after{content:' ✦';font-size:.72em;color:#ffda79;-webkit-text-fill-color:#ffda79}
-
-/* GiftsDrop soft cartoon refresh — image-free UI */
-body{background:radial-gradient(ellipse at 12% 0%,#ffe1ef 0,transparent 34%),radial-gradient(ellipse at 90% 12%,#dcd0ff 0,transparent 34%),linear-gradient(180deg,#fff3fa 0%,#f4edff 55%,#fff5ed 100%)!important;color:#49345e!important}
-.app-header{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,239,249,.93))!important;border:1px solid rgba(255,255,255,.96)!important;border-radius:0 0 28px 28px!important;box-shadow:0 12px 30px rgba(116,76,139,.10)!important}
-.logo,.home-title,h1,h2{color:#49305e!important}.subtitle,.home-description{color:#907b9f!important}
-.brand-mark{background:linear-gradient(145deg,#ffacd0,#c2a6ff)!important;border-radius:16px!important;box-shadow:0 7px 18px #d6b7ed!important}
-.pepe-plush-banner{position:relative;display:flex;align-items:center;gap:12px;margin:10px 0 13px;padding:12px 15px;border-radius:22px;background:linear-gradient(110deg,#d9ffe9,#e7dcff 58%,#ffe1f0);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(119,87,148,.12);overflow:hidden}
-.pepe-plush-banner:after{content:"";position:absolute;width:110px;height:110px;right:-30px;top:-50px;border-radius:50%;background:rgba(255,255,255,.42)}
-.pepe-plush-figure{z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,#b6f2d5,#82d9b7);font-size:37px;box-shadow:inset 0 3px 0 rgba(255,255,255,.65),0 6px 12px rgba(72,137,111,.15);animation:pepePlushBob 2.8s ease-in-out infinite;transform-origin:50% 80%}
-.pepe-plush-copy{z-index:1;display:flex;flex-direction:column;gap:4px;min-width:0}.pepe-plush-copy b{font-size:12px;letter-spacing:1.2px;color:#4c426e}.pepe-plush-copy small{font-size:10px;color:#796b91}.pepe-plush-spark,.pepe-plush-tag{z-index:1;color:#8d6dd0;font-size:20px}
-@keyframes pepePlushBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
-.home-page{background:transparent!important}.home-intro{padding-top:10px}.home-kicker{color:#a16caa!important}
-#tab-home .home-grid .home-tile{background:linear-gradient(150deg,var(--tile-pastel-a,#fff),var(--tile-pastel-b,#f2e8ff))!important;border:1px solid rgba(255,255,255,.96)!important;border-radius:23px!important;box-shadow:0 9px 22px rgba(114,79,137,.13),inset 0 2px 0 rgba(255,255,255,.9)!important;color:#49345e!important}
-#tab-home .home-grid .home-tile:before{filter:blur(13px)!important;opacity:.38!important}
-#tab-home .home-grid .home-tile>.tile-art{display:none!important}
-#tab-home .home-grid .home-tile>.home-tile-icon{display:grid!important;position:relative!important;z-index:2!important;width:66px!important;height:66px!important;margin-bottom:8px!important;border-radius:22px!important;background:rgba(255,255,255,.58)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 13px rgba(119,82,145,.12),inset 0 2px 0 #fff!important;font-size:38px!important}
-#tab-home .home-tile-roulette{--tile-pastel-a:#f0dcff;--tile-pastel-b:#d9c8ff}.home-tile-prizes{--tile-pastel-a:#d9f5ff;--tile-pastel-b:#c7e9ff}.home-tile-gifts{--tile-pastel-a:#ffe0ef;--tile-pastel-b:#ffd0e3}.home-tile-balance{--tile-pastel-a:#fff0c9;--tile-pastel-b:#ffe1a5}.home-tile-friends{--tile-pastel-a:#d9f8e9;--tile-pastel-b:#c4efdf}.home-tile-profile{--tile-pastel-a:#e1e8ff;--tile-pastel-b:#d0d9ff}.home-tile-inventory{--tile-pastel-a:#fce5d8;--tile-pastel-b:#f8d7c8}
-#tab-home .home-tile-title{color:#49345e!important}#tab-home .home-tile-subtitle{color:#806c91!important}
-.gd-home-emoji{display:inline-block;filter:drop-shadow(0 3px 2px rgba(89,61,112,.16));animation:gdEmojiFloat 3s ease-in-out infinite;transform-origin:50% 70%}
-.home-tile:nth-child(2n) .gd-home-emoji{animation-delay:-1.4s}
-@keyframes gdEmojiFloat{0%,100%{transform:translateY(0) rotate(-5deg) scale(1)}50%{transform:translateY(-4px) rotate(5deg) scale(1.08)}}
-.home-tile-arrow{background:rgba(255,255,255,.6)!important;color:#8062a6!important}
-.card,.stat,.notice{border-radius:22px!important;box-shadow:0 9px 24px rgba(114,79,137,.10)!important}
-.bottom-nav{background:rgba(255,249,255,.94)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 -8px 28px rgba(111,77,137,.10)!important}
-button{border-radius:17px!important}
-@media(prefers-reduced-motion:reduce){.pepe-plush-figure,.gd-home-emoji{animation:none!important}}
-
-</style>
-<style id="gd-subscription-final-styles">
-.brand-mark{overflow:hidden;position:relative}
-.brand-mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
-.brand-mark img[hidden]{display:none}
-.brand-mark-fallback{font-size:14px;font-weight:1000;letter-spacing:-1px}
-.logo{
- background:linear-gradient(90deg,#fff3d4 0%,#e83d59 24%,#ffda79 48%,#fff 66%,#52d39b 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 0 9px rgba(255,207,90,.18))
-}
-.logo:after{content:' ✦';font-size:.72em;color:#ffda79;-webkit-text-fill-color:#ffda79}
 
 
-/* GiftsDrop holiday header: a real draped light string and a small tree beside the wordmark */
-.logo-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px}
-.logo{position:relative;display:inline-block;padding-top:13px}
-.gd-logo-garland{position:absolute;z-index:3;left:-3%;top:-2px;width:106%;height:28px;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
-.gd-logo-garland .wire{fill:none;stroke:#342316;stroke-width:2.2;stroke-linecap:round}
-.gd-logo-garland .wire-highlight{fill:none;stroke:#b58a4c;stroke-width:.7;opacity:.85}
-.gd-logo-garland .socket{fill:#4a3420;stroke:#d2aa68;stroke-width:.65}
-.gd-logo-garland .bulb{stroke:#fff2cf;stroke-width:.65;filter:drop-shadow(0 0 3px currentColor);animation:gdBulbGlow 1.6s ease-in-out infinite alternate}
-.gd-logo-garland .bulb:nth-of-type(2n){animation-delay:.45s}
-.gd-logo-garland .bulb:nth-of-type(3n){animation-delay:.9s}
-.gd-logo-garland .red{fill:#ff405b;color:#ff405b}.gd-logo-garland .gold{fill:#ffd76b;color:#ffd76b}.gd-logo-garland .green{fill:#62e6a1;color:#62e6a1}.gd-logo-garland .blue{fill:#68dfff;color:#68dfff}
-@keyframes gdBulbGlow{from{opacity:.68}to{opacity:1;filter:drop-shadow(0 0 6px currentColor)}}
-.gd-header-tree{width:37px;height:43px;flex:0 0 37px;padding:2px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.gd-header-tree svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55));transform-origin:50% 92%}
-.gd-header-tree.is-jumping svg{animation:gdHolidayTreeBounce .78s cubic-bezier(.25,.8,.25,1)}
-.gd-header-tree:active{transform:scale(.94)}
-@keyframes gdHolidayTreeBounce{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-13px) rotate(-7deg)}43%{transform:translateY(0) rotate(6deg)}62%{transform:translateY(-7px) rotate(-3deg)}82%{transform:translateY(0) rotate(1deg)}}
-.gd-holiday-overlay{display:none;position:fixed;inset:0;z-index:99990;place-items:center;padding:22px;background:rgba(8,3,8,.78);backdrop-filter:blur(7px)}
-.gd-holiday-overlay.is-visible{display:grid}
-.gd-holiday-card{position:relative;width:min(100%,360px);padding:30px 22px 27px;text-align:center;border:1px solid rgba(255,220,160,.42);border-radius:25px;background:radial-gradient(ellipse at 50% 0,rgba(255,190,90,.2),transparent 56%),linear-gradient(155deg,#4b0719,#160910 78%);box-shadow:0 22px 70px rgba(0,0,0,.55),0 0 34px rgba(255,180,90,.12);animation:gdHolidayCardIn .38s cubic-bezier(.2,.8,.2,1)}
-.gd-holiday-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
-.gd-holiday-card-art{font-size:44px;letter-spacing:5px;margin-bottom:12px}
-.gd-holiday-card h2{margin:0;color:#ffe2a3;font:800 27px 'DM Sans',sans-serif;text-shadow:0 0 18px rgba(255,190,100,.24)}
-.gd-holiday-card p{margin:11px 0 0;color:#f5dce0;font-size:12px;line-height:1.65}
-@keyframes gdHolidayCardIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
-body.gd-holiday-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.gd-logo-garland .bulb,.gd-header-tree.is-jumping svg,.gd-holiday-card{animation:none!important}}
-
-
-/* GiftsDrop fixed four-tab navigation */
-body{padding-bottom:calc(94px + env(safe-area-inset-bottom)) !important}
+/* Нижняя навигация: четыре главных раздела */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 #gdBottomNav.bottom-nav{
- position:fixed !important;z-index:9999 !important;left:0 !important;right:0 !important;bottom:0 !important;
- width:100% !important;max-width:560px !important;margin:0 auto !important;transform:none !important;
- display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:4px !important;
- padding:7px 8px calc(7px + env(safe-area-inset-bottom)) !important;
- border-radius:18px 18px 0 0 !important;background:rgba(15,14,39,.97) !important;
- border:1px solid rgba(184,169,255,.2) !important;border-bottom:0 !important;
- box-shadow:0 -10px 28px rgba(0,0,0,.3) !important;
+ position:fixed!important;z-index:999!important;left:0!important;right:0!important;bottom:0!important;
+ width:100%!important;max-width:560px!important;margin:0 auto!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;
+ padding:7px 9px calc(7px + env(safe-area-inset-bottom))!important;
+ border-radius:18px 18px 0 0!important;border:1px solid rgba(255,120,184,.24)!important;border-bottom:0!important;
+ background:rgba(25,5,16,.96)!important;box-shadow:0 -8px 28px rgba(0,0,0,.32)!important;
 }
-#gdBottomNav .nav-button{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:3px !important;min-width:0 !important;min-height:54px !important;margin:0 !important;padding:5px 2px !important;font-size:10px !important;white-space:nowrap !important}
-#gdBottomNav .nav-icon{font-size:19px !important;line-height:1.1 !important}
-#gdBottomNav .nav-button.active{color:#ffd2e7 !important;background:rgba(255,105,170,.1) !important;border-color:rgba(255,105,170,.2) !important}
-@media(min-width:600px){#gdBottomNav.bottom-nav{left:50% !important;right:auto !important;transform:translateX(-50%) !important}}
-
-/* Compact home dashboard: all sections are opened as separate pages */
-.home-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:7px !important}
-.home-tile{aspect-ratio:auto !important;height:88px !important;min-height:0 !important;padding:7px 4px !important;border-radius:14px !important;align-items:center !important;justify-content:center !important;gap:4px !important;text-align:center !important}
-.home-tile-icon{width:29px !important;height:29px !important;min-width:29px !important;border-radius:9px !important;font-size:17px !important;margin:0 !important}
-.home-tile-copy{width:100% !important;min-width:0 !important;gap:0 !important}
-.home-tile-title{font-size:8px !important;line-height:1.15 !important;letter-spacing:.1px !important;white-space:normal !important}
-.home-tile-subtitle,.home-tile-arrow{display:none !important}
-.home-tile .tile-art{opacity:.55}
-.home-intro{padding:10px 2px 12px !important;margin:0 !important}
-.home-title{font-size:20px !important;margin:2px 0 !important}
-.home-description{font-size:10px !important;margin:0 !important}
-.home-kicker{font-size:8px !important;letter-spacing:1px !important}
-#tab-home{padding-bottom:8px !important}
-@media(max-height:740px){.home-tile{height:76px !important}.home-grid{gap:5px !important}.home-intro{padding:6px 2px 8px !important}}
-@media(max-width:360px){.home-tile{height:76px !important}.home-tile-title{font-size:7px !important}.home-grid{gap:5px !important}}
-/* GiftsDrop home cards — large illustrated two-column layout */
-#tab-home .home-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
-#tab-home .home-grid .home-tile{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:.82!important;padding:0!important;overflow:hidden!important;isolation:isolate!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:24px!important;background:linear-gradient(145deg,#29234b,#100d24 82%)!important;box-shadow:0 12px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16)!important;text-align:left!important;transition:transform .22s ease,filter .22s ease!important}
-#tab-home .home-grid .home-tile:before{content:""!important;position:absolute!important;z-index:1!important;inset:35% 0 0!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,transparent 0%,rgba(8,7,22,.12) 24%,rgba(8,7,22,.9) 100%)!important;opacity:1!important;pointer-events:none!important}
-#tab-home .home-grid .home-tile:after{z-index:2!important;inset:0!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:inherit!important;background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 30%,transparent 72%,rgba(255,255,255,.04))!important;animation:none!important;pointer-events:none!important}
-#tab-home .home-grid .home-tile>.tile-art{display:block!important;position:absolute!important;z-index:0!important;inset:0!important;width:100%!important;height:100%!important;border-radius:inherit!important;opacity:1!important;transform:none!important;overflow:hidden!important}
-#tab-home .home-grid .home-tile>.home-tile-icon{display:none!important}
-#tab-home .home-grid .home-tile .home-tile-copy{position:relative!important;z-index:3!important;inset:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:5px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 14px 14px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important;backdrop-filter:none!important}
-#tab-home .home-grid .home-tile .home-tile-title{display:block!important;width:100%!important;color:#fff!important;font-size:clamp(17px,4.7vw,23px)!important;line-height:1.08!important;font-weight:950!important;letter-spacing:-.35px!important;overflow-wrap:anywhere!important;text-shadow:0 2px 9px rgba(0,0,0,.9)!important}
-#tab-home .home-grid .home-tile .home-tile-subtitle{display:-webkit-box!important;width:100%!important;color:rgba(255,255,255,.88)!important;font-size:clamp(10px,2.8vw,13px)!important;line-height:1.25!important;font-weight:650!important;overflow:hidden!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;text-overflow:ellipsis!important;text-shadow:0 1px 6px rgba(0,0,0,.9)!important}
-#tab-home .home-grid .home-tile .home-tile-arrow{display:none!important}
-#tab-home .home-grid .home-tile:active{transform:scale(.975)!important;filter:brightness(1.12)!important}
-@media(max-width:390px){#tab-home .home-grid{gap:9px!important}#tab-home .home-grid .home-tile{border-radius:20px!important}#tab-home .home-grid .home-tile .home-tile-copy{padding:0 11px 12px!important}#tab-home .home-grid .home-tile .home-tile-title{font-size:clamp(15px,4.5vw,19px)!important}#tab-home .home-grid .home-tile .home-tile-subtitle{font-size:10px!important}}
-@media(prefers-reduced-motion:reduce){#tab-home .home-grid .home-tile{transition:none!important}}
-
-/* GiftsDrop game lobby — reference-inspired full-bleed cards */
-html,body{background:#11172b!important}
-body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224 100%)!important;color:#fff!important}
-#tab-home{background:transparent!important;max-width:560px!important;margin:0 auto!important;padding:8px 14px 18px!important}
-#tab-home .home-intro{padding:10px 2px 15px!important}
-#tab-home .home-kicker{color:#aab8e9!important;font-size:10px!important;letter-spacing:1.6px!important;font-weight:850!important}
-#tab-home .home-title{color:#fff!important;font-size:25px!important;line-height:1.12!important;font-weight:950!important;margin:5px 0!important}
-#tab-home .home-description{color:#aab3d0!important;font-size:12px!important;line-height:1.35!important}
-#tab-home .home-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
-#tab-home .home-grid .home-tile{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:.86!important;padding:0!important;overflow:hidden!important;isolation:isolate!important;border:1px solid rgba(255,255,255,.17)!important;border-radius:23px!important;background:linear-gradient(145deg,#29345e,#17152f 76%,#101426)!important;box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16)!important;text-align:left!important;transition:transform .2s ease,filter .2s ease!important}
-#tab-home .home-grid .home-tile:before{content:""!important;position:absolute!important;z-index:2!important;inset:42% 0 0!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,transparent 0%,rgba(7,9,24,.18) 20%,rgba(7,9,24,.88) 100%)!important;opacity:1!important;pointer-events:none!important}
-#tab-home .home-grid .home-tile:after{z-index:4!important;inset:0!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:inherit!important;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 30%,transparent 70%,rgba(255,255,255,.04))!important;animation:none!important;pointer-events:none!important}
-#tab-home .home-grid .home-tile>.tile-art{display:block!important;position:absolute!important;z-index:0!important;inset:0!important;width:100%!important;height:100%!important;border-radius:inherit!important;opacity:1!important;transform:none!important;overflow:hidden!important}
-#tab-home .home-grid .home-tile>.home-tile-icon{display:none!important}
-#tab-home .home-grid .home-tile .home-tile-copy{position:relative!important;z-index:3!important;inset:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:0!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 14px 14px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important;backdrop-filter:none!important}
-#tab-home .home-grid .home-tile .home-tile-title{display:block!important;width:100%!important;color:#fff!important;font-size:clamp(18px,5vw,25px)!important;line-height:1.05!important;font-weight:950!important;letter-spacing:-.4px!important;overflow-wrap:anywhere!important;text-shadow:0 2px 10px rgba(0,0,0,.95)!important}
-#tab-home .home-grid .home-tile .home-tile-subtitle{display:none!important}
-#tab-home .home-grid .home-tile .home-tile-arrow{display:none!important}
-#tab-home .home-grid .home-tile .gd-live-pill{position:absolute!important;z-index:3!important;top:12px!important;left:11px!important;display:flex!important;align-items:center!important;gap:6px!important;padding:6px 10px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:999px!important;background:rgba(12,17,36,.78)!important;color:#fff!important;font-size:11px!important;line-height:1!important;font-weight:850!important;box-shadow:0 4px 12px rgba(0,0,0,.25)!important;backdrop-filter:blur(8px)!important}
-#tab-home .home-grid .home-tile .gd-live-pill i{display:block!important;width:8px!important;height:8px!important;flex:0 0 8px!important;border-radius:50%!important;background:#31e59a!important;box-shadow:0 0 9px rgba(49,229,154,.9)!important}
-#tab-home .home-grid .home-tile:active{transform:scale(.975)!important;filter:brightness(1.12)!important}
-#tab-home .home-grid .roulette-art b,#tab-home .home-grid .prizes-art b,#tab-home .home-grid .shop-art b,#tab-home .home-grid .inventory-art b{font-size:clamp(76px,22vw,126px)!important;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))!important}
-#tab-home .home-grid .tile-art-object{font-size:clamp(76px,22vw,126px)!important}
-#gdBottomNav.bottom-nav{background:rgba(20,25,48,.97)!important;border-color:rgba(151,169,255,.22)!important;border-radius:25px 25px 0 0!important;box-shadow:0 -10px 28px rgba(0,0,0,.36)!important}
-#gdBottomNav .nav-button{color:#aeb8d7!important;font-size:11px!important}
-#gdBottomNav .nav-button.active{color:#fff!important;background:linear-gradient(135deg,rgba(108,124,255,.32),rgba(174,100,255,.2))!important;border:1px solid rgba(165,174,255,.28)!important;border-radius:18px!important}
-@media(max-width:390px){#tab-home{padding-left:12px!important;padding-right:12px!important}#tab-home .home-grid{gap:10px!important}#tab-home .home-grid .home-tile{border-radius:20px!important}#tab-home .home-grid .home-tile .home-tile-copy{padding:0 12px 13px!important}#tab-home .home-grid .home-tile .home-tile-title{font-size:clamp(17px,5vw,21px)!important}}
-@media(prefers-reduced-motion:reduce){#tab-home .home-grid .home-tile{transition:none!important}}
-
-
-/* Final visual pass: illustrated GiftsDrop game cards */
-#tab-home .home-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-#tab-home .home-grid .home-tile{aspect-ratio:.82!important;border-radius:24px!important;background:#12182b!important;overflow:hidden!important}
-#tab-home .home-grid .home-tile .tile-art{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;border-radius:inherit!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;opacity:1!important;transform:none!important;overflow:hidden!important}
-#tab-home .home-grid .home-tile:nth-child(1) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(2) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(3) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(4) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(5) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(6) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(7) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(8) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(9) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(10) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(11) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(12) .tile-art{background-image:none!important;}
-#tab-home .home-grid .home-tile .tile-art>*{display:none!important}
-#tab-home .home-grid .home-tile .home-tile-icon{display:none!important}
-#tab-home .home-grid .home-tile:before{content:""!important;position:absolute!important;z-index:1!important;inset:48% 0 0!important;background:linear-gradient(180deg,transparent 0%,rgba(6,8,20,.82) 100%)!important;opacity:1!important;pointer-events:none!important}
-#tab-home .home-grid .home-tile:after{z-index:4!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:inherit!important;pointer-events:none!important}
-#tab-home .home-grid .home-tile .home-tile-copy{position:relative!important;z-index:3!important;display:flex!important;align-items:flex-start!important;justify-content:flex-end!important;width:100%!important;padding:0 15px 15px!important;background:transparent!important;box-shadow:none!important;text-align:left!important;backdrop-filter:none!important}
-#tab-home .home-grid .home-tile .home-tile-title{font-size:clamp(18px,5vw,25px)!important;font-weight:950!important;line-height:1.04!important;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.95)!important}
-#tab-home .home-grid .home-tile .home-tile-subtitle{display:none!important}
-#tab-home .home-grid .home-tile .gd-live-pill{top:12px!important;left:12px!important;z-index:5!important;padding:7px 11px!important;border-radius:999px!important;background:rgba(9,15,31,.82)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;font-size:11px!important;font-weight:850!important;backdrop-filter:blur(8px)!important}
-#tab-home .home-grid .home-tile .gd-live-pill i{width:8px!important;height:8px!important;border-radius:50%!important;background:#31e59a!important;box-shadow:0 0 10px rgba(49,229,154,.95)!important}
-@media(max-width:390px){#tab-home .home-grid{gap:10px!important}#tab-home .home-grid .home-tile{border-radius:21px!important}#tab-home .home-grid .home-tile .home-tile-copy{padding:0 12px 13px!important}#tab-home .home-grid .home-tile .home-tile-title{font-size:clamp(17px,5vw,21px)!important}}
-
-
-/* Remove legacy diagonal tile artwork layers; keep only the dedicated SVG image */
-#tab-home .home-grid .home-tile .tile-art::before,
-#tab-home .home-grid .home-tile .tile-art::after{content:none!important;display:none!important;opacity:0!important;background:none!important;transform:none!important;clip-path:none!important;filter:none!important}
-#tab-home .home-grid .home-tile .tile-art{background-color:transparent!important;background-blend-mode:normal!important;mix-blend-mode:normal!important}
-#tab-home .home-grid .home-tile .tile-art>*{display:none!important;visibility:hidden!important;opacity:0!important}
-#tab-home .home-grid .home-tile .tile-art{background-size:100% 100%!important;background-position:center center!important}
-
-
-/* GiftsDrop: render the dedicated artwork as the card background itself.
-   The old .tile-art decorations are disabled so no legacy polygon can cover it. */
-#tab-home .home-grid .home-tile{background-color:#11172b!important;background-repeat:no-repeat!important;background-size:cover!important;background-position:center center!important;isolation:isolate!important}
-#tab-home .home-grid .home-tile:nth-child(1){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(2){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(3){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(4){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(5){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(6){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(7){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(8){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(9){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(10){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(11){background-image:none!important;}
-#tab-home .home-grid .home-tile:nth-child(12){background-image:none!important;}
-#tab-home .home-grid .home-tile>.tile-art,
-#tab-home .home-grid .home-tile>.home-tile-icon{display:none!important}
-#tab-home .home-grid .home-tile:before{z-index:1!important;inset:45% 0 0!important;background:linear-gradient(180deg,transparent 0%,rgba(5,8,22,.86) 100%)!important;filter:none!important;opacity:1!important}
-#tab-home .home-grid .home-tile:after{z-index:2!important;inset:0!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:inherit!important;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 36%,transparent 70%,rgba(255,255,255,.05))!important}
-#tab-home .home-grid .home-tile>.gd-live-pill{z-index:5!important}
-#tab-home .home-grid .home-tile>.home-tile-copy{z-index:5!important}
-
-
-/* Hotfix: the legacy combined selector was applying the dark gradient to .tile-art
-   and covering the artwork. Use the card background image only. */
-#tab-home .home-grid .home-tile>.tile-art{display:none!important;background:none!important;opacity:0!important}
-#tab-home .home-grid .home-tile{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
-#tab-home .home-grid .home-tile:before{content:""!important;position:absolute!important;z-index:1!important;inset:48% 0 0!important;width:auto!important;height:auto!important;background:linear-gradient(180deg,transparent 0%,rgba(5,8,22,.86) 100%)!important;opacity:1!important;pointer-events:none!important}
-#tab-home .home-grid .home-tile:after{z-index:2!important}
-#tab-home .home-grid .home-tile>.gd-live-pill,#tab-home .home-grid .home-tile>.home-tile-copy{position:relative!important;z-index:5!important}
-#tab-home .home-grid .home-tile>.gd-live-pill{position:absolute!important}
+#gdBottomNav .nav-button{
+ min-width:0!important;min-height:53px!important;margin:0!important;padding:5px 2px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+ color:#d5a9c1!important;font-size:10px!important;font-weight:800!important;white-space:nowrap!important;
+ border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;
+}
+#gdBottomNav .nav-icon{font-size:19px!important;line-height:1.1!important;opacity:1!important}
+#gdBottomNav .nav-button.active{color:#ffd0e7!important;background:rgba(255,79,154,.17)!important;border-color:rgba(255,120,184,.42)!important}
+@media(max-width:360px){#gdBottomNav .nav-button{font-size:9px!important}#gdBottomNav .nav-icon{font-size:17px!important}}
 
 </style>
 </head>
-<body class="gd-subscription-checking">
-<div id="gdSubscriptionGate" role="dialog" aria-modal="true" aria-labelledby="gdSubscriptionTitle">
- <div class="gd-subscription-panel">
-  <div class="gd-subscription-emblem">GIFTS DROP · WINTER SEASON</div>
-  <h1 id="gdSubscriptionTitle">Сначала подпишись на канал</h1>
-  <p>Подписка обязательна для доступа ко всем разделам GiftsDrop. После подписки нажми кнопку проверки — мы проверим её прямо через Telegram.</p>
-  <a href="https://t.me/GiftsMoneyBot_official" onclick="openGiftsDropChannel(event)">📢 ПОДПИСАТЬСЯ НА КАНАЛ</a>
-  <button type="button" id="gdSubscriptionCheckButton" onclick="checkGiftsDropSubscription()">🔄 ПРОВЕРИТЬ ПОДПИСКУ</button>
-  <p class="gd-subscription-status" id="gdSubscriptionStatus">Проверяем подписку…</p>
- </div>
-</div>
+<body>
 
 <div id="gdLegalGate" role="dialog" aria-modal="true" aria-labelledby="gdLegalTitle">
  <div class="gd-legal-panel">
@@ -2201,10 +1866,9 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
 
 <div id="gdSnowLayer" aria-hidden="true"></div>
 <header class="app-header">
- <div class="pepe-plush-banner" aria-label="Плюшевый Pepe — Telegram подарок"><span class="pepe-plush-spark">✦</span><span class="pepe-plush-figure" aria-hidden="true">🐸</span><span class="pepe-plush-copy"><b>ПЛЮШЕВЫЙ PEPE</b><small>Коллекционный подарок Telegram</small></span><span class="pepe-plush-tag">💚</span></div>
  <div class="header-brand">
-  <div class="brand-mark" aria-label="Аватар GiftsDrop"><span class="brand-mark-fallback">GD</span></div>
-  <div class="brand-copy"><div class="logo-wrap"><div class="logo">GIFTS<span>DROP</span><svg class="gd-logo-garland" viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path class="wire" d="M2 3 C34 3 35 23 68 23 S103 3 120 3 S153 23 180 23 S211 3 238 3"/><path class="wire-highlight" d="M2 2 C34 2 35 22 68 22 S103 2 120 2 S153 22 180 22 S211 2 238 2"/><g><path class="socket" d="M18 7v4h5V7z"/><circle class="bulb red" cx="20.5" cy="14" r="4.1"/><path class="socket" d="M52 17v4h5v-4z"/><circle class="bulb gold" cx="54.5" cy="24" r="4.1"/><path class="socket" d="M87 13v4h5v-4z"/><circle class="bulb green" cx="89.5" cy="20" r="4.1"/><path class="socket" d="M117 5v4h5V5z"/><circle class="bulb blue" cx="119.5" cy="12" r="4.1"/><path class="socket" d="M150 13v4h5v-4z"/><circle class="bulb red" cx="152.5" cy="20" r="4.1"/><path class="socket" d="M185 17v4h5v-4z"/><circle class="bulb gold" cx="187.5" cy="24" r="4.1"/><path class="socket" d="M218 6v4h5V6z"/><circle class="bulb green" cx="220.5" cy="13" r="4.1"/></g></svg></div><button class="gd-header-tree" id="gdHolidayTreeGreeting" type="button" onclick="gdOpenHolidayGreeting()" aria-label="Нажми на ёлку для поздравления"><svg viewBox="0 0 42 50" role="img" aria-hidden="true"><path d="M21 1l2.4 5 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" fill="#ffe49a"/><path d="M21 8L7 25h8L4 39h13v8h8v-8h13L27 25h8z" fill="#176a45" stroke="#83d6a5" stroke-width="1.1" stroke-linejoin="round"/><path d="M21 13L12 25h6L9 36h12V13z" fill="#23885a" opacity=".8"/><path d="M18 47h6v3h-6z" fill="#9b5b32"/><circle cx="13" cy="29" r="2" fill="#ff5367"/><circle cx="28" cy="31" r="2" fill="#ffd66e"/><circle cx="20" cy="39" r="2" fill="#75ddff"/><circle cx="31" cy="40" r="1.7" fill="#ff789f"/></svg></button></div><div class="subtitle">ИГРАЙ • ПОЛУЧАЙ • ПОБЕЖДАЙ</div></div>
+  <div class="brand-mark">✦</div>
+  <div class="brand-copy"><div class="logo">GIFTS<span>DROP</span></div><div class="subtitle">ИГРАЙ • ПОЛУЧАЙ • ПОБЕЖДАЙ</div></div>
  </div>
  <button class="help-button" onclick="openHelp()" aria-label="Помощь"><span>?</span> Помощь</button>
  <div class="header-strip" aria-label="Текущий онлайн"><span class="live-dot"></span><span>Онлайн</span><strong class="activity-count" id="activityCount">123</strong></div>
@@ -2217,52 +1881,45 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
 
 <section class="tab-page home-page active" id="tab-home">
  <div class="home-intro">
-  <div class="home-kicker">🎄 GIFTS DROP • NEW YEAR EXPERIENCE • 🎅</div>
+  <div class="home-kicker">GIFTSDROP • PREMIUM EXPERIENCE</div>
   <h1 class="home-title">Выбери свой раздел</h1>
   <p class="home-description">Всё самое интересное в GiftsDrop — каждый раздел отдельно.</p>
  </div>
  <div class="home-grid" aria-label="Разделы GiftsDrop">
-  <button class="home-tile home-tile-roulette" onclick="showTab('spin')" aria-label="Открыть рулетку"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-roulette" onclick="showTab('spin')" aria-label="Открыть рулетку">
    <span class="tile-art roulette-art" aria-hidden="true"><i></i><b>🎡</b><em>✦</em></span><span class="home-tile-icon"><span class="gd-home-emoji">🎰</span></span><span class="home-tile-copy"><span class="home-tile-title">РУЛЕТКА</span><span class="home-tile-subtitle">Испытай удачу и забери NFT</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile home-tile-prizes" onclick="showTab('prizes')" aria-label="Открыть призы и шансы"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-prizes" onclick="showTab('prizes')" aria-label="Открыть призы и шансы">
    <span class="tile-art prizes-art" aria-hidden="true"><i>💎</i><b>🎁</b><em>🪄</em><small>⭐</small></span><span class="home-tile-icon"><span class="gd-home-emoji">🏆</span></span><span class="home-tile-copy"><span class="home-tile-title">ПРИЗЫ</span><span class="home-tile-subtitle">Подарки и шансы выпадения</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile home-tile-gifts" onclick="showTab('gifts')" aria-label="Открыть магазин подарков"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-gifts" onclick="showTab('gifts')" aria-label="Открыть магазин подарков">
    <span class="tile-art shop-art" aria-hidden="true"><b>$</b><i>₽</i><em>⭐</em><small>€</small></span><span class="home-tile-icon"><span class="gd-home-emoji">🎁</span></span><span class="home-tile-copy"><span class="home-tile-title">МАГАЗИН</span><span class="home-tile-subtitle">Каталог Telegram-подарков</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile home-tile-balance" onclick="showTab('balance')" aria-label="Открыть баланс"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-balance" onclick="showTab('balance')" aria-label="Открыть баланс">
    <span class="tile-art balance-art" aria-hidden="true"><b data-balance-roll>1</b><i>100 000</i><em>₽</em></span><span class="home-tile-icon"><span class="gd-home-emoji">🪙</span></span><span class="home-tile-copy"><span class="home-tile-title">БАЛАНС</span><span class="home-tile-subtitle">Серебро и пополнение Stars</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile home-tile-friends" onclick="showTab('friends')" aria-label="Открыть друзей"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-friends" onclick="showTab('friends')" aria-label="Открыть друзей">
    <span class="tile-art friends-art" aria-hidden="true">friends</span><span class="home-tile-icon"><span class="gd-home-emoji">👥</span></span><span class="home-tile-copy"><span class="home-tile-title">ДРУЗЬЯ</span><span class="home-tile-subtitle">Приглашай и получай бонусы</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile home-tile-profile" onclick="showTab('profile')" aria-label="Открыть профиль и коллекцию"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-profile" onclick="showTab('profile')" aria-label="Открыть профиль и коллекцию">
    <span class="tile-art profile-art" id="homeProfileArt" aria-hidden="true"><span class="profile-tile-avatar-fallback">👤</span><span class="profile-tile-name">Загрузка профиля…</span></span><span class="home-tile-icon"><span class="gd-home-emoji">👤</span></span><span class="home-tile-copy"><span class="home-tile-title">ПРОФИЛЬ</span><span class="home-tile-subtitle">Аккаунт и твоя NFT-коллекция</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile home-tile-inventory" onclick="showTab('inventory')" aria-label="Открыть инвентарь"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-inventory" onclick="showTab('inventory')" aria-label="Открыть инвентарь">
    <span class="tile-art inventory-art" aria-hidden="true"><b>💎</b><i>🎁</i><em>🪙</em><small>🌟</small></span><span class="home-tile-icon"><span class="gd-home-emoji">🎒</span></span><span class="home-tile-copy"><span class="home-tile-title">ИНВЕНТАРЬ</span><span class="home-tile-subtitle">Твои NFT и выигранные подарки</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  
-  <button class="home-tile home-tile-upgrade gd-art-tile" onclick="showTab('upgrade')" aria-label="Открыть апгрейд"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
-   <span class="tile-art upgrade-tile-art" aria-hidden="true"><span class="tile-art-orbit"></span><span class="tile-art-object">💎</span><span class="tile-art-caption">NFT EVOLUTION</span></span>
+  <button class="home-tile home-tile-rocket" onclick="showTab('rocket')" aria-label="Открыть ракету">
+   <span class="home-tile-icon"><span class="gd-home-emoji">🚀</span></span><span class="home-tile-copy"><span class="home-tile-title">РАКЕТА</span><span class="home-tile-subtitle">Поймай множитель до 10.00x</span></span><span class="home-tile-arrow">↗</span>
+  </button>
+  <button class="home-tile home-tile-upgrade" onclick="showTab('upgrade')" aria-label="Открыть апгрейд">
    <span class="home-tile-icon"><span class="gd-home-emoji">⚡</span></span><span class="home-tile-copy"><span class="home-tile-title">АПГРЕЙД</span><span class="home-tile-subtitle">Прокачивай свои подарки</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile gd-art-tile player-tile" onclick="showTab('players')" style="--tile-bg:linear-gradient(145deg,#183b62,#10182f);--tile-border:rgba(105,174,255,.28);--tile-glow:rgba(60,140,255,.42)" aria-label="Поиск игроков"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
-   <span class="tile-art players-tile-art" aria-hidden="true"><span class="tile-player-orb orb-one">✦</span><span class="tile-player-orb orb-two">◆</span><span class="tile-player-orb orb-three">●</span><span class="tile-art-caption">PLAYER NETWORK</span></span>
+  <button class="home-tile" onclick="showTab('players')" style="--tile-bg:linear-gradient(145deg,#183b62,#10182f);--tile-border:rgba(105,174,255,.28);--tile-glow:rgba(60,140,255,.42)" aria-label="Поиск игроков">
    <span class="home-tile-icon"><span class="gd-home-emoji">🔎</span></span><span class="home-tile-copy"><span class="home-tile-title">ПОИСК ИГРОКОВ</span><span class="home-tile-subtitle">Профили, ранги и достижения</span></span><span class="home-tile-arrow">↗</span>
   </button>
-  <button class="home-tile gd-art-tile" onclick="showTab('snowball')" style="--tile-bg:linear-gradient(145deg,#2c5682,#101a35);--tile-border:rgba(125,205,255,.3);--tile-glow:rgba(70,170,255,.45)" aria-label="Открыть снежный ком"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
-   <span class="tile-art" aria-hidden="true"><span class="tile-art-caption">WINTER GAME</span></span><span class="home-tile-icon"><span class="gd-home-emoji">⛄</span></span><span class="home-tile-copy"><span class="home-tile-title">СНЕЖНЫЙ КОМ</span><span class="home-tile-subtitle">Зимняя мини-игра</span></span><span class="home-tile-arrow">↗</span>
-  </button>
-  <button class="home-tile home-tile-battles" onclick="showTab('battles')" aria-label="NFT-баттлы"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
+  <button class="home-tile home-tile-battles" onclick="showTab('battles')" aria-label="NFT-баттлы">
    <span class="tile-art battle-tile-art" aria-hidden="true"><span class="battle-swords">⚔</span><span class="battle-gem">💎</span><span class="battle-spark">✦</span></span>
    <span class="home-tile-icon"><span class="gd-home-emoji">⚔️</span></span>
    <span class="home-tile-copy"><span class="home-tile-title">NFT-БАТТЛЫ</span><span class="home-tile-subtitle">Сразись за лучший дроп</span></span><span class="home-tile-arrow">↗</span>
-  </button>
-  <button class="home-tile gd-art-tile progress-tile" onclick="showTab('progress')" style="--tile-bg:linear-gradient(145deg,#6b3c9e,#241a52);--tile-border:rgba(205,166,255,.55);--tile-glow:rgba(174,112,255,.75)" aria-label="Открыть прогресс и задания"><span class="gd-live-pill"><i></i> В ИГРЕ</span>
-   <span class="tile-art progress-tile-art" aria-hidden="true"><span class="progress-cube"><i>XP</i></span><span class="progress-orbit orbit-a"></span><span class="progress-orbit orbit-b"></span><span class="progress-spark spark-a">✦</span><span class="progress-spark spark-b">✧</span><span class="tile-art-caption">LEVEL UP SYSTEM</span></span>
-   <span class="home-tile-icon"><span class="gd-home-emoji">🏆</span></span><span class="home-tile-copy"><span class="home-tile-title">ПРОГРЕСС</span><span class="home-tile-subtitle">Ежедневные задания, XP и достижения</span></span><span class="home-tile-arrow">↗</span>
   </button>
  </div>
 </section>
@@ -2296,7 +1953,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
    <div class="wheel-legend-item"><i class="legend-dot nft-dot"></i><span>Сердечко / Мишка · 15–100 ⭐</span><b>10%</b></div>
    <div class="wheel-legend-item"><i class="legend-dot rare-dot"></i><span>NFT · 101–500 ⭐</span><b>0,0000001%</b></div>
   </div>
-  <a href="https://t.me/GiftsMoneyBot_official" target="_blank" rel="noopener" class="channel-subscribe-link">📢 ПОДПИСАТЬСЯ НА КАНАЛ GIFTS DROP</a>
   <button id="spinButton" onclick="spin()">КРУТИТЬ РУЛЕТКУ ✦</button>
   <div id="message"></div>
   <div class="notice">
@@ -2448,11 +2104,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
   <h2>Заявки на пополнение</h2>
   <button class="secondary" onclick="loadRequests()">ОБНОВИТЬ ЗАЯВКИ</button>
   <div id="adminMessage"></div><div id="requests"></div>
-  <hr style="border-color:rgba(255,255,255,.08);margin:18px 0">
-  <h2>Зимние NFT-награды</h2>
-  <p class="muted">Заявки игроков за 25-й и 50-й уровни Premium-пропуска. Отмечай выдачу только после отправки подарка.</p>
-  <button class="secondary" onclick="loadWinterNftClaims()">ОБНОВИТЬ ЗИМНИЕ NFT</button>
-  <div id="winterNftAdminMessage"></div><div id="winterNftAdminClaims"></div>
  </div>
 </section>
 
@@ -2462,7 +2113,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
   <div class="gift-hero">
    <div class="section-tag">THE WORLD OF TELEGRAM GIFTS</div>
    <div class="gift-icon">🎁</div>
-   <div class="market-title">🎅 GIFTS DROP 🎄</div>
+   <div class="market-title">GIFTSDROP MARKET</div>
    <div class="market-subtitle">EXCLUSIVE TELEGRAM GIFTS</div>
    <p class="muted" style="margin-top:15px">
     Выбирай подарок, оплачивай Telegram Stars и получай его на свой аккаунт.
@@ -2506,16 +2157,40 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ИНВЕНТАРЬ</span></div>
  <div class="page-intro inventory-intro"><span class="eyebrow">YOUR TREASURE</span><h1>Твой инвентарь</h1><p>Здесь собраны выигранные NFT и подарки. Доступные NFT можно отправить на вывод. Серебро вывести нельзя.</p></div>
  <div class="inventory-summary"><span>🎒 МОИ ПРЕДМЕТЫ</span><b id="inventoryCount">—</b></div>
- <div class="card referral-reward-card" id="referralRewardCard">
-  <div class="section-tag">INVITE REWARD</div>
-  <h2>NFT за 10 друзей</h2>
-  <div id="referralRewardContent"><p class="muted">Проверяем выполнение условий…</p></div>
- </div>
  <div class="card inventory-card"><div id="inventoryItems"><p class="muted">Загружаем инвентарь…</p></div></div>
  <div class="notice">Серебро нельзя вывести. Выводятся только NFT и подарки. Вывод оформляется заявкой и подтверждается администратором после фактической отправки подарка.</div>
 </section>
 
-
+<section class="tab-page" id="tab-rocket">
+ <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ROCKET • LIVE GAME</span></div>
+ <div class="rocket-topline"><span class="rocket-live-dot"></span> ИГРА ИДЁТ <b id="rocketRoundLabel">РАУНД #001</b><span class="rocket-test-label">ТЕСТОВЫЙ РЕЖИМ</span></div>
+ <div class="rocket-stage" id="rocketStage">
+  <div class="rocket-stars"></div><div class="rocket-planet"></div>
+  <div class="rocket-cloud cloud-one"></div><div class="rocket-cloud cloud-two"></div>
+  <div class="rocket-flight-path"></div>
+  <div class="rocket-flame" id="rocketFlame">🔥</div>
+  <div class="rocket-ship" id="rocketShip">🚀</div>
+  <div class="rocket-status" id="rocketStatus">ГОТОВ К ЗАПУСКУ</div>
+  <div class="rocket-multiplier" id="rocketMultiplier">1.00<span>x</span></div>
+  <div class="rocket-stage-bottom"><span>1.01x</span><span>МАКС. 10.00x</span></div>
+ </div>
+ <div class="rocket-live-stats">
+  <div><small>ИГРОКОВ В РАУНДЕ</small><b id="rocketPlayers">12</b></div>
+  <div><small>ПОСЛЕДНИЙ КРАШ</small><b id="rocketLastCrash">2.48x</b></div>
+  <div><small>ТВОЁ СЕРЕБРО</small><b><span id="rocketDemoBalance">0</span> 🪙</b></div>
+ </div>
+ <div class="card rocket-bet-card">
+  <div class="rocket-card-heading"><div><div class="section-tag">ТВОЯ СТАВКА</div><h2>Врывайся в раунд</h2></div><span class="rocket-round-pill" id="rocketRoundPill">ОЖИДАНИЕ</span></div>
+  <div class="rocket-mode"><button type="button" class="rocket-mode-btn active" id="rocketSilverMode" onclick="setRocketMode('silver')">🪙 СЕРЕБРО</button><button type="button" class="rocket-mode-btn" id="rocketNftMode" onclick="setRocketMode('nft')">🎁 NFT</button></div>
+  <div id="rocketSilverControls"><label class="currency-input-label" for="rocketStake">РАЗМЕР СТАВКИ</label><div class="rocket-input-wrap"><input id="rocketStake" type="number" min="1" max="1000" value="50"><span>🪙</span></div><div class="rocket-quick-bets"><button type="button" onclick="setRocketStake(25)">25</button><button type="button" onclick="setRocketStake(50)">50</button><button type="button" onclick="setRocketStake(100)">100</button><button type="button" onclick="setRocketStake(250)">250</button></div></div>
+  <div id="rocketNftControls" hidden><label class="currency-input-label" for="rocketNftSelect">ВЫБЕРИ NFT ДЛЯ СТАВКИ</label><select id="rocketNftSelect"><option value="">Загрузка инвентаря…</option></select><p class="rocket-hint">При краше NFT теряется. При успешном выводе стоимость NFT начисляется серебром.</p></div>
+  <div class="rocket-actions"><button type="button" id="rocketLaunchButton" onclick="launchRocket()">🚀 ПОСТАВИТЬ И ВОЙТИ</button><button type="button" id="rocketCashoutButton" onclick="cashoutRocket()" disabled>ЗАБРАТЬ ВЫИГРЫШ</button></div>
+  <div class="rocket-result" id="rocketResult">Выбери ставку и заходи в следующий раунд.</div>
+  <div class="rocket-test-note">Ставка списывается с баланса сразу. При краше ставка сгорает; при выводе выигрыш начисляется на баланс.</div>
+ </div>
+ <div class="card rocket-players-card"><div class="rocket-list-head"><h2>УЧАСТНИКИ РАУНДА</h2><span>LIVE</span></div><div id="rocketPlayerList"></div></div>
+ <div class="rocket-history"><div class="rocket-list-head"><h2>ПОСЛЕДНИЕ РАУНДЫ</h2><span>HISTORY</span></div><div id="rocketHistory"></div></div>
+</section>
 
 <section class="tab-page" id="tab-upgrade">
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>UPGRADE • WORKSHOP</span></div>
@@ -2534,64 +2209,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#252b50 0%,#141a31 48%,#0d1224
  <div class="upgrade-test-note">Демонстрационный режим. До подключения серверной проверки вероятности и транзакций реальные NFT и серебро не участвуют.</div>
 </section>
 
-<section class="tab-page" id="tab-progress">
- <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ПРОГРЕСС</span></div>
- <div class="page-intro"><span class="eyebrow">GIFTDROP CORE</span><h1>Твой прогресс</h1><p>Выполняй задания, получай опыт и открывай достижения. Прогресс сохраняется в аккаунте.</p></div>
- <div class="card gd-core-summary">
-  <div class="section-tag">LIFETIME EXPERIENCE</div>
-  <div class="gd-core-xp"><strong id="coreLevel">УРОВЕНЬ 1</strong><span id="coreXp">0 XP</span></div>
-  <div class="level-progress"><div class="level-progress-fill" id="coreLevelProgress"></div></div>
-  <p class="muted" id="coreXpNext">Загружаем прогресс…</p>
- </div>
- <div class="card"><div class="section-tag">RECENT EXPERIENCE</div><h2>История опыта</h2><div id="coreXpHistory"><p class="muted">Загружаем историю…</p></div></div>
- <div class="card"><div class="section-tag">DAILY + WEEKLY</div><h2>Задания</h2><div id="coreMissionList"><p class="muted">Загружаем задания…</p></div></div>
- <div class="card"><div class="section-tag">MILESTONES</div><h2>Достижения</h2><div id="coreAchievementList"><p class="muted">Загружаем достижения…</p></div></div>
-<section class="gd-winter-panel" id="gdWinterPass">
-  <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ПРОПУСК</small><h3>❄ NEW YEAR PASS</h3></div><b>50 LVL</b></div>
-  <div class="gd-pass-track"><div class="gd-pass-track-fill" id="gdPassProgress"></div></div>
-  <div class="gd-pass-meta"><span>Твой уровень: <b id="gdPassLevel">1</b> / 50</span><span id="gdPassXp">0 XP</span></div>
-  <div class="gd-pass-rewards"><div><strong>БЕСПЛАТНО</strong><span>Серебро · прокрутки · NFT</span></div><div class="premium"><strong>PREMIUM · 150 ⭐</strong><span id="gdWinterPremiumState">Дополнительная линия наград</span><button class="gd-winter-premium-button" id="gdWinterPremiumButton" onclick="buyWinterPremium()">ОТКРЫТЬ PREMIUM · 150 ⭐</button></div><div class="gd-pass-reward-list" id="gdPassRewardList"><div class="gd-winter-note">Загружаем награды 50 уровней…</div></div></div>
-  <div class="gd-winter-note">Оплата проходит через Telegram Stars. Premium откроется только после подтверждения успешного платежа ботом.</div>
- </section>
-<section class="tab-page" id="tab-snowball">
- <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>СНЕЖНЫЙ КОМ</span></div>
- <div class="page-intro"><span class="eyebrow">GIFTSDROP • WINTER GAME</span><h1>Снежный ком</h1><p>Отдельная зимняя мини-игра.</p></div>
- <section class="gd-winter-panel gd-snowball-panel">
-  <div class="gd-winter-panel-head"><div><small>ЗИМНЯЯ МИНИ-ИГРА</small><h3>⛄ СНЕЖНЫЙ КОМ</h3></div><b>×10 MAX</b></div>
-  <p class="gd-winter-copy">Краш случайный: может упасть уже на ×1.10, иногда дойти до ×5 и выше. Максимальный множитель — ×10. Успей сохранить шар до краша.</p>
-  <div class="gd-snowball-stage"><div class="gd-snowball-orbit"></div><div class="gd-snowball-art" id="gdSnowballArt">☃️</div><div class="gd-snowball-multiplier" id="gdSnowballMultiplier">×1.00</div><small id="gdSnowballStatus">ГОТОВ К ИГРЕ</small></div>
-  <label class="gd-stake-label" for="gdSnowballStake">СТАВКА · СЕРЕБРО</label>
-  <input id="gdSnowballStake" type="number" min="1" max="100000" step="1" value="10">
-  <div class="gd-snowball-balance">Баланс: <b id="gdSnowballBalance">—</b> серебра</div>
-  <button id="gdSnowballStart" onclick="startWinterSnowball()">СОБРАТЬ СНЕЖНЫЙ КОМ</button>
-  <button id="gdSnowballCashout" class="gd-snowball-save" onclick="cashoutWinterSnowball()" disabled>СОХРАНИТЬ ШАР</button>
-  <div class="gd-winter-note">Если ком разрушится — ставка сгорает. Если успеешь сохранить шар — получишь ставку × текущий множитель.</div>
-  <div id="gdSnowballMessage" role="status"></div>
- </section>
-</section>
-
-<section class="gd-winter-panel">
-  <div class="gd-winter-panel-head"><div><small>ТВОИ РЕЗУЛЬТАТЫ</small><h3>🏅 ДОСТИЖЕНИЯ СЕЗОНА</h3></div><b id="gdWinterAchievementCount">0 / 6</b></div>
-  <div class="gd-winter-task-list" id="gdWinterAchievements"><div class="gd-winter-note">Загружаем достижения…</div></div>
- </section>
-<section class="gd-winter-panel">
-  <div class="gd-winter-panel-head"><div><small>СОРЕВНОВАНИЕ</small><h3>🏆 ЗИМНИЙ РЕЙТИНГ</h3></div><b>TOP 20</b></div>
-  <div class="gd-winter-note" id="gdWinterMyRank">Загружаем твоё место…</div>
-  <div class="gd-winter-task-list" id="gdWinterLeaderboard"><div class="gd-winter-note">Загружаем рейтинг…</div></div>
- </section>
-</section>
-
 <div class="footer">GIFTSDROP MARKET • PREMIUM EXPERIENCE</div>
-
-<div class="gd-holiday-overlay" id="gdHolidayGreeting" aria-hidden="true" onclick="if(event.target===this)gdCloseHolidayGreeting()">
- <div class="gd-holiday-card" role="dialog" aria-modal="true" aria-labelledby="gdHolidayGreetingTitle">
-  <button class="gd-holiday-close" type="button" onclick="gdCloseHolidayGreeting()" aria-label="Закрыть">×</button>
-  <div class="gd-holiday-card-art" aria-hidden="true">✨🎄✨</div>
-  <h2 id="gdHolidayGreetingTitle">С Новым годом!</h2>
-  <p>Пусть новый год принесёт удачу, яркие победы и побольше подарков в GiftsDrop! ❤️</p>
- </div>
-</div>
-
 
 
 
@@ -2600,58 +2218,7 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-let gdSubscriptionWasBlocked = false;
-
-async function checkGiftsDropSubscription() {
- const status=document.getElementById('gdSubscriptionStatus');
- const button=document.getElementById('gdSubscriptionCheckButton');
- if(button)button.disabled=true;
- if(status)status.textContent='Проверяем подписку через Telegram…';
- try {
-  if(!tg.initData)throw new Error('Открой сайт через кнопку в Telegram-боте GiftsDrop.');
-  const response=await fetch('/api/me/channel-status',{
-   method:'GET',
-   headers:{'X-Telegram-Init-Data':tg.initData},
-   cache:'no-store'
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||'Не удалось проверить подписку.');
-  if(!data.subscribed){
-   gdSubscriptionWasBlocked=true;
-   document.body.classList.remove('gd-subscription-checking');
-   document.body.classList.add('gd-subscription-locked');
-   if(status)status.textContent='Подписка не найдена. Подпишись на канал и проверь ещё раз.';
-   return false;
-  }
-  document.body.classList.remove('gd-subscription-checking','gd-subscription-locked');
-  if(status)status.textContent='Подписка подтверждена!';
-  if(gdSubscriptionWasBlocked){window.location.reload();return true;}
-  return true;
- } catch(error) {
-  gdSubscriptionWasBlocked=true;
-  document.body.classList.remove('gd-subscription-checking');
-  document.body.classList.add('gd-subscription-locked');
-  if(status)status.textContent=error.message||'Проверка временно недоступна. Попробуй ещё раз.';
-  return false;
- } finally {
-  if(button)button.disabled=false;
- }
-}
-
-function openGiftsDropChannel(event) {
- if(event)event.preventDefault();
- if(tg.openTelegramLink)tg.openTelegramLink('https://t.me/GiftsMoneyBot_official');
- else window.location.href='https://t.me/GiftsMoneyBot_official';
-}
-
-
-checkGiftsDropSubscription();
-document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible')checkGiftsDropSubscription();
-});
-
-
-function initHomeProfileTile() {
+async function initHomeProfileTile() {
  const tile=document.getElementById('homeProfileArt');
  if(!tile)return;
  const user=tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user:{};
@@ -2661,6 +2228,18 @@ function initHomeProfileTile() {
  fallback.textContent=(user.first_name||'👤').slice(0,1).toUpperCase();
  tile.appendChild(fallback);
  const name=document.createElement('span');name.className='profile-tile-name';name.textContent=displayName;tile.appendChild(name);
+ if(user.photo_url){
+  const img=document.createElement('img');img.src=user.photo_url;img.alt='Аватар пользователя';img.loading='eager';
+  img.onerror=()=>img.remove();tile.replaceChild(img,fallback);
+ }else{
+  try{
+   const avatar=await api('/api/me/avatar');
+   if(avatar.photo_url){
+    const img=document.createElement('img');img.src=avatar.photo_url;img.alt='Аватар пользователя';img.loading='eager';
+    img.onerror=()=>img.remove();tile.replaceChild(img,fallback);
+   }
+  }catch(error){console.warn('Не удалось загрузить аватар Telegram:',error);}
+ }
 }
 initHomeProfileTile();
 
@@ -2725,8 +2304,8 @@ async function loadRecentWins() {
    return;
   }
 
-  // Случайные анонимные псевдонимы: реальные выигрыши, но не реальные Telegram-ники.
-  const nickRoots=['NeonFox','LunaByte','PixelWolf','StarNinja','MangoCat','CyberBee','Frosty','RubyFox','SkyDrop','NovaKid','TurboBear','MiniBoss','GhostPlay','LuckyRay','VioletX','KiraMoon','DarkPixel','SunnyFox','BlueComet','FirePanda','Cloudy','MegaMew','NightOwl','GoldRush','TinyTiger','EchoStar','Minty','ZeroCool','PinkStorm','CosmoCat','RapidFox','IceNova','Dreamer','WildBerry','ByteKing','MoonDust','Лисёнок','Снежок','Котик','Мишка','Искорка','Ракета','Туман','Волк','Звёздный','Панда','Сахарок','Ночной','Илья','Макс','Даня','Артём','Кирилл','Маша','Соня','Лёва','Тимур','Егор','Вика','Луна','Тигр','Бублик','Капля','Рысь','Феникс','Мята','Шторм'];
+  // Это случайные анонимные псевдонимы для приватности, не реальные Telegram-ники.
+  const nickRoots=['NeonFox','LunaByte','PixelWolf','StarNinja','MangoCat','CyberBee','Frosty','RubyFox','SkyDrop','NovaKid','TurboBear','MiniBoss','GhostPlay','LuckyRay','VioletX','KiraMoon','DarkPixel','SunnyFox','BlueComet','FirePanda','Cloudy','MegaMew','NightOwl','GoldRush','TinyTiger','EchoStar','Minty','ZeroCool','PinkStorm','CosmoCat','RapidFox','IceNova','Dreamer','WildBerry','ByteKing','MoonDust'];
   const palettes=[
    'linear-gradient(135deg,#ffcf5a,#ff72b6)','linear-gradient(135deg,#74e5ff,#8d83ff)',
    'linear-gradient(135deg,#9ef0bd,#42b8a5)','linear-gradient(135deg,#ff9d76,#ffcf5a)',
@@ -2742,7 +2321,7 @@ async function loadRecentWins() {
     chip.className='win-chip';
     const avatar=document.createElement('span');
     avatar.className='win-avatar';
-    const nick=nickRoots[index] || ('Игрок'+String(1000+Math.floor(Math.random()*8999)));
+    const nick=nickRoots[index%nickRoots.length]+(index>=nickRoots.length?String(Math.floor(index/nickRoots.length)+1):'');
     avatar.textContent=nick.slice(0,2).toUpperCase();
     avatar.style.background=palettes[index%palettes.length];
 
@@ -2773,7 +2352,7 @@ async function loadRecentWins() {
   track.append(...Array.from(duplicate.children));
   // Держим скорость движения примерно одинаковой при разном числе карточек.
   const halfWidth=track.scrollWidth/2;
-  track.style.animationDuration=Math.max(28,halfWidth/72)+'s';
+  track.style.animationDuration=Math.max(14,halfWidth/135)+'s';
   track.style.animation='none';
   void track.offsetWidth;
   track.style.animation='';
@@ -2789,7 +2368,7 @@ async function loadRecentWins() {
 
 let gdTabTransitionTimer = null;
 function showTab(name) {
- const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','upgrade','players','battles','progress','tasks','snowball'];
+ const tabs = ['spin','prizes','friends','gifts','balance','profile','inventory','rocket','upgrade','players','battles','tasks'];
  const pages = [document.getElementById('tab-home'), ...tabs.map(tab=>document.getElementById('tab-'+tab))].filter(Boolean);
  const targetId = 'tab-'+name;
  const target = document.getElementById(targetId);
@@ -2811,12 +2390,11 @@ function showTab(name) {
  },440);
  if(name==='home'){animateHomeBalanceTile();return;}
  if(name==='battles') loadNftBattles();
- if(name==='snowball') refreshWinterSnowball();
-  if(name==='progress') loadCore();
  if(name==='friends') loadReferrals();
  if(name==='balance') loadAccount();
  if(name==='profile') loadProfile();
  if(name==='inventory') loadInventory();
+ if(name==='rocket') {loadRocketInventory();refreshRocketState();}
  if(name==='upgrade') loadUpgradeData();
  if(name==='gifts') {
   loadGiftCatalog();
@@ -2847,105 +2425,6 @@ function openHelp() {
  tg.openTelegramLink('https://t.me/traptrap4');
 }
 
-async function loadCore(){
- const missions=document.getElementById('coreMissionList'),achievements=document.getElementById('coreAchievementList');
- if(!missions||!achievements)return;
- missions.replaceChildren();achievements.replaceChildren();
- try{
-  const [account,core]=await Promise.all([api('/api/me'),api('/api/core')]);
-  document.getElementById('coreLevel').textContent='УРОВЕНЬ '+(account.level||1);
-  document.getElementById('coreXp').textContent=Number(core.xp||0).toLocaleString('ru-RU')+' XP';
-  const progress=Math.max(0,Math.min(100,Number(account.xp_progress||0)/Math.max(1,Number(account.xp_required||100))*100));
-  document.getElementById('coreLevelProgress').style.width=progress+'%';
-  document.getElementById('coreXpNext').textContent='До следующего уровня: '+Number(account.xp_to_next||0).toLocaleString('ru-RU')+' XP';
-  const history=document.getElementById('coreXpHistory');
-  if(history){
-   history.replaceChildren();
-   const sourceNames={welcome:'Регистрация',daily_visit:'Ежедневный вход',spin:'Прокрутка',nft_battle:'NFT-батл',mission:'Задание',achievement:'Достижение'};
-   const entries=Array.isArray(core.recent_xp)?core.recent_xp:[];
-   if(!entries.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Начисления опыта появятся здесь.';history.appendChild(empty);}
-   entries.forEach(entry=>{
-    const row=document.createElement('div');row.className='gd-core-item-head';
-    row.style.padding='10px 0';row.style.borderBottom='1px solid rgba(255,255,255,.08)';
-    const label=document.createElement('span');label.textContent=sourceNames[entry.source_type]||'Опыт GiftsDrop';
-    const amount=document.createElement('b');amount.textContent='+'+Number(entry.amount||0).toLocaleString('ru-RU')+' XP';
-    row.append(label,amount);history.appendChild(row);
-   });
-  }
-  const addEmpty=(parent,text)=>{const p=document.createElement('p');p.className='gd-core-empty';p.textContent=text;parent.appendChild(p);};
-  const makeItem=(title,description,reward,progressValue,target,status,claim)=>{
-   const item=document.createElement('div');item.className='gd-core-item';
-   const head=document.createElement('div');head.className='gd-core-item-head';
-   const name=document.createElement('b');name.textContent=title;head.appendChild(name);
-   const rewardText=document.createElement('small');rewardText.textContent='+'+reward+' XP';head.appendChild(rewardText);item.appendChild(head);
-   const copy=document.createElement('p');copy.textContent=description;item.appendChild(copy);
-   const track=document.createElement('div');track.className='gd-core-track';const fill=document.createElement('span');
-   fill.style.width=Math.min(100,Math.max(0,progressValue/Math.max(1,target)*100))+'%';track.appendChild(fill);item.appendChild(track);
-   const count=document.createElement('p');count.textContent=progressValue+' / '+target;count.style.margin='6px 0 0';item.appendChild(count);
-   if(status){const state=document.createElement('span');state.className='gd-core-status';state.textContent=status;item.appendChild(state);}
-   if(claim){const button=document.createElement('button');button.type='button';button.textContent='ЗАБРАТЬ НАГРАДУ';button.onclick=claim;item.appendChild(button);}
-   return item;
-  };
-  if(!core.missions||!core.missions.length)addEmpty(missions,'Пока нет активных заданий.');
-  else{
-   const daily=document.createElement('div');daily.className='section-tag';daily.textContent='ЕЖЕДНЕВНЫЕ';missions.appendChild(daily);
-   core.missions.filter(x=>x.cadence==='daily').forEach(m=>{
-    const done=!!m.completed_at,claimed=!!m.claimed_at;
-    missions.appendChild(makeItem(m.title,m.description,m.xp_reward,m.progress,m.target_count,claimed?'НАГРАДА ПОЛУЧЕНА':done?'ВЫПОЛНЕНО':'В ПРОЦЕССЕ',done&&!claimed?async()=>{try{await api('/api/missions/'+m.id+'/claim',{method:'POST',body:'{}'});await loadCore();}catch(e){tg.showAlert(e.message);}}:null));
-   });
-   const weekly=document.createElement('div');weekly.className='section-tag';weekly.style.marginTop='18px';weekly.textContent='ЕЖЕНЕДЕЛЬНЫЕ';missions.appendChild(weekly);
-   core.missions.filter(x=>x.cadence==='weekly').forEach(m=>{
-    const done=!!m.completed_at,claimed=!!m.claimed_at;
-    missions.appendChild(makeItem(m.title,m.description,m.xp_reward,m.progress,m.target_count,claimed?'НАГРАДА ПОЛУЧЕНА':done?'ВЫПОЛНЕНО':'В ПРОЦЕССЕ',done&&!claimed?async()=>{try{await api('/api/missions/'+m.id+'/claim',{method:'POST',body:'{}'});await loadCore();}catch(e){tg.showAlert(e.message);}}:null));
-   });
-  }
-  if(!core.achievements||!core.achievements.length)addEmpty(achievements,'Достижения скоро появятся.');
-  else core.achievements.forEach(a=>{
-   const unlocked=!!a.unlocked_at,claimed=!!a.claimed_at;
-   achievements.appendChild(makeItem(a.title,a.description,a.xp_reward,a.progress,a.target_count,claimed?'НАГРАДА ПОЛУЧЕНА':unlocked?'ДОСТИЖЕНИЕ ОТКРЫТО':'ЕЩЁ НЕ ОТКРЫТО',unlocked&&!claimed?async()=>{try{await api('/api/achievements/'+a.achievement_id+'/claim',{method:'POST',body:'{}'});await loadCore();}catch(e){tg.showAlert(e.message);}}:null));
-  });
- }catch(error){addCoreError(missions,achievements,error.message);}
-}
-function addCoreError(missions,achievements,message){
- [missions,achievements].forEach(el=>{el.replaceChildren();const p=document.createElement('p');p.className='gd-core-empty';p.textContent='Не удалось загрузить данные. '+message;el.appendChild(p);});
-}
-
-function renderReferralReward(reward) {
- const host=document.getElementById('referralRewardContent');
- if(!host)return;
- const data=reward&&typeof reward==='object'?reward:{};
- const qualified=Math.max(0,Math.min(10,Number(data.qualified_count)||0));
- const unlocked=data.unlocked===true&&qualified>=10;
- host.replaceChildren();
-
- const layout=document.createElement('div');layout.className='referral-reward-layout';
- const art=document.createElement('div');art.className='referral-reward-art'+(unlocked?'':' is-locked');
- art.textContent='🐸';
- const copy=document.createElement('div');copy.className='referral-reward-copy';
- const status=document.createElement('span');
- status.className='referral-reward-status'+(unlocked?' is-ready':'');
- status.textContent=unlocked?'НАГРАДА ДОСТУПНА':'ЗАБЛОКИРОВАНО';
- const name=document.createElement('b');name.className='inventory-name';name.textContent=String(data.gift_name||'Big Years');
- const value=document.createElement('span');value.className='inventory-meta';value.textContent=(Number(data.gift_stars)||380)+' ⭐ · Telegram NFT';
- const count=document.createElement('div');count.className='referral-reward-count';count.textContent=qualified+'/10 друзей выполнили условия';
- const progress=document.createElement('div');progress.className='referral-reward-progress';
- const fill=document.createElement('span');fill.style.width=(qualified*10)+'%';progress.appendChild(fill);
- copy.append(status,name,value,count,progress);
- layout.append(art,copy);
- host.appendChild(layout);
-
- const note=document.createElement('p');note.className='referral-reward-note';
- note.textContent=unlocked
-  ?'Все условия выполнены. NFT будет выдан администратором вручную.'
-  :'Пригласи 10 уникальных друзей. Каждый должен перейти по твоей ссылке, подписаться на @GiftsMoneyBot_official и прокрутить рулетку хотя бы один раз.';
- host.appendChild(note);
- if(data.verification_error===true){
-  const warning=document.createElement('p');warning.className='referral-reward-note';
-  warning.textContent='Telegram временно не ответил на часть проверок подписки. Обнови инвентарь чуть позже.';
-  host.appendChild(warning);
- }
-}
-
 async function loadInventory() {
  const container=document.getElementById('inventoryItems');
  const count=document.getElementById('inventoryCount');
@@ -2954,22 +2433,29 @@ async function loadInventory() {
  try {
   const data=await api('/api/me/inventory');
   const items=Array.isArray(data.items)?data.items:[];
-  renderReferralReward(data.referral_reward);
   count.textContent=String(items.length);
   if(!items.length) {
    const empty=document.createElement('p');empty.className='muted';
-   empty.textContent='Пока здесь нет выигранных NFT. Карточка награды за друзей отображается выше.';
+   empty.textContent='Пока здесь пусто. Выигранные NFT появятся здесь.';
    container.appendChild(empty);return;
   }
   const grid=document.createElement('div');grid.className='inventory-grid';
   items.forEach(itemData=>{
    const item=document.createElement('article');item.className='inventory-item';
    const art=document.createElement('div');art.className='inventory-art';
-   art.textContent='🎁'; const name=document.createElement('b');name.className='inventory-name';name.textContent=String(itemData.prize_name||'NFT-подарок');
+   const url=typeof itemData.prize_image_url==='string'?itemData.prize_image_url:'';
+   try {
+    const parsed=new URL(url,window.location.origin);
+    if(parsed.protocol==='https:'||parsed.protocol==='http:') {
+     const img=document.createElement('img');img.src=parsed.href;img.alt=String(itemData.prize_name||'NFT-подарок');img.loading='lazy';
+     img.onerror=()=>{img.remove();art.textContent='🎁';};art.appendChild(img);
+    } else art.textContent='🎁';
+   } catch {art.textContent='🎁';}
+   const name=document.createElement('b');name.className='inventory-name';name.textContent=String(itemData.prize_name||'NFT-подарок');
    const meta=document.createElement('span');meta.className='inventory-meta';
    meta.textContent=(Number(itemData.prize_stars)>0?Number(itemData.prize_stars)+' ⭐ · ':'')+(itemData.created_at?new Date(itemData.created_at).toLocaleDateString('ru-RU'):'');
    const status=document.createElement('span');status.className='inventory-status';
-   status.textContent=itemData.status==='withdraw_pending'?'ЗАЯВКА НА ВЫВОД':'В ИНВЕНТАРЕ';
+   status.textContent=itemData.status==='withdraw_pending'?'ЗАЯВКА НА ВЫВОД': 'В ИНВЕНТАРЕ';
    item.append(art,name,meta,status);
    if(itemData.status==='owned') {
     const withdraw=document.createElement('button');
@@ -2990,14 +2476,11 @@ async function loadInventory() {
   });
   container.appendChild(grid);
  } catch(error) {
-  count.textContent='—';
-  const failed=document.createElement('p');failed.className='muted';
-  failed.textContent='Не удалось загрузить инвентарь. Открой раздел позже.';
-  container.appendChild(failed);
-  const reward=document.getElementById('referralRewardContent');
-  if(reward)reward.textContent='Не удалось проверить награду. Попробуй обновить инвентарь позже.';
+  count.textContent='—';const failed=document.createElement('p');failed.className='muted';
+  failed.textContent='Не удалось загрузить инвентарь. Открой раздел позже.';container.appendChild(failed);
  }
 }
+
 async function loadProfile() {
  try {
   const user = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : {};
@@ -3006,7 +2489,11 @@ async function loadProfile() {
   document.getElementById('profileUsername').textContent=user.username?'@'+user.username:'Аккаунт Telegram';
   const avatar=document.getElementById('profileAvatar');
   initHomeProfileTile();
-   const [data]=await Promise.all([
+  if(user.photo_url) {
+   avatar.innerHTML='';
+   const img=document.createElement('img'); img.src=user.photo_url; img.alt='Аватар Telegram'; avatar.appendChild(img);
+  }
+  const [data]=await Promise.all([
    api('/api/me'),
    loadProfileWinHistory()
   ]);
@@ -3145,7 +2632,22 @@ async function loadProfileWinHistory() {
    item.className='profile-win-item';
    const art=document.createElement('div');
    art.className='profile-win-art';
-   art.textContent=win.prize_type==='rare'?'💎':win.prize_type==='unusual'?'💜':'🎁';
+   const imageUrl=typeof win.prize_image_url==='string'?win.prize_image_url:'';
+   let safeImageUrl='';
+   try {
+    const parsed=new URL(imageUrl,window.location.origin);
+    if(parsed.protocol==='https:'||parsed.protocol==='http:')safeImageUrl=parsed.href;
+   } catch {}
+   if(safeImageUrl) {
+    const img=document.createElement('img');
+    img.src=safeImageUrl;
+    img.alt=String(win.prize_name||'NFT-подарок');
+    img.loading='lazy';
+    img.onerror=()=>{img.remove();art.textContent=win.prize_type==='rare'?'💎':win.prize_type==='unusual'?'💜':'🎁';};
+    art.appendChild(img);
+   } else {
+    art.textContent=win.prize_type==='rare'?'💎':win.prize_type==='unusual'?'💜':'🎁';
+   }
    const details=document.createElement('div');
    details.className='profile-win-details';
    const name=document.createElement('b');
@@ -3177,12 +2679,6 @@ async function api(url, options={}) {
   }
  });
  const data = await response.json().catch(()=>({}));
- if(response.status===403&&data.subscription_required){
-  gdSubscriptionWasBlocked=true;
-  document.body.classList.add('gd-subscription-locked');
-  const gateStatus=document.getElementById('gdSubscriptionStatus');
-  if(gateStatus)gateStatus.textContent='Подписка не найдена. Подпишись на канал и проверь ещё раз.';
- }
  if(!response.ok) throw new Error(data.error||'Ошибка сервера');
  return data;
 }
@@ -3203,15 +2699,6 @@ async function loadAccount() {
   document.getElementById('silverBalance').textContent=data.silver;
   document.getElementById('spinsBalance').textContent=data.free_spins;
   referralLink=data.referral_link || '';
-  loadWinterTasks();refreshWinterPremium();loadWinterPassRewards();
-  const winterXp=Number(data.xp||0);
-  const winterLevel=Math.min(50,Math.floor(winterXp/100)+1);
-  const winterLevelEl=document.getElementById('gdPassLevel');
-  const winterFill=document.getElementById('gdPassProgress');
-  const winterXpEl=document.getElementById('gdPassXp');
-  if(winterLevelEl)winterLevelEl.textContent=winterLevel;
-  if(winterFill)winterFill.style.width=((winterLevel-1)/49*100)+'%';
-  if(winterXpEl)winterXpEl.textContent=winterXp.toLocaleString('ru-RU')+' XP';
   document.getElementById('refCount').textContent=data.referral_count ?? 0;
   document.getElementById('refProgress').style.width=((data.progress||0)*10)+'%';
   document.getElementById('refProgressText').textContent=
@@ -3306,7 +2793,10 @@ async function buildRoulette(result,winningGift=null) {
  const viewport=track.parentElement;
  const catalog=await getRouletteCatalog();
  const rare=catalog.filter(p=>Number(p.stars)>=101&&Number(p.stars)<=500).map(rouletteGiftCard);
- const pools={ordinary:ORDINARY_NFT_GIFTS,rare};
+ const pools={
+  ordinary:ORDINARY_NFT_GIFTS,
+  rare
+ };
  const labels={none:'Без выигрыша',ordinary:'Сердечко / Мишка',rare:'NFT до 500 ⭐'};
  const targetIndex=25;
  const allGifts=[...pools.ordinary,...pools.rare];
@@ -3325,7 +2815,16 @@ async function buildRoulette(result,winningGift=null) {
   card.className='roulette-item';
   const art=document.createElement('div');
   art.className='roulette-item-art';
-  art.textContent=gift?gift.emoji:'🫧';
+  if(gift&&gift.image_url) {
+   const img=document.createElement('img');
+   img.src=gift.image_url;
+   img.alt=gift.name;
+   img.loading='eager';
+   img.onerror=()=>{img.remove();art.textContent=gift.emoji||'🎁';};
+   art.appendChild(img);
+  } else {
+   art.textContent=gift?gift.emoji:'🫧';
+  }
   const name=document.createElement('b');
   name.textContent=gift?gift.name:'Без выигрыша';
   const sub=document.createElement('small');
@@ -3475,8 +2974,7 @@ async function checkAdmin() {
    loadRequests(),
    loadPrizeClaims(),
    loadWithdrawalRequests(),
-   loadGiftAdminOrders(),
-   loadWinterNftClaims()
+   loadGiftAdminOrders()
   ]);
  } catch(error) {
   document.getElementById('adminPanel').style.display='none';
@@ -3504,7 +3002,11 @@ async function loadWithdrawalRequests() {
     '\nСтоимость: '+(request.prize_stars||'—')+' ⭐'+
     '\nЗаявка: '+new Date(request.created_at).toLocaleString('ru-RU');
    card.append(title,info);
-    const complete=document.createElement('button');complete.textContent='ПОДАРОК ОТПРАВЛЕН';
+   if(request.prize_image_url){
+    const img=document.createElement('img');img.src=request.prize_image_url;img.alt=request.prize_name||'NFT';
+    img.style.cssText='width:72px;height:72px;object-fit:contain;display:block;margin:8px 0';card.append(img);
+   }
+   const complete=document.createElement('button');complete.textContent='ПОДАРОК ОТПРАВЛЕН';
    complete.onclick=()=>processWithdrawal(request.id,'complete',complete);
    const reject=document.createElement('button');reject.className='secondary';reject.textContent='ОТКЛОНИТЬ';
    reject.onclick=()=>processWithdrawal(request.id,'reject',reject);
@@ -3549,7 +3051,13 @@ async function loadPrizeClaims() {
     '\nСтоимость: '+(claim.prize_stars||'—')+' ⭐'+
     '\nСтатус: '+(claim.status==='pending'?'ОЖИДАЕТ ВЫДАЧИ':'ВЫДАН');
    item.append(title,info);
-    if(claim.status==='pending'){
+   if(claim.prize_image_url){
+    const image=document.createElement('img');
+    image.src=claim.prize_image_url;image.alt=claim.prize_name||'NFT';
+    image.style.cssText='width:76px;height:76px;object-fit:contain;display:block;margin:8px 0';
+    item.append(image);
+   }
+   if(claim.status==='pending'){
     const done=document.createElement('button');
     done.textContent='ОТМЕТИТЬ КАК ВЫДАННЫЙ';
     done.onclick=()=>completePrizeClaim(claim.id,done);
@@ -3642,7 +3150,21 @@ async function loadGiftCatalog() {
    const art=document.createElement('div');
 art.className='gift-art';
 
-art.textContent = product.emoji || '🎁'; const name=document.createElement('div');
+if (product.image_url) {
+  const img = document.createElement('img');
+  img.src = product.image_url;
+  img.alt = product.name;
+  img.loading = 'lazy';
+  img.onerror = () => {
+    img.remove();
+    art.textContent = product.emoji || '🎁';
+  };
+  art.appendChild(img);
+} else {
+  art.textContent = product.emoji || '🎁';
+}
+
+   const name=document.createElement('div');
    name.className='gift-name';
    name.textContent=product.name;
 
@@ -3803,11 +3325,133 @@ async function completeGiftOrder(id,button) {
 }
 
 
-let upgradeInventory=[],upgradeCatalog=[],upgradeSource=null,upgradeTarget=null,upgradeBusy=false;
-
 loadAccount();
 loadGiftCatalog();
-// Give players a wider entry window and avoid hammering the database every 650 ms.
+refreshRocketState();
+setInterval(()=>{if(document.getElementById('tab-rocket')?.classList.contains('active'))refreshRocketState();},650);
+
+
+// Rocket: authoritative rounds, balance and settlement are handled by the server.
+let rocketMode='silver',rocketRunning=false,rocketInterval=null,rocketMultiplier=1,rocketStake=0,rocketBetKind='silver',rocketRound=0,rocketBalance=0,rocketCurrentBet=null,rocketStartedAt=0,rocketStateBusy=false;
+let upgradeInventory=[],upgradeCatalog=[],upgradeSource=null,upgradeTarget=null,upgradeBusy=false;
+let rocketHistoryValues=[];
+function setRocketMode(mode){
+ rocketMode=mode;
+ document.getElementById('rocketSilverMode').classList.toggle('active',mode==='silver');
+ document.getElementById('rocketNftMode').classList.toggle('active',mode==='nft');
+ document.getElementById('rocketSilverControls').hidden=mode!=='silver';
+ document.getElementById('rocketNftControls').hidden=mode!=='nft';
+ document.getElementById('rocketResult').textContent=mode==='silver'?'Ставка будет списана с твоего реального баланса серебра.':'NFT будет заблокирован ставкой и сгорит при краше.';
+}
+function setRocketStake(value){document.getElementById('rocketStake').value=value;}
+function renderRocketPlayers(players=[]){
+ const host=document.getElementById('rocketPlayerList');if(!host)return;host.replaceChildren();
+ players.forEach(row=>{
+  const el=document.createElement('div');el.className='rocket-player-row';
+  const nameText=String(row.name||'Игрок');
+  const avatar=document.createElement('span');avatar.className='rocket-player-avatar';avatar.textContent=nameText.slice(0,2).toUpperCase();
+  const name=document.createElement('span');name.className='rocket-player-name';name.textContent=nameText;
+  const bet=document.createElement('span');bet.className='rocket-player-bet';bet.textContent=(row.kind==='nft'?'NFT ':'')+Number(row.amount||0)+' 🪙';
+  const state=document.createElement('span');state.className='rocket-player-state';state.textContent=row.status==='cashed_out'?'ЗАБРАЛ '+Number(row.multiplier||0).toFixed(2)+'x':row.status==='crashed'?'СГОРЕЛА':'В ИГРЕ';
+  el.append(avatar,name,bet,state);host.appendChild(el);
+ });
+ if(!players.length)host.textContent='Пока никто не вошёл в раунд.';
+}
+function renderRocketHistory(){
+ const host=document.getElementById('rocketHistory');if(!host)return;host.replaceChildren();
+ rocketHistoryValues.slice(0,7).forEach((row,i)=>{const el=document.createElement('div');el.className='rocket-history-row'+(row.crash<1.5?' crash-low':'');const left=document.createElement('span');left.textContent='РАУНД #'+row.id;const right=document.createElement('b');right.textContent=Number(row.crash).toFixed(2)+'x';el.append(left,right);host.appendChild(el);});
+ if(!rocketHistoryValues.length)host.textContent='История появится после первого завершённого раунда.';
+}
+async function loadRocketInventory(){
+ const select=document.getElementById('rocketNftSelect');if(!select)return;
+ select.innerHTML='<option value="">Загрузка инвентаря…</option>';
+ try{
+  const data=await api('/api/me/inventory');const items=Array.isArray(data.items)?data.items.filter(item=>item.status==='owned'):[];
+  select.replaceChildren();
+  items.forEach(item=>{const option=document.createElement('option');option.value=String(item.inventory_id);option.textContent=String(item.prize_name||'NFT')+' · '+(Number(item.prize_stars)||0)+' ⭐';select.appendChild(option);});
+  if(!items.length){const option=document.createElement('option');option.value='';option.textContent='Нет доступных NFT';select.appendChild(option);}
+ }catch(e){select.innerHTML='<option value="">Не удалось загрузить инвентарь</option>';}
+}
+function renderRocketState(data){
+ rocketBalance=Number(data.balance)||0;
+ document.getElementById('rocketDemoBalance').textContent=rocketBalance.toLocaleString('ru-RU');
+ const round=data.round;
+ if(round){
+  rocketRound=round.id;
+  document.getElementById('rocketRoundLabel').textContent='РАУНД #'+String(round.id).padStart(3,'0');
+  document.getElementById('rocketRoundPill').textContent=round.status==='betting'?'СТАВКИ ОТКРЫТЫ':round.status==='crashed'?'КРАШ':'РАУНД LIVE';
+  document.getElementById('rocketPlayers').textContent=String((data.players||[]).length);
+  document.getElementById('rocketMultiplier').innerHTML=Number(round.multiplier||1).toFixed(2)+'<span>x</span>';
+  document.getElementById('rocketLastCrash').textContent=rocketHistoryValues[0]?Number(rocketHistoryValues[0].crash).toFixed(2)+'x':'—';
+  if(data.my_bet){
+   rocketCurrentBet=data.my_bet;
+   if(data.my_bet.status==='active'){
+    rocketRunning=true;rocketStake=Number(data.my_bet.stake_amount);rocketBetKind=data.my_bet.stake_kind;
+    document.getElementById('rocketCashoutButton').disabled=round.status==='crashed'||round.status==='betting';
+    document.getElementById('rocketLaunchButton').disabled=true;
+    document.getElementById('rocketStatus').textContent=round.status==='betting'?'ОЖИДАЕМ СТАРТ':'РАКЕТА В ПОЛЁТЕ';
+    document.getElementById('rocketStage').classList.toggle('is-flying',round.status==='running');
+    document.getElementById('rocketResult').textContent='Ставка в раунде. Забирай выигрыш до падения ракеты.';
+   }else{
+    rocketRunning=false;document.getElementById('rocketCashoutButton').disabled=true;document.getElementById('rocketLaunchButton').disabled=false;
+    document.getElementById('rocketResult').textContent=data.my_bet.status==='cashed_out'?'Выигрыш уже зачислен на баланс.':'Ставка сгорела при краше.';
+   }
+  }else{
+   rocketRunning=false;document.getElementById('rocketCashoutButton').disabled=true;document.getElementById('rocketLaunchButton').disabled=false;
+  }
+ }else{
+  rocketRunning=false;rocketCurrentBet=null;document.getElementById('rocketRoundPill').textContent='ОЖИДАНИЕ РАУНДА';document.getElementById('rocketStatus').textContent='ГОТОВ К ЗАПУСКУ';document.getElementById('rocketLaunchButton').disabled=false;document.getElementById('rocketCashoutButton').disabled=true;
+ }
+ renderRocketPlayers(data.players||[]);
+ rocketHistoryValues=Array.isArray(data.history)?data.history:[];
+ renderRocketHistory();
+}
+async function refreshRocketState(){
+ if(rocketStateBusy)return;rocketStateBusy=true;
+ try{const data=await api('/api/rocket/state');renderRocketState(data);}
+ catch(e){document.getElementById('rocketResult').textContent=e.message;}
+ finally{rocketStateBusy=false;}
+}
+async function launchRocket(){
+ if(rocketRunning)return;
+ const button=document.getElementById('rocketLaunchButton');button.disabled=true;
+ try{
+  let payload;
+  if(rocketMode==='silver'){
+   const amount=Number(document.getElementById('rocketStake').value);
+   if(!Number.isSafeInteger(amount)||amount<1)throw new Error('Укажи ставку не меньше 1 серебра.');
+   payload={kind:'silver',amount};
+  }else{
+   const inventoryId=document.getElementById('rocketNftSelect').value;
+   if(!inventoryId)throw new Error('Сначала выбери доступный NFT.');
+   payload={kind:'nft',inventory_id:inventoryId};
+  }
+  const result=await api('/api/rocket/bet',{method:'POST',body:JSON.stringify(payload)});
+  rocketCurrentBet={status:'active',stake_kind:result.stake_kind,stake_amount:result.stake_amount};
+  rocketStartedAt=new Date(result.starts_at).getTime();rocketRunning=true;rocketBalance=result.balance;
+  document.getElementById('rocketDemoBalance').textContent=rocketBalance.toLocaleString('ru-RU');
+  document.getElementById('rocketResult').textContent='Ставка принята сервером. Раунд скоро начнётся!';
+  document.getElementById('rocketStage').classList.remove('is-crashed');document.getElementById('rocketStage').classList.add('is-flying');
+  await refreshRocketState();
+ }catch(e){document.getElementById('rocketResult').textContent=e.message;button.disabled=false;}
+}
+async function cashoutRocket(){
+ if(!rocketRunning)return;
+ const button=document.getElementById('rocketCashoutButton');button.disabled=true;
+ try{
+  const result=await api('/api/rocket/cashout',{method:'POST',body:'{}'});
+  rocketRunning=false;rocketBalance=result.balance;document.getElementById('rocketDemoBalance').textContent=rocketBalance.toLocaleString('ru-RU');
+  document.getElementById('rocketStatus').textContent='ВЫ УСПЕЛИ ЗАБРАТЬ';document.getElementById('rocketStage').classList.remove('is-flying');
+  document.getElementById('rocketResult').textContent='Забрано на '+Number(result.multiplier).toFixed(2)+'x! Начислено '+Number(result.payout_silver).toLocaleString('ru-RU')+' серебра.';
+  document.getElementById('rocketLaunchButton').disabled=false;
+  await refreshRocketState();await loadRocketInventory();
+ }catch(e){
+  document.getElementById('rocketResult').textContent=e.message;
+  if(e.message.includes('упала')){rocketRunning=false;document.getElementById('rocketStage').classList.remove('is-flying');document.getElementById('rocketStage').classList.add('is-crashed');document.getElementById('rocketStatus').textContent='РАКЕТА УПАЛА';document.getElementById('rocketLaunchButton').disabled=false;}
+  else button.disabled=false;
+  await refreshRocketState();
+ }
+}
 function loadUpgradeData(){
  const host=document.getElementById('upgradeSourceList');if(!host)return;
  host.innerHTML='<div class="upgrade-empty">Загружаем предметы…</div>';
@@ -3837,7 +3481,8 @@ function selectUpgradeSource(index){
  targets.forEach((item,index)=>{
   const button=document.createElement('button');button.type='button';button.className='upgrade-target-item';button.onclick=()=>selectUpgradeTarget(index,targets);
   const art=document.createElement('div');art.className='upgrade-target-art';art.textContent=item.emoji||'🎁';
-   const name=document.createElement('b');name.textContent=String(item.name||'NFT-подарок');
+  if(item.image_url){const img=document.createElement('img');img.src=item.image_url;img.alt=item.name||'Подарок';img.onerror=()=>{img.remove();art.textContent=item.emoji||'🎁';};art.replaceChildren(img);}
+  const name=document.createElement('b');name.textContent=String(item.name||'NFT-подарок');
   const value=document.createElement('small');value.textContent=(Number(item.stars)||0)+' ⭐';
   button.append(art,name,value);button.dataset.target=String(index);host.appendChild(button);
  });
@@ -3980,7 +3625,10 @@ function renderNftBattleResult(battle){
   const list=document.createElement('div');list.className='battle-drops';
   (Array.isArray(items)?items:[]).forEach((drop,index)=>{
    const row=document.createElement('div');row.className='battle-drop';
-    const copy=document.createElement('div');copy.className='battle-drop-copy';
+   if(drop.gift&&drop.gift.image_url){
+    try{const url=new URL(drop.gift.image_url,window.location.origin);if(url.protocol==='https:'||url.protocol==='http:'){const img=document.createElement('img');img.src=url.href;img.alt=drop.gift.name||'NFT';img.loading='lazy';row.appendChild(img);}}catch{}
+   }
+   const copy=document.createElement('div');copy.className='battle-drop-copy';
    const name=document.createElement('b');name.textContent=(index+1)+'. '+(drop.gift?drop.gift.name:'Без выигрыша');
    const meta=document.createElement('small');meta.textContent=drop.gift?Number(drop.value||0).toLocaleString('ru-RU')+' ⭐':'0 ⭐';
    copy.append(name,meta);row.appendChild(copy);list.appendChild(row);
@@ -4015,270 +3663,301 @@ function renderNftBattleResult(battle){
 })();
 </script>
 
-<script>
-
-
-async function loadWinterPassRewards(){const root=document.getElementById('gdPassRewardList');if(!root)return;try{const data=await api('/api/winter/pass/rewards');root.replaceChildren();for(let level=1;level<=50;level++){const row=document.createElement('div');row.className='gd-pass-reward-row';const num=document.createElement('b');num.textContent='LVL '+level;row.appendChild(num);for(const track of ['free','premium']){const reward=data.rewards.find(r=>r.level===level&&r.track===track),btn=document.createElement('button');btn.textContent=(track==='free'?'FREE: ':'PREM: ')+reward.label;if(reward.claimed)btn.textContent=reward.status==='pending_admin'?'NFT · ОЖИДАЕТ':'✓ '+(track==='free'?'FREE':'PREM');btn.disabled=!reward.unlocked||reward.claimed;if(reward.unlocked&&!reward.claimed)btn.classList.add('ready');btn.addEventListener('click',()=>claimWinterPassReward(level,track,btn));row.appendChild(btn);}root.appendChild(row);}}catch(e){root.textContent='Не удалось загрузить награды: '+e.message;}}
-async function claimWinterPassReward(level,track,button){button.disabled=true;try{const r=await api('/api/winter/pass/rewards/claim',{method:'POST',body:JSON.stringify({level,track})});const silver=document.getElementById('silverBalance'),spins=document.getElementById('spinsBalance');if(silver)silver.textContent=r.silver;if(spins)spins.textContent=r.free_spins;await loadWinterPassRewards();alert(r.status==='pending_admin'?'Заявка на NFT отправлена администратору.':'Награда получена: '+r.reward);}catch(e){button.disabled=false;alert(e.message);}}
-
-async function loadWinterTasks(){
- const root=document.getElementById('gdWinterTasks');if(!root)return;
- try{const data=await api('/api/winter/tasks'),stats=document.getElementById('gdWinterTaskProgress');if(stats)stats.textContent='Выполнено: '+data.completed+' / '+data.total+' · Получено: '+data.claimed;root.replaceChildren();
-  for(const group of ['Посещение','Рулетка','Арена','Коллекция','Друзья','Снежный ком']){const list=data.tasks.filter(t=>t.group===group);if(!list.length)continue;const heading=document.createElement('div');heading.className='gd-winter-note';heading.textContent=group.toUpperCase()+' · '+list.filter(t=>t.completed).length+'/'+list.length;root.appendChild(heading);
-   for(const task of list){const card=document.createElement('div');card.className='gd-winter-task';const info=document.createElement('div'),title=document.createElement('b'),desc=document.createElement('small'),reward=document.createElement('em'),bar=document.createElement('div'),fill=document.createElement('i');title.textContent=task.title;desc.textContent=task.description;reward.textContent='+'+task.xp+' XP · +'+task.silver+' серебра';bar.className='gd-winter-task-progress';fill.style.width=(task.progress/task.target*100)+'%';bar.appendChild(fill);info.append(title,desc,reward,bar);const btn=document.createElement('button');btn.textContent=task.claimed?'ПОЛУЧЕНО':task.completed?'ЗАБРАТЬ':task.progress+'/'+task.target;btn.disabled=!task.completed||task.claimed;btn.addEventListener('click',()=>claimWinterTask(task.code,btn));card.append(info,btn);root.appendChild(card);}
-  }
- }catch(e){root.textContent='Ошибка загрузки заданий: '+e.message;}
-}
-async function claimWinterTask(code,button){button.disabled=true;try{const r=await api('/api/winter/tasks/claim',{method:'POST',body:JSON.stringify({code})});const b=document.getElementById('silverBalance');if(b)b.textContent=r.silver;const xpEl=document.getElementById('gdPassXp'),levelEl=document.getElementById('gdPassLevel'),fill=document.getElementById('gdPassProgress');if(xpEl)xpEl.textContent=Number(r.total_xp).toLocaleString('ru-RU')+' XP';if(levelEl)levelEl.textContent=Math.min(50,Math.floor(Number(r.total_xp)/100)+1);if(fill)fill.style.width=((Math.min(50,Math.floor(Number(r.total_xp)/100)+1)-1)/49*100)+'%';await loadWinterTasks();await loadWinterPassRewards();alert('Получено: +'+r.xp+' XP и +'+r.silver_awarded+' серебра!');}catch(e){button.disabled=false;alert(e.message);}}
-async function refreshWinterPremium(){const button=document.getElementById('gdWinterPremiumButton'),state=document.getElementById('gdWinterPremiumState');try{const d=await api('/api/winter/premium');if(d.premium){if(state)state.textContent='Premium активирован';if(button){button.textContent='PREMIUM АКТИВЕН';button.disabled=true;}await loadWinterPassRewards();return true;}return false;}catch(e){console.warn('Winter Premium:',e.message);return false;}}
-async function buyWinterPremium(){const button=document.getElementById('gdWinterPremiumButton');if(!button)return;button.disabled=true;button.textContent='СОЗДАЁМ СЧЁТ…';try{const d=await api('/api/winter/premium/invoice',{method:'POST',body:'{}'});if(!d.invoice_link)throw new Error('Telegram не вернул ссылку на оплату');tg.openInvoice(d.invoice_link,async status=>{if(status==='paid'){button.textContent='ПРОВЕРЯЕМ ОПЛАТУ…';for(let attempt=0;attempt<8;attempt++){if(await refreshWinterPremium())return;await new Promise(r=>setTimeout(r,1000));}button.disabled=false;button.textContent='ПРОВЕРИТЬ PREMIUM';button.onclick=refreshWinterPremium;}else{button.disabled=false;button.textContent=status==='failed'?'ПОВТОРИТЬ ОПЛАТУ · 150 ⭐':'ОТКРЫТЬ PREMIUM · 150 ⭐';}});}catch(e){button.disabled=false;button.textContent='ОТКРЫТЬ PREMIUM · 150 ⭐';alert(e.message);}}
-
-async function loadWinterAchievements(){
- const root=document.getElementById('gdWinterAchievements');if(!root)return;
- try{
-  const data=await api('/api/winter/achievements'),count=document.getElementById('gdWinterAchievementCount');
-  if(count)count.textContent=data.unlocked+' / '+data.total;
-  root.replaceChildren();
-  data.achievements.forEach(item=>{
-   const card=document.createElement('div');card.className='gd-winter-task';
-   const info=document.createElement('div'),title=document.createElement('b'),desc=document.createElement('small'),progress=document.createElement('em'),bar=document.createElement('div'),fill=document.createElement('i');
-   title.textContent=(item.unlocked?'🏅 ':'🔒 ')+item.title;desc.textContent=item.description;progress.textContent=item.progress+' / '+item.target;
-   bar.className='gd-winter-task-progress';fill.style.width=(item.progress/item.target*100)+'%';bar.appendChild(fill);info.append(title,desc,progress,bar);card.append(info);
-   const state=document.createElement('button');state.textContent=item.unlocked?'ОТКРЫТО':'В ПРОЦЕССЕ';state.disabled=true;card.append(state);root.append(card);
-  });
- }catch(error){root.textContent='Не удалось загрузить достижения: '+error.message;}
-}
-
-async function loadWinterLeaderboard(){
- const root=document.getElementById('gdWinterLeaderboard');if(!root)return;
- try{
-  const data=await api('/api/winter/leaderboard'),me=document.getElementById('gdWinterMyRank');
-  if(me)me.textContent=data.me?'Твоё место: #'+data.me.place+' · '+Number(data.me.season_xp).toLocaleString('ru-RU')+' XP':'Твоё место: пока нет сезонного опыта';
-  root.replaceChildren();
-  if(!data.players.length){root.textContent='Рейтинг появится после первых сезонных начислений XP.';return;}
-  data.players.forEach(player=>{
-   const row=document.createElement('div');row.className='gd-winter-task';
-   const info=document.createElement('div'),name=document.createElement('b'),score=document.createElement('small');
-   name.textContent=(player.place===1?'🥇 ':player.place===2?'🥈 ':player.place===3?'🥉 ':'#'+player.place+' ')+player.name+(player.is_me?' · ТЫ':'');
-   score.textContent=Number(player.season_xp).toLocaleString('ru-RU')+' XP';info.append(name,score);row.append(info);
-   const place=document.createElement('button');place.textContent='#'+player.place;place.disabled=true;row.append(place);root.append(row);
-  });
- }catch(error){root.textContent='Не удалось загрузить рейтинг: '+error.message;}
-}
-
-async function loadWinterNftClaims(){
- const root=document.getElementById('winterNftAdminClaims'),message=document.getElementById('winterNftAdminMessage');
- if(!root||!message)return;
- root.replaceChildren();message.textContent='Загружаем зимние NFT-заявки…';
- try{
-  const data=await api('/api/admin/winter/nft-claims'),claims=data.claims||[];
-  message.textContent='Ожидают ручной выдачи: '+claims.length;
-  if(!claims.length){root.textContent='Новых заявок на зимние NFT нет.';return;}
-  claims.forEach(claim=>{
-   const card=document.createElement('div');card.className='request';
-   const info=document.createElement('div');
-   info.textContent='Premium NFT · уровень '+claim.level+' · '+claim.track.toUpperCase()+' · '+(claim.username?'@'+claim.username:claim.first_name||'Игрок')+' · Telegram ID '+claim.telegram_id;
-   const done=document.createElement('button');done.textContent='ОТМЕТИТЬ КАК ВЫДАННЫЙ';done.onclick=()=>fulfillWinterNftClaim(claim,done);
-   card.append(info,done);root.append(card);
-  });
- }catch(error){message.textContent=error.message;}
-}
-
-async function fulfillWinterNftClaim(claim,button){
- if(!confirm('Ты уже отправил NFT этому игроку в Telegram?'))return;
- button.disabled=true;
- const message=document.getElementById('winterNftAdminMessage');
- try{
-  await api('/api/admin/winter/nft-claims/fulfill',{method:'POST',body:JSON.stringify({telegram_id:String(claim.telegram_id),level:Number(claim.level),track:claim.track})});
-  message.textContent='NFT за '+claim.level+' уровень отмечен как выданный. Игроку отправлено уведомление.';
-  await loadWinterNftClaims();
- }catch(error){message.textContent=error.message;button.disabled=false;}
-}
-
-// New Year 2027 interactions
-let gdSnowballPoll=null;
-let gdSnowballStatusPoll=null;
-let gdSnowballStartedAt=0;
-let gdSnowballRoundActive=false;
-let gdSnowballStatusRequest=false;
-
-function gdWinterMessage(message){
- const el=document.getElementById('gdSnowballMessage');
- if(el)el.textContent=message;
-}
-
-async function claimWinterTree(){
- const button=document.getElementById('gdWinterTree');
- if(!button)return;
- button.disabled=true;
- try{
-  const result=await api('/api/winter/tree/claim',{method:'POST',body:'{}'});
-  button.innerHTML='<span>🎁</span><small>ПОДАРОК<br>ПОЛУЧЕН</small>';
-  document.getElementById('spins').textContent=result.free_spins;
-  document.getElementById('spinsBalance').textContent=result.free_spins;
-  alert('🎄 Ты получил 2 бесплатные прокрутки!');
- }catch(error){
-  button.disabled=false;
-  if(error.message.includes('уже забрал')){
-   button.innerHTML='<span>🎁</span><small>ПОДАРОК<br>ПОЛУЧЕН</small>';
-   button.disabled=true;
-  }else alert(error.message);
- }
-}
-
-async function refreshWinterSnowball(){
- if(gdSnowballStatusRequest)return;
- gdSnowballStatusRequest=true;
- try{
-  const data=await api('/api/winter/snowball');
-  const balance=document.getElementById('gdSnowballBalance');
-  if(balance)balance.textContent=Number(data.silver||0).toLocaleString('ru-RU');
-
-  if(data.active){
-   gdSnowballRoundActive=true;
-   const serverStart=new Date(data.active.started_at).getTime();
-   gdSnowballStartedAt=Number.isFinite(serverStart)?serverStart:Date.now();
-   document.getElementById('gdSnowballStart').disabled=true;
-   document.getElementById('gdSnowballCashout').disabled=false;
-   document.getElementById('gdSnowballStatus').textContent='ШАР РАСТЁТ';
-   if(!gdSnowballPoll)gdSnowballPoll=setInterval(tickWinterSnowball,120);
-   if(!gdSnowballStatusPoll)gdSnowballStatusPoll=setInterval(refreshWinterSnowball,700);
-  }else if(gdSnowballRoundActive){
-   gdSnowballRoundActive=false;
-   stopWinterSnowballPoll();
-   document.getElementById('gdSnowballStart').disabled=false;
-   document.getElementById('gdSnowballCashout').disabled=true;
-   if(data.crashed){
-    document.getElementById('gdSnowballArt').textContent='💥';
-    document.getElementById('gdSnowballMultiplier').textContent='×'+Number(data.multiplier||0).toFixed(2);
-    document.getElementById('gdSnowballStatus').textContent='ШАР РАЗРУШИЛСЯ';
-    gdWinterMessage('Шар разрушился. Ставка потеряна.');
-   }
-  }
- }catch(error){
-  console.warn('Winter game status:',error.message);
- }finally{
-  gdSnowballStatusRequest=false;
- }
-}
-
-function stopWinterSnowballPoll(){
- if(gdSnowballPoll){clearInterval(gdSnowballPoll);gdSnowballPoll=null;}
- if(gdSnowballStatusPoll){clearInterval(gdSnowballStatusPoll);gdSnowballStatusPoll=null;}
-}
-
-async function startWinterSnowball(){
- const stake=Number(document.getElementById('gdSnowballStake').value);
- const button=document.getElementById('gdSnowballStart');
- button.disabled=true;
- gdWinterMessage('Собираем снежный ком…');
- try{
-  const data=await api('/api/winter/snowball/start',{
-   method:'POST',
-   body:JSON.stringify({stake})
-  });
-  gdSnowballRoundActive=true;
-  const serverStart=new Date(data.started_at).getTime();
-  gdSnowballStartedAt=Number.isFinite(serverStart)?serverStart:Date.now();
-  document.getElementById('gdSnowballArt').textContent='☃️';
-  document.getElementById('gdSnowballMultiplier').textContent='×1.00';
-  document.getElementById('gdSnowballStatus').textContent='ШАР РАСТЁТ';
-  document.getElementById('gdSnowballCashout').disabled=false;
-  document.getElementById('gdSnowballBalance').textContent=Number(data.silver).toLocaleString('ru-RU');
-  gdWinterMessage('Ставка принята. Успей сохранить шар!');
-  stopWinterSnowballPoll();
-  gdSnowballPoll=setInterval(tickWinterSnowball,120);
-  gdSnowballStatusPoll=setInterval(refreshWinterSnowball,700);
- }catch(error){
-  button.disabled=false;
-  gdWinterMessage(error.message);
- }
-}
-
-function tickWinterSnowball(){
- if(!gdSnowballRoundActive)return;
- const elapsed=Math.max(0,(Date.now()-gdSnowballStartedAt)/1000);
- const multiplier=Math.min(10,Math.pow(1.16,elapsed));
- const label=document.getElementById('gdSnowballMultiplier');
- if(label)label.textContent='×'+multiplier.toFixed(2);
- const art=document.getElementById('gdSnowballArt');
- if(art)art.style.transform='scale('+Math.min(1.5,.9+elapsed*.035)+')';
- if(multiplier>1.3)document.getElementById('gdSnowballStatus').textContent='НЕ РИСКУЙ СЛИШКОМ ДОЛГО';
-}
-
-async function cashoutWinterSnowball(){
- if(!gdSnowballRoundActive)return;
- const button=document.getElementById('gdSnowballCashout');
- button.disabled=true;
- try{
-  const result=await api('/api/winter/snowball/cashout',{
-   method:'POST',
-   body:'{}'
-  });
-  gdSnowballRoundActive=false;
-  stopWinterSnowballPoll();
-  document.getElementById('gdSnowballStart').disabled=false;
-  document.getElementById('gdSnowballCashout').disabled=true;
-  document.getElementById('gdSnowballMultiplier').textContent='×'+Number(result.multiplier||0).toFixed(2);
-  document.getElementById('gdSnowballBalance').textContent=Number(result.silver||0).toLocaleString('ru-RU');
-  if(result.crashed){
-   document.getElementById('gdSnowballArt').textContent='💥';
-   document.getElementById('gdSnowballStatus').textContent='ШАР РАЗРУШИЛСЯ';
-   gdWinterMessage('Не успел! Ставка потеряна.');
-  }else{
-   document.getElementById('gdSnowballArt').textContent='❄️';
-   document.getElementById('gdSnowballStatus').textContent='ШАР СОХРАНЁН';
-   gdWinterMessage('Ты сохранил шар и получил '+Number(result.payout).toLocaleString('ru-RU')+' серебра!');
-  }
- }catch(error){
-  button.disabled=false;
-  gdWinterMessage(error.message);
- }
-}
-(function initWinterPass(){const xp=Number(document.getElementById('xpValue')?.textContent||0);const level=Math.min(50,Math.floor(xp/100)+1);const el=document.getElementById('gdPassLevel');if(el)el.textContent=level;const fill=document.getElementById('gdPassProgress');if(fill)fill.style.width=((level-1)/49*100)+'%';const xpEl=document.getElementById('gdPassXp');if(xpEl)xpEl.textContent=xp.toLocaleString('ru-RU')+' XP';refreshWinterSnowball();loadWinterTasks();refreshWinterPremium();loadWinterAchievements();loadWinterLeaderboard();})();
-
-
-function gdOpenHolidayGreeting(){
- const tree=document.getElementById('gdHolidayTreeGreeting');
- const overlay=document.getElementById('gdHolidayGreeting');
- if(tree){tree.classList.remove('is-jumping');void tree.offsetWidth;tree.classList.add('is-jumping');}
- if(overlay){overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');document.body.classList.add('gd-holiday-open');}
-}
-function gdCloseHolidayGreeting(){
- const overlay=document.getElementById('gdHolidayGreeting');
- if(overlay){overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');}
- document.body.classList.remove('gd-holiday-open');
-}
-document.addEventListener('keydown',function(event){if(event.key==='Escape')gdCloseHolidayGreeting();});
-
-</script>
 
 <section class="tab-page" id="tab-tasks">
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ЗАДАНИЯ</span></div>
- <div class="page-intro"><span class="eyebrow">GIFTSDROP • REWARDS</span><h1>Сезонные задания</h1><p>Выполняй испытания и забирай награды.</p></div>
-<section class="gd-winter-panel">
-  <div class="gd-winter-panel-head"><div><small>СЕЗОННЫЙ ЧЕЛЛЕНДЖ</small><h3>📜 85 ЗАДАНИЙ</h3></div><b>85</b></div>
-  <p class="gd-winter-copy">85 сезонных испытаний: посещения, рулетка, арена, коллекция, друзья и снежный ком. Выполняй задания, забирай XP и серебро.</p>
-  <div class="gd-task-categories"><span>ПОСЕЩЕНИЯ</span><span>РУЛЕТКА</span><span>АРЕНА</span><span>КОЛЛЕКЦИЯ</span><span>ДРУЗЬЯ</span><span>СНЕЖНЫЙ КОМ</span></div>
-  <div class="gd-winter-task-stats"><span id="gdWinterTaskProgress">Загружаем задания…</span><span>XP + серебро</span></div>
-  <div class="gd-winter-task-list" id="gdWinterTasks"><div class="gd-task-preview">Загружаем 85 заданий…</div></div>
- </section></section>
+ <div class="page-intro"><span class="eyebrow">GIFTSDROP • REWARDS</span><h1>Задания</h1><p>Ежедневные и специальные задания GiftsDrop.</p></div>
+ <div class="card"><div class="section-tag">СКОРО</div><h2>Задания готовятся</h2><p class="muted">Раздел появится здесь, когда задания и начисление наград будут подключены.</p></div>
+</section>
+
 <nav class="bottom-nav" id="gdBottomNav" aria-label="Основная навигация">
  <button class="nav-button" type="button" data-gd-tab="profile" onclick="showTab('profile')"><span class="nav-icon">👤</span><span>Профиль</span></button>
  <button class="nav-button" type="button" data-gd-tab="spin" onclick="showTab('spin')"><span class="nav-icon">🎁</span><span>Кейсы</span></button>
  <button class="nav-button" type="button" data-gd-tab="tasks" onclick="showTab('tasks')"><span class="nav-icon">📋</span><span>Задания</span></button>
  <button class="nav-button" type="button" data-gd-tab="balance" onclick="showTab('balance')"><span class="nav-icon">⭐</span><span>Пополнение</span></button>
 </nav>
-<style>
-/* Roulette photo tile */
-#tab-home button.home-tile.home-tile-roulette{
-  background:linear-gradient(180deg,rgba(8,5,18,.05) 5%,rgba(8,5,18,.18) 45%,rgba(8,5,18,.88) 100%),url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85") center/cover no-repeat!important;
-}
-#tab-home button.home-tile.home-tile-roulette .tile-art,
-#tab-home button.home-tile.home-tile-roulette .home-tile-icon{display:none!important}
-#tab-home button.home-tile.home-tile-roulette .home-tile-copy{position:absolute!important;left:14px!important;right:14px!important;bottom:15px!important;z-index:5!important}
-#tab-home button.home-tile.home-tile-roulette .home-tile-title{color:#fff!important;text-shadow:0 2px 12px #000!important}
-#tab-home button.home-tile.home-tile-roulette .home-tile-subtitle{display:none!important}
-</style>
+
 </body>
 </html>
+
+
+/* GIFTSDROP — clean square home tiles, mobile-first */
+#tab-home .home-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:9px!important;
+  align-items:stretch!important;
+}
+#tab-home .home-tile{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  padding:10px 8px 9px!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border-radius:17px!important;
+  border:1px solid color-mix(in srgb,var(--royal-rim,#c9a7ff) 62%,white 8%)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--royal-glow,rgba(160,120,255,.5)) 60%,transparent),transparent 65%),
+    linear-gradient(155deg,#29212f 0%,#17131f 58%,#0d0b13 100%)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.13)!important;
+  text-align:center!important;
+  gap:0!important;
+}
+#tab-home .home-tile::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  width:76%!important;
+  height:76%!important;
+  top:-38%!important;
+  right:-18%!important;
+  left:auto!important;
+  border:1px solid color-mix(in srgb,var(--royal-rim,#c9a7ff) 34%,transparent)!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle,var(--royal-glow,rgba(160,120,255,.35)),transparent 68%)!important;
+  opacity:.75!important;
+  filter:none!important;
+  pointer-events:none!important;
+}
+#tab-home .home-tile::after{
+  z-index:1!important;
+  inset:0!important;
+  border-radius:inherit!important;
+  background:linear-gradient(180deg,transparent 35%,rgba(5,5,12,.18) 100%)!important;
+  animation:none!important;
+  pointer-events:none!important;
+}
+#tab-home .home-tile > .tile-art{display:none!important}
+#tab-home .home-tile > .home-tile-icon{display:none!important}
+#tab-home .home-tile-copy{
+  position:relative!important;
+  inset:auto!important;
+  z-index:3!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+#tab-home .home-tile-title{
+  display:block!important;
+  width:100%!important;
+  color:#fff!important;
+  font-size:clamp(9px,2.7vw,12px)!important;
+  line-height:1.16!important;
+  font-weight:900!important;
+  letter-spacing:.35px!important;
+  overflow-wrap:anywhere!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.75)!important;
+}
+#tab-home .home-tile-subtitle{
+  display:-webkit-box!important;
+  width:100%!important;
+  color:rgba(255,255,255,.78)!important;
+  font-size:clamp(7px,2.05vw,9px)!important;
+  line-height:1.25!important;
+  font-weight:600!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;
+  text-overflow:ellipsis!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.8)!important;
+}
+#tab-home .home-tile-arrow{display:none!important}
+#tab-home .home-tile-battles{--royal-glow:rgba(255,70,115,.38);--royal-rim:#ff9caf}
+#tab-home .home-tile:active{transform:scale(.97)!important;filter:brightness(1.12)!important}
+@media(max-width:380px){
+  #tab-home .home-grid{gap:7px!important}
+  #tab-home .home-tile{padding:8px 6px 7px!important;border-radius:14px!important}
+  #tab-home .home-tile-copy{gap:4px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #tab-home .home-tile{transition:none!important}
+}
+
+
+/* GIFTSDROP — premium illustrated game cards inspired by the supplied reference */
+#tab-home .home-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:stretch!important;
+}
+#tab-home .home-tile{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:0.82!important;
+  padding:0!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border:1px solid rgba(255,255,255,.17)!important;
+  border-radius:25px!important;
+  background:linear-gradient(145deg,#28234b,#100d24 82%)!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  text-align:left!important;
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important;
+}
+#tab-home .home-tile::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  inset:35% 0 0!important;
+  width:auto!important;
+  height:auto!important;
+  border:0!important;
+  border-radius:0!important;
+  background:linear-gradient(180deg,transparent 0%,rgba(8,7,22,.12) 24%,rgba(8,7,22,.88) 100%)!important;
+  opacity:1!important;
+  filter:none!important;
+  pointer-events:none!important;
+}
+#tab-home .home-tile::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:2!important;
+  inset:0!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:inherit!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 30%,transparent 72%,rgba(255,255,255,.04))!important;
+  pointer-events:none!important;
+  animation:none!important;
+}
+#tab-home .home-tile > .tile-art{
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  border-radius:inherit!important;
+  opacity:1!important;
+  transform:none!important;
+  overflow:hidden!important;
+}
+#tab-home .home-tile > .home-tile-icon{display:none!important}
+#tab-home .home-tile-copy{
+  position:relative!important;
+  z-index:3!important;
+  inset:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  gap:5px!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 15px 15px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:left!important;
+  backdrop-filter:none!important;
+}
+#tab-home .home-tile-title{
+  display:block!important;
+  width:100%!important;
+  color:#fff!important;
+  font-size:clamp(17px,4.7vw,23px)!important;
+  line-height:1.08!important;
+  font-weight:950!important;
+  letter-spacing:-.35px!important;
+  overflow-wrap:anywhere!important;
+  text-shadow:0 2px 9px rgba(0,0,0,.85)!important;
+}
+#tab-home .home-tile-subtitle{
+  display:-webkit-box!important;
+  width:100%!important;
+  color:rgba(255,255,255,.86)!important;
+  font-size:clamp(10px,2.8vw,13px)!important;
+  line-height:1.25!important;
+  font-weight:650!important;
+  overflow:hidden!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  text-overflow:ellipsis!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.9)!important;
+}
+#tab-home .home-tile-arrow{display:none!important}
+#tab-home .home-tile:active{transform:scale(.975)!important;filter:brightness(1.12)!important}
+#tab-home .home-tile-roulette{--royal-rim:#ffb44c}
+#tab-home .home-tile-prizes{--royal-rim:#ff7fbe}
+#tab-home .home-tile-shop{--royal-rim:#f5c46b}
+#tab-home .home-tile-balance{--royal-rim:#71d9ff}
+#tab-home .home-tile-friends{--royal-rim:#66e3c4}
+#tab-home .home-tile-profile{--royal-rim:#b5a2ff}
+#tab-home .home-tile-inventory{--royal-rim:#65caff}
+#tab-home .home-tile-rocket{--royal-rim:#ffb05b}
+#tab-home .home-tile-upgrade{--royal-rim:#ffcf62}
+#tab-home .home-tile-search{--royal-rim:#8c9bff}
+#tab-home .home-tile-battles{--royal-rim:#ff789b}
+@media(max-width:390px){
+  #tab-home .home-grid{gap:9px!important}
+  #tab-home .home-tile{border-radius:20px!important}
+  #tab-home .home-tile-copy{padding:0 11px 12px!important}
+  #tab-home .home-tile-title{font-size:clamp(15px,4.5vw,19px)!important}
+  #tab-home .home-tile-subtitle{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #tab-home .home-tile{transition:none!important}
+}
+
+
+/* GIFTSDROP PHOTO TILES — full-bleed photographic artwork */
+#tab-home .home-grid .home-tile{
+  background-color:#10101c!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.28)!important;
+}
+#tab-home .home-grid .home-tile::before{
+  content:""!important;
+  position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(180deg,rgba(5,5,12,.02) 8%,rgba(5,5,12,.12) 42%,rgba(5,5,12,.88) 100%)!important;
+  opacity:1!important;filter:none!important;pointer-events:none!important;
+}
+#tab-home .home-grid .home-tile > .tile-art{display:none!important}
+#tab-home .home-grid .home-tile > .home-tile-copy{z-index:4!important}
+#tab-home .home-tile-roulette{background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-prizes{background-image:url("https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-gifts{background-image:url("https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-balance{background-image:url("https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-friends{background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-profile{background-image:url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-inventory{background-image:url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-rocket{background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-upgrade{background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-grid .home-tile[aria-label="Поиск игроков"]{background-image:url("https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=85")!important}
+#tab-home .home-tile-battles{background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=85")!important;background-position:65% center!important}
+#tab-home .home-tile-profile > .profile-art{display:grid!important;z-index:3!important;right:9px!important;top:8px!important;width:54px!important;height:54px!important}
+#tab-home .home-tile-profile .profile-tile-name{display:none!important}
+#tab-home .home-grid .home-tile:active{transform:scale(.975)!important}
