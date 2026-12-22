@@ -2308,6 +2308,25 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    // Статические файлы GiftsDrop (аватар и изображения интерфейса)
+    if (url.pathname === '/assets/giftsdrop-avatar.webp' && req.method === 'GET') {
+      return fs.readFile(
+        path.join(__dirname, 'assets', 'giftsdrop-avatar.webp'),
+        (err, file) => {
+          if (err) {
+            res.writeHead(404);
+            return res.end('Файл не найден');
+          }
+          res.writeHead(200, {
+            'Content-Type': 'image/webp',
+            'Content-Length': file.length,
+            'Cache-Control': 'public, max-age=86400'
+          });
+          res.end(file);
+        }
+      );
+    }
+
     // Главная страница
     if (url.pathname === '/' && req.method === 'GET') {
       return fs.readFile(
