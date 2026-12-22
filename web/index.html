@@ -100,6 +100,11 @@ button.danger{color:#f0dada;background:#391d1d;border-color:#784040}
  border-radius:12px;padding:14px;font-size:11px;color:#d9c28e;
  line-height:1.6;word-break:break-all;margin-top:13px
 }
+.ref-share-preview{display:flex;align-items:center;gap:13px;margin:13px 0;padding:12px;border-radius:15px;background:linear-gradient(135deg,rgba(255,114,182,.13),rgba(103,230,166,.09));border:1px solid rgba(255,255,255,.1)}
+.ref-share-preview img{width:88px;height:88px;flex:0 0 88px;object-fit:cover;border-radius:12px;background:#17152b}
+.ref-share-copy{min-width:0}
+.ref-share-copy strong{display:block;color:#fff;font-size:13px;line-height:1.35}
+.ref-share-copy p{margin:6px 0 0;color:#d5d0df;font-size:11px;line-height:1.5}
 input,select{
  width:100%;padding:15px;border-radius:13px;border:1px solid rgba(214,179,106,.2);
  background:#0c0c0a;color:#f1e5c8;margin:8px 0;font:13px 'DM Sans';outline:none
@@ -2165,6 +2170,13 @@ input,select,textarea{font-size:14px!important}
   <div class="progress"><div class="progress-fill" id="refProgress"></div></div>
   <div class="ref-stats"><span id="refProgressText">0 из 10</span><span>✦ +3 прокрутки</span></div>
   <div class="ref-link" id="refLink">Загружаем ссылку...</div>
+  <div class="ref-share-preview" id="refSharePreview">
+   <img id="refWinImage" src="https://gitfmoneybot-production.up.railway.app/assets/giftsdrop-avatar.webp" alt="GiftsDrop" />
+   <div class="ref-share-copy">
+    <strong id="refShareTitle">GiftsDrop ждёт тебя! 🎁</strong>
+    <p id="refShareText">Я играю в GiftsDrop — заходи по моей ссылке и попробуй выиграть свой подарок!</p>
+   </div>
+  </div>
   <button class="secondary" onclick="copyReferral()">СКОПИРОВАТЬ ССЫЛКУ</button>
   <button onclick="shareReferral()">ПРИГЛАСИТЬ ДРУЗЕЙ ✦</button>
   <div id="refMessage"></div>
@@ -2369,7 +2381,7 @@ async function initHomeProfileTile() {
 initHomeProfileTile();
 
 let referralLink = '';
-let referralLatestWin = '';
+let referralLatestWin = '';\n let referralLatestWinImage = ''; 
 let spinning = false;
 let catalogLoaded = false;
 
@@ -2863,6 +2875,14 @@ async function loadReferrals() {
   const data=await api('/api/referrals');
   referralLink=data.referral_link;
   referralLatestWin=data.latest_win||'';
+  referralLatestWinImage=data.latest_win_image||'';
+  const previewImage=document.getElementById('refWinImage');
+  const previewTitle=document.getElementById('refShareTitle');
+  const previewText=document.getElementById('refShareText');
+  previewImage.src=referralLatestWinImage||'https://gitfmoneybot-production.up.railway.app/assets/giftsdrop-avatar.webp';
+  previewImage.alt=referralLatestWin ? 'Выигрыш: '+referralLatestWin : 'GiftsDrop';
+  previewTitle.textContent=referralLatestWin ? 'Мой выигрыш в GiftsDrop 🎉' : 'GiftsDrop ждёт тебя! 🎁';
+  previewText.textContent=referralLatestWin ? 'Я выиграл(а) '+referralLatestWin+' в GiftsDrop! Заходи по моей ссылке и попробуй тоже!' : 'Я играю в GiftsDrop — заходи по моей ссылке, крути рулетку и попробуй выиграть подарок!';
   document.getElementById('refCount').textContent=data.referral_count;
   document.getElementById('refProgress').style.width=(data.progress*10)+'%';
   document.getElementById('refProgressText').textContent=
