@@ -178,7 +178,7 @@ async function initDatabase() {
       username TEXT,
       first_name TEXT,
       silver INTEGER NOT NULL DEFAULT 0,
-      free_spins INTEGER NOT NULL DEFAULT 3,
+      free_spins INTEGER NOT NULL DEFAULT 0,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
@@ -2049,40 +2049,33 @@ const server = http.createServer(async (req, res) => {
         }
 
         const account = result.rows[0];
-
-        if (account.free_spins <= 0 && account.silver < 20) {
-          await client.query('ROLLBACK');
-          return send(res, 400, {
-            error: 'Недостаточно серебра'
-          });
-        }
-
-        if (account.free_spins > 0) {
-          await client.query(`
-            UPDATE users
-            SET free_spins = free_spins - 1
-            WHERE telegram_id = $1
-          `, [String(user.id)]);
-        } else {
-          await client.query(`
-            UPDATE users
-            SET silver = silver - 20
-            WHERE telegram_id = $1
-          `, [String(user.id)]);
-        }
-
         const previousSpins = await client.query(
           'SELECT EXISTS (SELECT 1 FROM spin_history WHERE telegram_id = $1) AS has_spun',
           [String(user.id)]
         );
-        let prize;
-        if (!previousSpins.rows[0].has_spun) {
-          prize = 'ordinary';
-        } else {
-          const chance = crypto.randomInt(1_000_000_000);
-          prize = chance === 999_999_999
-            ? 'rare'
-            : (chance < 100_000_000 ? 'ordinary' : 'nothing');
+        const isIntroSpin = !previousSpins.rows[0].has_spun;
+        if (!isIntroSpin && account.free_spins <= 0 && account.silver < 20) {
+          await client.query('ROLLBACK');
+          return send(res, 400, { error: 'Недостаточно GiftsDrop Coins' });
+        }
+        if (!isIntroSpin) {
+          if (account.free_spins > 0) {
+            await client.query('UPDATE users SET free_spins = free_spins - 1 WHERE telegram_id = $1', [String(user.id)]);
+          } else {
+            await client.query('UPDATE users SET silver = silver - 20 WHERE telegram_id = $1', [String(user.id)]);
+          }
+        }
+        let prize = 'nothing';
+        let prizeStars = 0;
+        if (!isIntroSpin) {
+          const roll = crypto.randomInt(1_000_000_000);
+          if (roll === 999_999_999) prize = 'rare';
+          else if (roll < 20_000_000) { prize = 'stars'; prizeStars = 1; }
+          else if (roll < 40_000_000) { prize = 'stars'; prizeStars = 2; }
+          else if (roll < 60_000_000) { prize = 'stars'; prizeStars = 3; }
+          else if (roll < 80_000_000) { prize = 'stars'; prizeStars = 4; }
+          else if (roll < 100_000_000) { prize = 'stars'; prizeStars = 5; }
+          else if (roll < 200_000_000) prize = 'ordinary';
         }
 
         const history = await client.query(`
@@ -2093,7 +2086,10 @@ const server = http.createServer(async (req, res) => {
 
         let claimId = null;
         let winningGift = null;
-        if (prize !== 'nothing') {
+        if (prize === 'stars') {
+          await client.query('UPDATE users SET silver = silver + $1 WHERE telegram_id = $2', [prizeStars, String(user.id)]);
+        }
+        if (prize === 'ordinary' || prize === 'rare') {
           const ordinaryGifts = [
             { id:'love_heart', name:'Love Heart', stars:15, emoji:'❤️', image_url:giftImage('loveheart') },
             { id:'teddy_bear', name:'Teddy Bear', stars:15, emoji:'🧸', image_url:giftImage('toybear') },
@@ -2145,6 +2141,8 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, {
           result: prize === 'nothing' ? 'none' : prize,
           prize,
+          stars_amount: prizeStars,
+          intro_spin: isIntroSpin,
           silver: updated.rows[0].silver,
           free_spins: updated.rows[0].free_spins,
           claim_id: claimId,
