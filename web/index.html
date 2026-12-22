@@ -24,6 +24,7 @@ body{
 }
 header,.card,.footer,.tab-page{position:relative;z-index:1}
 header{text-align:center;padding:25px 0}
+.header-balance{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px auto 0;padding:9px 12px;max-width:320px;border:1px solid var(--line);border-radius:14px;background:rgba(214,179,106,.07)}.header-balance span{font-size:10px;color:var(--gold2);letter-spacing:.7px}.header-balance strong{font:700 18px 'Playfair Display';color:var(--gold2)}.header-balance select{width:auto;margin:0;padding:6px 8px;font-size:11px;border-radius:9px}
 .brand-mark{
  width:54px;height:54px;border:1px solid rgba(214,179,106,.5);
  border-radius:18px;margin:0 auto 15px;display:flex;align-items:center;
@@ -1895,6 +1896,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
   <div class="brand-mark"><img src="/assets/giftsdrop-avatar.webp" alt="GiftsDrop" /></div>
   <div class="brand-copy"><div class="logo">GIFTS<span>DROP</span></div><div class="subtitle">ИГРАЙ • ПОЛУЧАЙ • ПОБЕЖДАЙ</div></div>
  </div>
+ <div class="header-balance"><span id="headerBalanceLabel">🪙 GIFTDROP COINS</span><strong id="headerBalanceValue">0</strong><select id="balanceCurrency" aria-label="Валюта баланса" onchange="setBalanceCurrency(this.value)"><option value="coins">Coins</option><option value="stars">⭐ Stars</option><option value="rub">₽ Рубли</option></select></div>
  <button class="help-button" onclick="openHelp()" aria-label="Помощь"><span>?</span> Помощь</button>
  <div class="header-strip" aria-label="Текущий онлайн"><span class="live-dot"></span><span>Онлайн</span><strong class="activity-count" id="activityCount">123</strong></div>
   <div class="wins-ticker" id="winsTicker" aria-label="Последние реальные выигрыши">
@@ -1964,7 +1966,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
  <div class="card">
   <div class="section-tag">YOUR BALANCE</div>
   <div class="stats">
-   <div class="stat"><small>Серебро</small><strong id="silver">0</strong></div>
+   <div class="stat"><small>GiftsDrop Coins</small><strong id="silver">0</strong></div>
    <div class="stat"><small>Бесплатные прокрутки</small><strong id="spins">0</strong></div>
   </div>
  </div>
@@ -1984,21 +1986,22 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
    <div class="roulette-caption">ПРИЗ ОСТАНОВИТСЯ ПОД УКАЗАТЕЛЕМ</div>
   </div>
   <div class="wheel-legend" aria-label="Сектора рулетки">
-   <div class="wheel-legend-item"><i class="legend-dot empty-dot"></i><span>Без выигрыша</span><b>89,9999999%</b></div>
+   <div class="wheel-legend-item"><i class="legend-dot empty-dot"></i><span>Без выигрыша</span><b>79,9999999%</b></div>
    <div class="wheel-legend-item"><i class="legend-dot nft-dot"></i><span>Сердечко / Мишка · 15–100 ⭐</span><b>10%</b></div>
    <div class="wheel-legend-item"><i class="legend-dot rare-dot"></i><span>NFT · 101–500 ⭐</span><b>0,0000001%</b></div>
   </div>
   <button id="spinButton" onclick="spin()">КРУТИТЬ РУЛЕТКУ ✦</button>
   <div id="message"></div>
   <div class="notice">
-   Первые 3 прокрутки бесплатные. Далее стоимость одной прокрутки — 20 серебра.
+   Первая прокрутка — ознакомительная и всегда без выигрыша. Далее одна прокрутка стоит 20 GiftsDrop Coins или списывает доступную бонусную прокрутку.
    Выдача NFT осуществляется администратором после проверки результата.
   </div>
  </div>
  <div class="card">
   <div class="section-tag">WINNING PROBABILITIES</div>
   <h2>Шансы выпадения</h2>
-  <div class="odds"><span>🫧 Без выигрыша</span><b>89,9999999%</b></div>
+  <div class="odds"><span>🫧 Без выигрыша</span><b>79,9999999%</b></div>
+  <div class="odds"><span>⭐ 1 Telegram Star</span><b>2%</b></div><div class="odds"><span>⭐ 2 Telegram Stars</span><b>2%</b></div><div class="odds"><span>⭐ 3 Telegram Stars</span><b>2%</b></div><div class="odds"><span>⭐ 4 Telegram Stars</span><b>2%</b></div><div class="odds"><span>⭐ 5 Telegram Stars</span><b>2%</b></div>
   <div class="odds"><span>🎁 Сердечко / Мишка · 15–100 ⭐</span><b>10%</b></div>
   <div class="odds"><span>💎 NFT · 101–500 ⭐</span><b>0,0000001%</b></div>
  </div>
@@ -2006,8 +2009,13 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 
 <section class="tab-page" id="tab-prizes">
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>ПРИЗЫ И ШАНСЫ</span></div>
- <div class="page-intro"><span class="eyebrow">GIFTSDROP • ПРАВИЛА</span><h1>Призы и шансы</h1><p>Первый прокрут нового аккаунта гарантированно приносит подарок стоимостью 15–100 ⭐. Далее шансы определяются сервером.</p></div>
- <div class="prize-card prize-empty"><div class="prize-emoji">🫧</div><div><b>Без выигрыша</b><span>Попробуй удачу ещё раз</span></div><strong>89,9999999%</strong></div>
+ <div class="page-intro"><span class="eyebrow">GIFTSDROP • ПРАВИЛА</span><h1>Призы и шансы</h1><p>Первая ознакомительная прокрутка нового аккаунта всегда без выигрыша. Далее шансы определяются сервером.</p></div>
+ <div class="prize-card prize-empty"><div class="prize-emoji">🫧</div><div><b>Без выигрыша</b><span>Попробуй удачу ещё раз</span></div><strong>79,9999999%</strong></div>
+ <div class="prize-card"><div class="prize-emoji">⭐</div><div><b>1 Telegram Star</b><span>На баланс GiftsDrop</span></div><strong>2%</strong></div>
+ <div class="prize-card"><div class="prize-emoji">⭐</div><div><b>2 Telegram Stars</b><span>На баланс GiftsDrop</span></div><strong>2%</strong></div>
+ <div class="prize-card"><div class="prize-emoji">⭐</div><div><b>3 Telegram Stars</b><span>На баланс GiftsDrop</span></div><strong>2%</strong></div>
+ <div class="prize-card"><div class="prize-emoji">⭐</div><div><b>4 Telegram Stars</b><span>На баланс GiftsDrop</span></div><strong>2%</strong></div>
+ <div class="prize-card"><div class="prize-emoji">⭐</div><div><b>5 Telegram Stars</b><span>На баланс GiftsDrop</span></div><strong>2%</strong></div>
  <div class="prize-card"><div class="prize-emoji">🎁</div><div><b>Сердечко / Мишка</b><span>Подарки стоимостью 15–100 ⭐</span></div><strong>10%</strong></div>
  <div class="prize-card rare-prize"><div class="prize-emoji">💎</div><div><b>NFT до 500 ⭐</b><span>Коллекционные подарки стоимостью 101–500 ⭐</span></div><strong>0,0000001%</strong></div>
  <div class="card"><div class="section-tag">КАК ЭТО РАБОТАЕТ</div><h2>Просто и прозрачно</h2><div class="rule-row"><span>🎟️</span><p><b>3 бесплатные попытки</b><br>Доступны при первом запуске.</p></div><div class="rule-row"><span>🪙</span><p><b>20 серебра за прокрутку</b><br>После использования бесплатных попыток.</p></div><div class="rule-row"><span>🛡️</span><p><b>Серверный результат</b><br>Анимация колеса не влияет на шанс выигрыша.</p></div></div>
@@ -2104,8 +2112,12 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
  <div class="section-back"><button type="button" onclick="showTab('home')">← ГЛАВНАЯ</button><span>БАЛАНС</span></div>
  <div class="card">
   <div class="section-tag">ADD FUNDS</div>
-  <h2>Пополнить серебро</h2>
-  <p class="muted">Выбери получателя, отправь ему подарок и создай заявку. Серебро будет начислено после ручной проверки.</p>
+  <h2>Пополнить баланс</h2>
+  <p class="muted">Выбери банк для пополнения в рублях. Сейчас доступен выбор банка; автоматическая оплата подключается через платёжного провайдера.</p>
+  <select id="bankProvider" aria-label="Выбрать банк"><option value="sber">СберБанк</option><option value="tbank">Т-Банк</option><option value="alfa">Альфа-Банк</option></select>
+  <label class="currency-input-label" for="bankAmount">₽ СУММА ПОПОЛНЕНИЯ</label><div class="currency-input-wrap"><span>₽</span><input id="bankAmount" type="number" min="1" max="100000" placeholder="Например, 500"></div>
+  <button class="secondary" onclick="startBankTopup()">ПОПОЛНИТЬ ЧЕРЕЗ БАНК ₽</button><div id="bankTopupMessage"></div><hr style="border-color:rgba(255,255,255,.08);margin:18px 0">
+  <p class="muted">Выбери получателя, отправь ему подарок и создай заявку. GiftsDrop Coins будут начислены после ручной проверки.</p>
   <select id="recipient">
    <option value="@traptrap4">@traptrap4</option>
    <option value="@RichGues">@RichGues</option>
@@ -2121,10 +2133,10 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
   <div class="section-tag">YOUR ACCOUNT</div>
   <h2>Твой баланс</h2>
   <div class="stats balance-stats">
-   <div class="stat silver-stat"><small>🪙 ИГРОВОЕ СЕРЕБРО</small><strong id="silverBalance">0</strong><span>Внутренний баланс GiftsDrop</span></div>
+   <div class="stat silver-stat"><small>🪙 GIFTDROP COINS</small><strong id="silverBalance">0</strong><span>Внутренний баланс GiftsDrop</span></div>
    <div class="stat spins-stat"><small>🎟 БЕСПЛАТНЫЕ ПРОКРУТКИ</small><strong id="spinsBalance">0</strong><span>Доступно сейчас</span></div>
   </div>
-  <div class="notice">1 Telegram Star соответствует 1 единице внутреннего серебра по правилам GiftsDrop.</div>
+  <div class="notice">Курс отображения: 1 GiftsDrop Coin = 1 Telegram Star = 1 ₽. Переключатель не меняет количество средств.</div>
  </div>
  <div class="card" id="adminPanel">
   <div class="section-tag">CONTROL CENTER</div>
@@ -2723,6 +2735,11 @@ function openRecipient() {
  tg.openTelegramLink('https://t.me/'+username);
 }
 
+let balanceCurrency='coins';
+function setBalanceCurrency(value){balanceCurrency=['coins','stars','rub'].includes(value)?value:'coins';updateBalanceDisplay(window.gdCurrentBalance||0);}
+function updateBalanceDisplay(amount){window.gdCurrentBalance=Number(amount)||0;const labels={coins:'🪙 GIFTDROP COINS',stars:'⭐ TELEGRAM STARS',rub:'₽ РУБЛИ'};const label=document.getElementById('headerBalanceLabel'),value=document.getElementById('headerBalanceValue');if(label)label.textContent=labels[balanceCurrency]||labels.coins;if(value)value.textContent=window.gdCurrentBalance.toLocaleString('ru-RU');}
+function startBankTopup(){const amount=Number(document.getElementById('bankAmount').value),bank=document.getElementById('bankProvider').value;const names={sber:'СберБанк',tbank:'Т-Банк',alfa:'Альфа-Банк'},out=document.getElementById('bankTopupMessage');if(!Number.isSafeInteger(amount)||amount<1||amount>100000){out.textContent='Укажи сумму от 1 до 100000 ₽.';return;}out.textContent='Выбран '+names[bank]+'. Автоматическое списание и зачисление пока не подключены: нужен платёжный провайдер. Деньги не списаны.';}
+
 async function loadAccount() {
  try {
   const [data]=await Promise.all([
@@ -2732,6 +2749,7 @@ async function loadAccount() {
   document.getElementById('silver').textContent=data.silver;
   document.getElementById('spins').textContent=data.free_spins;
   document.getElementById('silverBalance').textContent=data.silver;
+  updateBalanceDisplay(data.silver);
   document.getElementById('spinsBalance').textContent=data.free_spins;
   referralLink=data.referral_link || '';
   document.getElementById('refCount').textContent=data.referral_count ?? 0;
@@ -2832,7 +2850,7 @@ async function buildRoulette(result,winningGift=null) {
   ordinary:ORDINARY_NFT_GIFTS,
   rare
  };
- const labels={none:'Без выигрыша',ordinary:'Сердечко / Мишка',rare:'NFT до 500 ⭐'};
+ const labels={none:'Без выигрыша',ordinary:'Сердечко / Мишка',rare:'NFT до 500 ⭐',stars:'Telegram Stars'};
  const targetIndex=25;
  const allGifts=[...pools.ordinary,...pools.rare];
  const randomGift=type=>{
@@ -2958,13 +2976,14 @@ async function spin() {
  message.textContent='🎰 Лента подарков запускается...';
  try {
   const data=await api('/api/spin',{method:'POST',body:JSON.stringify({})});
-  if(!['none','ordinary','rare'].includes(data.result)) {
+  if(!['none','ordinary','rare','stars'].includes(data.result)) {
    throw new Error('Сервер вернул неизвестный результат прокрутки.');
   }
   await buildRoulette(data.result,data.gift||null);
   if(data.result!=='none') triggerWinCelebration(data.result);
   else triggerLossCelebration();
-  if(data.result==='none') message.textContent='😢 В этот раз без выигрыша. Попробуй ещё раз!';
+  if(data.result==='none') message.textContent=data.intro_spin?'Это была ознакомительная прокрутка — без выигрыша.':'😢 В этот раз без выигрыша. Попробуй ещё раз!';
+  else if(data.result==='stars') message.textContent='⭐ Тебе начислено '+data.stars_amount+' Telegram Stars на баланс GiftsDrop!';
   else if(data.result==='ordinary') message.textContent='🎉 Подарок получен! Заявка на выдачу оформлена.';
   else message.textContent='✨ Невероятная удача! NFT до 500 ⭐ — заявка на выдачу оформлена.';
   await loadAccount();
