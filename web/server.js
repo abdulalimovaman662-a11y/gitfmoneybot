@@ -807,16 +807,10 @@ const server = http.createServer(async (req, res) => {
         }
         const referralId = String(body.referral_id || '');
         if (inserted.rowCount === 1 && /^\d+$/.test(referralId) && referralId !== telegramId) {
-          const referrer = await client.query(
-            'UPDATE users SET referral_count = referral_count + 1 WHERE telegram_id = $1 RETURNING referral_count',
-            [referralId]
+          await client.query(
+            'UPDATE users SET referred_by = $1 WHERE telegram_id = $2 AND referred_by IS NULL',
+            [referralId, telegramId]
           );
-          if (referrer.rowCount === 1) {
-            await client.query('UPDATE users SET referred_by = $1 WHERE telegram_id = $2', [referralId, telegramId]);
-            if (Number(referrer.rows[0].referral_count) % 10 === 0) {
-              await client.query('UPDATE users SET free_spins = free_spins + 3 WHERE telegram_id = $1', [referralId]);
-            }
-          }
         }
         const account = await client.query(
           'SELECT silver, free_spins, referral_count FROM users WHERE telegram_id = $1', [telegramId]
@@ -1373,12 +1367,12 @@ const server = http.createServer(async (req, res) => {
       `, [String(user.id)]);
 
       const result = await pool.query(`
-        SELECT silver, free_spins, referral_count, xp, rank_bonus_openings, selected_wings
+        SELECT silver, free_spins, qualified_referral_count, xp, rank_bonus_openings, selected_wings
         FROM users
         WHERE telegram_id = $1
       `, [String(user.id)]);
       const account = result.rows[0];
-      const referralCount = Number(account.referral_count) || 0;
+      const referralCount = Number(account.qualified_referral_count) || 0;
       const experience = Math.max(0, Number(account.xp) || 0);
       const levelStats = getLevelStats(experience);
       const spinCount = await pool.query(
