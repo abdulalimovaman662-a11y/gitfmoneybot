@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 250" role="img" aria-labelledby="title">
+<title id="title">GiftsDrop Pepe mascot</title>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff777d"/><stop offset=".55" stop-color="#ef354b"/><stop offset="1" stop-color="#b91437"/></linearGradient>
+ <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5df"/><stop offset=".55" stop-color="#ff69b5"/><stop offset="1" stop-color="#dc328c"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a5"/><stop offset=".5" stop-color="#ffc84e"/><stop offset="1" stop-color="#c77b18"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="110" cy="235" rx="72" ry="10" fill="#17132d" opacity=".16"/>
+<g filter="url(#shadow)">
+ <path d="M56 77 48 28 82 48 105 12 128 47 166 25 159 80Z" fill="url(#gold)" stroke="#9b5b13" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M61 70 56 39 83 56 105 23 128 57 157 39 151 71Z" fill="#ffe28a" opacity=".65"/>
+ <circle cx="49" cy="27" r="8" fill="#fff0a5" stroke="#b97618" stroke-width="3"/><circle cx="105" cy="12" r="9" fill="#fff0a5" stroke="#b97618" stroke-width="3"/><circle cx="166" cy="25" r="8" fill="#fff0a5" stroke="#b97618" stroke-width="3"/>
+ <path d="M30 118Q31 67 82 65Q109 46 139 66Q190 73 190 126L184 181Q176 220 110 225Q43 220 35 181Z" fill="url(#body)" stroke="#9d1c35" stroke-width="5"/>
+ <ellipse cx="78" cy="112" rx="34" ry="30" fill="#fff" stroke="#9d1c35" stroke-width="4"/><ellipse cx="145" cy="112" rx="34" ry="30" fill="#fff" stroke="#9d1c35" stroke-width="4"/>
+ <ellipse cx="83" cy="115" rx="17" ry="21" fill="#211c35"/><ellipse cx="140" cy="115" rx="17" ry="21" fill="#211c35"/>
+ <circle cx="77" cy="106" r="7" fill="#fff"/><circle cx="134" cy="106" r="7" fill="#fff"/>
+ <path d="M44 145Q110 172 177 145Q166 183 110 184Q55 181 44 145Z" fill="#62d65e" stroke="#287f48" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M61 155Q110 170 160 155" fill="none" stroke="#247b46" stroke-width="4" stroke-linecap="round"/>
+ <path d="M56 184Q27 194 43 219Q55 238 86 228L105 213Z" fill="url(#body)" stroke="#9d1c35" stroke-width="4"/>
+ <path d="M164 184Q193 194 177 219Q165 238 134 228L115 213Z" fill="url(#body)" stroke="#9d1c35" stroke-width="4"/>
+ <path d="M110 226C96 210 63 195 66 177C69 155 94 156 110 174C126 156 151 155 154 177C157 195 124 211 110 226Z" fill="url(#heart)" stroke="#a72d73" stroke-width="4"/>
+ <path d="M86 171Q94 165 102 176" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+</g>
+</svg>
