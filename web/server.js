@@ -1808,8 +1808,7 @@ const server = http.createServer(async (req, res) => {
         referral_reward: {
           ...referralReward,
           gift_name: 'Big Years',
-          gift_stars: 380,
-          gift_image_url: giftImage('bigyears')
+          gift_stars: 380
         }
       });
     }
@@ -2112,8 +2111,7 @@ const server = http.createServer(async (req, res) => {
                 id: selected.id,
                 name: selected.name,
                 stars: Number(selected.stars),
-                emoji: selected.emoji || '🎁',
-                image_url: selected.image_url || ''
+                emoji: selected.emoji || '🎁'
               };
               const claim = await client.query(`
                 INSERT INTO prize_claims
@@ -2325,8 +2323,7 @@ const server = http.createServer(async (req, res) => {
             id: selected.id,
             name: selected.name,
             stars: Number(selected.stars),
-            emoji: selected.emoji || '🎁',
-            image_url: selected.image_url || ''
+            emoji: selected.emoji || '🎁'
           };
           const claim = await client.query(`
             INSERT INTO prize_claims
