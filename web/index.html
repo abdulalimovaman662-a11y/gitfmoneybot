@@ -1809,6 +1809,31 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 #gdBottomNav .nav-button.active{color:#ffd0e7!important;background:rgba(255,79,154,.17)!important;border-color:rgba(255,120,184,.42)!important}
 @media(max-width:360px){#gdBottomNav .nav-button{font-size:9px!important}#gdBottomNav .nav-icon{font-size:17px!important}}
 
+
+/* RubUP-inspired illustrated game cards */
+.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.home-tile{position:relative!important;aspect-ratio:0.91!important;min-height:0!important;padding:0!important;border-radius:22px!important;overflow:hidden!important;background:#11182d!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 10px 24px rgba(0,0,0,.32)!important;display:block!important}
+.home-tile:before{display:none!important}
+.home-tile:after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(180deg,rgba(5,8,24,.04) 35%,rgba(5,8,24,.78) 100%)!important}
+.home-tile .tile-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;border-radius:inherit!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;opacity:1!important}
+.home-tile-roulette .tile-art{background-image:url('/assets/tiles/roulette.svg')!important}
+.home-tile-prizes .tile-art{background-image:url('/assets/tiles/prizes.svg')!important}
+.home-tile-gifts .tile-art{background-image:url('/assets/tiles/shop.svg')!important}
+.home-tile-balance .tile-art{background-image:url('/assets/tiles/balance.svg')!important}
+.home-tile-friends .tile-art{background-image:url('/assets/tiles/friends.svg')!important}
+.home-tile-profile .tile-art{background-image:url('/assets/tiles/profile.svg')!important}
+.home-tile-inventory .tile-art{background-image:url('/assets/tiles/inventory.svg')!important}
+.home-tile-rocket .tile-art{background-image:url('/assets/tiles/upgrade.svg')!important}
+.home-tile-upgrade .tile-art{background-image:url('/assets/tiles/upgrade.svg')!important}
+.home-tile-battles .tile-art{background-image:url('/assets/tiles/battles.svg')!important}
+.home-tile-icon,.home-tile-arrow{display:none!important}
+.home-tile-copy{position:absolute!important;z-index:3!important;left:0!important;right:0!important;bottom:0!important;padding:42px 13px 13px!important;border-radius:0!important;background:transparent!important;backdrop-filter:none!important;max-width:none!important}
+.home-tile-title{font-size:clamp(15px,4.2vw,20px)!important;font-weight:900!important;color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.6)!important}
+.home-tile-subtitle{display:none!important}
+.home-tile-live{position:absolute;z-index:4;top:12px;left:12px;display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:18px;background:rgba(10,15,32,.78);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:10px;font-weight:800;letter-spacing:.1px;backdrop-filter:blur(8px)}
+.home-tile-live i{width:8px;height:8px;border-radius:50%;background:#32e89a;box-shadow:0 0 9px #32e89a}
+@media(max-width:380px){.home-grid{gap:9px!important}.home-tile{border-radius:18px!important}.home-tile-live{top:9px;left:9px;padding:6px 8px;font-size:9px}.home-tile-copy{padding:36px 10px 10px!important}}
+
 </style>
 </head>
 <body>
@@ -1887,36 +1912,46 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
  </div>
  <div class="home-grid" aria-label="Разделы GiftsDrop">
   <button class="home-tile home-tile-roulette" onclick="showTab('spin')" aria-label="Открыть рулетку">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art roulette-art" aria-hidden="true"><i></i><b>🎡</b><em>✦</em></span><span class="home-tile-icon"><span class="gd-home-emoji">🎰</span></span><span class="home-tile-copy"><span class="home-tile-title">РУЛЕТКА</span><span class="home-tile-subtitle">Испытай удачу и забери NFT</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-prizes" onclick="showTab('prizes')" aria-label="Открыть призы и шансы">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art prizes-art" aria-hidden="true"><i>💎</i><b>🎁</b><em>🪄</em><small>⭐</small></span><span class="home-tile-icon"><span class="gd-home-emoji">🏆</span></span><span class="home-tile-copy"><span class="home-tile-title">ПРИЗЫ</span><span class="home-tile-subtitle">Подарки и шансы выпадения</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-gifts" onclick="showTab('gifts')" aria-label="Открыть магазин подарков">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art shop-art" aria-hidden="true"><b>$</b><i>₽</i><em>⭐</em><small>€</small></span><span class="home-tile-icon"><span class="gd-home-emoji">🎁</span></span><span class="home-tile-copy"><span class="home-tile-title">МАГАЗИН</span><span class="home-tile-subtitle">Каталог Telegram-подарков</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-balance" onclick="showTab('balance')" aria-label="Открыть баланс">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art balance-art" aria-hidden="true"><b data-balance-roll>1</b><i>100 000</i><em>₽</em></span><span class="home-tile-icon"><span class="gd-home-emoji">🪙</span></span><span class="home-tile-copy"><span class="home-tile-title">БАЛАНС</span><span class="home-tile-subtitle">Серебро и пополнение Stars</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-friends" onclick="showTab('friends')" aria-label="Открыть друзей">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art friends-art" aria-hidden="true">friends</span><span class="home-tile-icon"><span class="gd-home-emoji">👥</span></span><span class="home-tile-copy"><span class="home-tile-title">ДРУЗЬЯ</span><span class="home-tile-subtitle">Приглашай и получай бонусы</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-profile" onclick="showTab('profile')" aria-label="Открыть профиль и коллекцию">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art profile-art" id="homeProfileArt" aria-hidden="true"><span class="profile-tile-avatar-fallback">👤</span><span class="profile-tile-name">Загрузка профиля…</span></span><span class="home-tile-icon"><span class="gd-home-emoji">👤</span></span><span class="home-tile-copy"><span class="home-tile-title">ПРОФИЛЬ</span><span class="home-tile-subtitle">Аккаунт и твоя NFT-коллекция</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-inventory" onclick="showTab('inventory')" aria-label="Открыть инвентарь">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art inventory-art" aria-hidden="true"><b>💎</b><i>🎁</i><em>🪙</em><small>🌟</small></span><span class="home-tile-icon"><span class="gd-home-emoji">🎒</span></span><span class="home-tile-copy"><span class="home-tile-title">ИНВЕНТАРЬ</span><span class="home-tile-subtitle">Твои NFT и выигранные подарки</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-rocket" onclick="showTab('rocket')" aria-label="Открыть ракету">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="home-tile-icon"><span class="gd-home-emoji">🚀</span></span><span class="home-tile-copy"><span class="home-tile-title">РАКЕТА</span><span class="home-tile-subtitle">Поймай множитель до 10.00x</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-upgrade" onclick="showTab('upgrade')" aria-label="Открыть апгрейд">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="home-tile-icon"><span class="gd-home-emoji">⚡</span></span><span class="home-tile-copy"><span class="home-tile-title">АПГРЕЙД</span><span class="home-tile-subtitle">Прокачивай свои подарки</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile" onclick="showTab('players')" style="--tile-bg:linear-gradient(145deg,#183b62,#10182f);--tile-border:rgba(105,174,255,.28);--tile-glow:rgba(60,140,255,.42)" aria-label="Поиск игроков">
    <span class="home-tile-icon"><span class="gd-home-emoji">🔎</span></span><span class="home-tile-copy"><span class="home-tile-title">ПОИСК ИГРОКОВ</span><span class="home-tile-subtitle">Профили, ранги и достижения</span></span><span class="home-tile-arrow">↗</span>
   </button>
   <button class="home-tile home-tile-battles" onclick="showTab('battles')" aria-label="NFT-баттлы">
+    <span class="home-tile-live"><i></i> В ИГРЕ</span>
    <span class="tile-art battle-tile-art" aria-hidden="true"><span class="battle-swords">⚔</span><span class="battle-gem">💎</span><span class="battle-spark">✦</span></span>
    <span class="home-tile-icon"><span class="gd-home-emoji">⚔️</span></span>
    <span class="home-tile-copy"><span class="home-tile-title">NFT-БАТТЛЫ</span><span class="home-tile-subtitle">Сразись за лучший дроп</span></span><span class="home-tile-arrow">↗</span>
