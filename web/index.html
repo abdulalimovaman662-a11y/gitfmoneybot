@@ -4331,42 +4331,8 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape')gdCl
  <button class="nav-button" type="button" data-gd-tab="tasks" onclick="showTab('tasks')"><span class="nav-icon">📋</span><span>Задания</span></button>
  <button class="nav-button" type="button" data-gd-tab="balance" onclick="showTab('balance')"><span class="nav-icon">⭐</span><span>Пополнение</span></button>
 </nav>
-</body>
-</html>
-/* GIFTSDROP PHOTO TILES — full-bleed photographic artwork */
-#tab-home .home-grid .home-tile{
-  background-color:#10101c!important;
-  background-size:cover!important;
-  background-position:center!important;
-  background-repeat:no-repeat!important;
-  border:1px solid rgba(255,255,255,.2)!important;
-  box-shadow:0 10px 24px rgba(0,0,0,.28)!important;
-}
-#tab-home .home-grid .home-tile::before{
-  content:""!important;
-  position:absolute!important;inset:0!important;z-index:1!important;
-  background:linear-gradient(180deg,rgba(5,5,12,.02) 8%,rgba(5,5,12,.12) 42%,rgba(5,5,12,.88) 100%)!important;
-  opacity:1!important;filter:none!important;pointer-events:none!important;
-}
-#tab-home .home-grid .home-tile > .tile-art{display:none!important}
-#tab-home .home-grid .home-tile > .home-tile-copy{z-index:4!important}
-#tab-home .home-tile-roulette{background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-prizes{background-image:url("https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-gifts{background-image:url("https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-balance{background-image:url("https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-friends{background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-profile{background-image:url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-inventory{background-image:url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-rocket{background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-upgrade{background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-grid .home-tile[aria-label="Поиск игроков"]{background-image:url("https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=85")!important}
-#tab-home .home-tile-battles{background-image:url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=85")!important;background-position:65% center!important}
-#tab-home .home-tile-profile > .profile-art{display:grid!important;z-index:3!important;right:9px!important;top:8px!important;width:54px!important;height:54px!important}
-#tab-home .home-tile-profile .profile-tile-name{display:none!important}
-#tab-home .home-grid .home-tile:active{transform:scale(.975)!important}
-
-
-/* Single-tile photo proof: roulette */
+<style>
+/* Roulette photo tile */
 #tab-home button.home-tile.home-tile-roulette{
   background:linear-gradient(180deg,rgba(8,5,18,.05) 5%,rgba(8,5,18,.18) 45%,rgba(8,5,18,.88) 100%),url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85") center/cover no-repeat!important;
 }
@@ -4375,3 +4341,6 @@ document.addEventListener('keydown',function(event){if(event.key==='Escape')gdCl
 #tab-home button.home-tile.home-tile-roulette .home-tile-copy{position:absolute!important;left:14px!important;right:14px!important;bottom:15px!important;z-index:5!important}
 #tab-home button.home-tile.home-tile-roulette .home-tile-title{color:#fff!important;text-shadow:0 2px 12px #000!important}
 #tab-home button.home-tile.home-tile-roulette .home-tile-subtitle{display:none!important}
+</style>
+</body>
+</html>
