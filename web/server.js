@@ -178,6 +178,7 @@ async function initDatabase() {
       username TEXT,
       first_name TEXT,
       silver INTEGER NOT NULL DEFAULT 0,
+      rocket_coins INTEGER NOT NULL DEFAULT 1000,
       free_spins INTEGER NOT NULL DEFAULT 0,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
@@ -191,7 +192,8 @@ async function initDatabase() {
       ADD COLUMN IF NOT EXISTS last_xp_date DATE,
       ADD COLUMN IF NOT EXISTS rank_bonus_openings BIGINT NOT NULL DEFAULT 0,
       ADD COLUMN IF NOT EXISTS selected_wings TEXT NOT NULL DEFAULT 'auto',
-      ADD COLUMN IF NOT EXISTS admin_profile_grant_applied BOOLEAN NOT NULL DEFAULT FALSE;
+      ADD COLUMN IF NOT EXISTS admin_profile_grant_applied BOOLEAN NOT NULL DEFAULT FALSE,
+      ADD COLUMN IF NOT EXISTS rocket_coins INTEGER NOT NULL DEFAULT 1000;
 
     CREATE TABLE IF NOT EXISTS spin_history (
       id BIGSERIAL PRIMARY KEY,
@@ -361,7 +363,7 @@ async function initDatabase() {
       id BIGSERIAL PRIMARY KEY,
       round_id BIGINT NOT NULL REFERENCES rocket_rounds(id),
       telegram_id BIGINT NOT NULL REFERENCES users(telegram_id),
-      stake_kind TEXT NOT NULL CHECK (stake_kind IN ('silver','nft')),
+      stake_kind TEXT NOT NULL CHECK (stake_kind IN ('silver','nft','rocket_coins')),
       stake_amount INTEGER NOT NULL CHECK (stake_amount > 0),
       inventory_id BIGINT REFERENCES user_inventory(id),
       nft_name TEXT,
@@ -372,6 +374,9 @@ async function initDatabase() {
       settled_at TIMESTAMPTZ,
       UNIQUE(round_id, telegram_id)
     );
+    ALTER TABLE rocket_bets DROP CONSTRAINT IF EXISTS rocket_bets_stake_kind_check;
+    ALTER TABLE rocket_bets ADD CONSTRAINT rocket_bets_stake_kind_check CHECK (stake_kind IN ('silver','nft','rocket_coins'));
+    ALTER TABLE rocket_bets ADD COLUMN IF NOT EXISTS payout_rocket_coins INTEGER NOT NULL DEFAULT 0;
     CREATE INDEX IF NOT EXISTS rocket_bets_round_idx ON rocket_bets(round_id, status);
     CREATE INDEX IF NOT EXISTS rocket_bets_user_idx ON rocket_bets(telegram_id, created_at DESC);
 
@@ -1602,9 +1607,9 @@ const server = http.createServer(async (req, res) => {
             round.status='running';
           }
         }
-        const balance = await client.query("SELECT silver FROM users WHERE telegram_id=$1", [String(user.id)]);
+        const balance = await client.query("SELECT rocket_coins FROM users WHERE telegram_id=$1", [String(user.id)]);
         const myBet = round ? await client.query(
-          "SELECT id, stake_kind, stake_amount, nft_name, status, cashout_multiplier, payout_silver FROM rocket_bets WHERE round_id=$1 AND telegram_id=$2",
+          "SELECT id, stake_kind, stake_amount, nft_name, status, cashout_multiplier, payout_silver, payout_rocket_coins FROM rocket_bets WHERE round_id=$1 AND telegram_id=$2",
           [round.id, String(user.id)]
         ) : { rows: [] };
         const players = round ? await client.query(
@@ -1622,7 +1627,7 @@ const server = http.createServer(async (req, res) => {
           ? Math.min(10, Number((Math.pow(1.18, (now-startMs)/1000)).toFixed(2))) : 1;
         return send(res, 200, {
           round: round ? { id:Number(round.id), status:round.status, starts_at:round.starts_at, multiplier:current } : null,
-          balance: Number(balance.rows[0]?.silver || 0),
+          balance: Number(balance.rows[0]?.rocket_coins || 0),
           my_bet: myBet.rows[0] ? { ...myBet.rows[0], id:Number(myBet.rows[0].id), stake_amount:Number(myBet.rows[0].stake_amount), payout_silver:Number(myBet.rows[0].payout_silver) } : null,
           players: players.rows.map(p=>({ name:p.name, kind:p.stake_kind, amount:Number(p.stake_amount), status:p.status, multiplier:p.cashout_multiplier ? Number(p.cashout_multiplier) : null })),
           history: history.rows.map(r=>({id:Number(r.id), crash:Number(r.crash_at)}))
@@ -1635,31 +1640,21 @@ const server = http.createServer(async (req, res) => {
       const user = getTelegramUser(req);
       if (!user) return send(res, 401, { error: 'Ошибка авторизации Telegram' });
       await ensureUser(user, req);
-      if (process.env.ROCKET_LIVE_ENABLED !== 'true') return send(res, 403, { error: 'Реальные ставки пока отключены до завершения юридической настройки проекта' });
       const body = await readBody(req);
-      const kind = body.kind === 'nft' ? 'nft' : 'silver';
       const amount = Number(body.amount);
-      const inventoryId = String(body.inventory_id || '');
-      if (kind === 'silver' && (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000)) {
-        return send(res, 400, { error: 'Укажи корректную ставку серебром' });
-      }
-      if (kind === 'nft' && !/^\d+$/.test(inventoryId)) return send(res, 400, { error: 'Выбери NFT из инвентаря' });
+      if (body.kind !== 'rocket_coins') return send(res, 400, { error: 'Rocket принимает только бесплатные Rocket Coins' });
+      if (!Number.isSafeInteger(amount) || amount < 100 || amount > 1000000) return send(res, 400, { error: 'Минимальная ставка — 100 Rocket Coins' });
       const client = await pool.connect();
       try {
         await client.query('BEGIN');
         await client.query("SELECT pg_advisory_xact_lock(731245)");
         const telegramId=String(user.id);
-        const account=await client.query("SELECT silver FROM users WHERE telegram_id=$1 FOR UPDATE",[telegramId]);
-        let stakeAmount=amount, nftName=null, item=null;
-        if(kind==='silver') {
-          if(Number(account.rows[0].silver)<amount){await client.query('ROLLBACK');return send(res,409,{error:'Недостаточно серебра на балансе'});}
-          await client.query("UPDATE users SET silver=silver-$1 WHERE telegram_id=$2",[amount,telegramId]);
-        } else {
-          const found=await client.query("SELECT * FROM user_inventory WHERE id=$1 AND telegram_id=$2 AND status='owned' FOR UPDATE",[inventoryId,telegramId]);
-          if(!found.rowCount){await client.query('ROLLBACK');return send(res,409,{error:'NFT уже используется или недоступен'});}
-          item=found.rows[0]; stakeAmount=Math.max(1,Number(item.prize_stars)||1); nftName=item.prize_name;
-          await client.query("UPDATE user_inventory SET status='consumed', updated_at=NOW() WHERE id=$1",[inventoryId]);
+        const account=await client.query("SELECT rocket_coins FROM users WHERE telegram_id=$1 FOR UPDATE",[telegramId]);
+        if(!account.rowCount || Number(account.rows[0].rocket_coins)<amount) {
+          await client.query('ROLLBACK');
+          return send(res,409,{error:'Недостаточно бесплатных Rocket Coins'});
         }
+        await client.query("UPDATE users SET rocket_coins=rocket_coins-$1 WHERE telegram_id=$2",[amount,telegramId]);
         let round=(await client.query("SELECT * FROM rocket_rounds WHERE status IN ('betting','running') ORDER BY id DESC LIMIT 1 FOR UPDATE")).rows[0];
         const now=Date.now();
         if(round && now >= new Date(round.starts_at).getTime()) {
@@ -1677,13 +1672,10 @@ const server = http.createServer(async (req, res) => {
           const created=await client.query("INSERT INTO rocket_rounds(crash_at,starts_at) VALUES($1,NOW()+INTERVAL '5 seconds') RETURNING *",[crash]);
           round=created.rows[0];
         }
-        const bet=await client.query(
-          "INSERT INTO rocket_bets(round_id,telegram_id,stake_kind,stake_amount,inventory_id,nft_name) VALUES($1,$2,$3,$4,$5,$6) RETURNING id",
-          [round.id,telegramId,kind,stakeAmount,kind==='nft'?inventoryId:null,nftName]
-        );
-        const updated=await client.query("SELECT silver FROM users WHERE telegram_id=$1",[telegramId]);
+        const bet=await client.query("INSERT INTO rocket_bets(round_id,telegram_id,stake_kind,stake_amount) VALUES($1,$2,'rocket_coins',$3) RETURNING id",[round.id,telegramId,amount]);
+        const updated=await client.query("SELECT rocket_coins FROM users WHERE telegram_id=$1",[telegramId]);
         await client.query('COMMIT');
-        return send(res,201,{success:true,bet_id:Number(bet.rows[0].id),round_id:Number(round.id),starts_at:round.starts_at,balance:Number(updated.rows[0].silver),stake_kind:kind,stake_amount:stakeAmount,nft_name:nftName});
+        return send(res,201,{success:true,bet_id:Number(bet.rows[0].id),round_id:Number(round.id),starts_at:round.starts_at,balance:Number(updated.rows[0].rocket_coins),stake_kind:'rocket_coins',stake_amount:amount});
       } catch(error) {
         await client.query('ROLLBACK');
         if(error.code==='23505') return send(res,409,{error:'Ты уже участвуешь в этом раунде'});
@@ -1712,11 +1704,16 @@ const server = http.createServer(async (req, res) => {
           return send(res,409,{error:'Слишком поздно — ракета уже упала',crashed:true});
         }
         const payout=Math.floor(Number(bet.stake_amount)*multiplier);
-        await client.query("UPDATE users SET silver=silver+$1 WHERE telegram_id=$2",[payout,String(user.id)]);
-        await client.query("UPDATE rocket_bets SET status='cashed_out',cashout_multiplier=$1,payout_silver=$2,settled_at=NOW() WHERE id=$3",[multiplier,payout,bet.id]);
-        const balance=await client.query("SELECT silver FROM users WHERE telegram_id=$1",[String(user.id)]);
+        if (bet.stake_kind === 'rocket_coins') {
+          await client.query("UPDATE users SET rocket_coins=rocket_coins+$1 WHERE telegram_id=$2",[payout,String(user.id)]);
+          await client.query("UPDATE rocket_bets SET status='cashed_out',cashout_multiplier=$1,payout_rocket_coins=$2,settled_at=NOW() WHERE id=$3",[multiplier,payout,bet.id]);
+        } else {
+          await client.query("UPDATE users SET silver=silver+$1 WHERE telegram_id=$2",[payout,String(user.id)]);
+          await client.query("UPDATE rocket_bets SET status='cashed_out',cashout_multiplier=$1,payout_silver=$2,settled_at=NOW() WHERE id=$3",[multiplier,payout,bet.id]);
+        }
+        const balance=await client.query("SELECT rocket_coins FROM users WHERE telegram_id=$1",[String(user.id)]);
         await client.query('COMMIT');
-        return send(res,200,{success:true,multiplier,payout_silver:payout,balance:Number(balance.rows[0].silver),stake_kind:bet.stake_kind,nft_name:bet.nft_name});
+        return send(res,200,{success:true,multiplier,payout_rocket_coins:bet.stake_kind==='rocket_coins'?payout:0,payout_silver:bet.stake_kind==='rocket_coins'?0:payout,balance:Number(balance.rows[0].rocket_coins),stake_kind:bet.stake_kind,nft_name:bet.nft_name});
       } catch(error){await client.query('ROLLBACK');throw error;}
       finally{client.release();}
     }
